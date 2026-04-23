@@ -1,0 +1,160 @@
+/* ══════════════════════════════════════════════════════════════
+   forms.css — Reusable form styles for FlowGym
+   ══════════════════════════════════════════════════════════════ */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* <fieldset> replaces grouping divs; strip default browser styling */
+.form-fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* <legend> acts as the section label (formerly .form-section-title) */
+.form-legend {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0;
+  margin-bottom: var(--space-2);
+  width: 100%;
+}
+
+.form-row--two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.form-label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.form-label--highlight {
+  color: var(--color-green-dark);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.form-label__optional {
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.75em 1em;
+  background: var(--color-white-trans-98);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: var(--color-green);
+  box-shadow: 0 0 0 3px var(--color-green-trans-8);
+}
+
+.form-input:invalid:not(:placeholder-shown) {
+  border-color: rgba(192, 57, 43, 0.55);
+}
+
+/* Prefix/suffix wrapper */
+.form-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.form-input-prefix {
+  position: absolute;
+  left: 1em;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  pointer-events: none;
+  user-select: none;
+}
+
+.form-input--prefixed {
+  padding-left: 1.9em;
+}
+
+.form-input--suffixed {
+  padding-right: 2.8em;
+}
+
+.form-input-toggle {
+  position: absolute;
+  right: 0.85em;
+  display: flex;
+  align-items: center;
+  color: var(--color-text-muted);
+  transition: color var(--transition-fast);
+}
+
+.form-input-toggle:hover {
+  color: var(--color-text);
+}
+
+/* Divider between fieldsets */
+.form-divider {
+  border: none;
+  border-top: var(--border-thin);
+  margin-block: var(--space-4);
+}
+
+/* Feedback */
+.form-feedback {
+  min-height: 0;
+  font-size: var(--text-sm);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-base);
+}
+
+.form-feedback:not(:empty) {
+  padding: var(--space-4) var(--space-5);
+}
+
+.form-feedback--success {
+  background: var(--color-green-trans-8);
+  color: var(--color-green);
+  border: 1px solid var(--color-green-trans-16);
+}
+
+.form-feedback--error {
+  background: rgba(192, 57, 43, 0.07);
+  color: #c0392b;
+  border: 1px solid rgba(192, 57, 43, 0.18);
+}
+
+/* Form <footer>: contains action buttons */
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: var(--border-thin);
+  margin-top: var(--space-2);
+}

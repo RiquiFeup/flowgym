@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Manage your FlowGym member profile — update your personal details, photo, and membership settings all in one place.">
+  <title>Edit Profile — FlowGym</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,700;1,700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/cards.css">
+  <link rel="stylesheet" href="../css/forms.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/pages/edit-profile.css">
+  <link rel="stylesheet" href="../css/pages/edit-profile-responsive.css">
+</head>
+
+<body>
+
+  <!-- ── Navigation ─────────────────────────────────────────── -->
+  <input type="checkbox" id="nav-toggle" class="nav__toggle-input" aria-hidden="true">
+
+  <header class="header">
+    <nav class="nav" aria-label="Main navigation">
+      <a href="../index.html" class="nav__logo" aria-label="FlowGym home">FlowGym</a>
+
+      <ul class="nav__links">
+        <li><a href="#" class="nav__link">Home</a></li>
+        <li><a href="#" class="nav__link">Equipment</a></li>
+        <li><a href="#" class="nav__link">Booking</a></li>
+        <li><a href="#" class="nav__link">Trainers</a></li>
+        <li><a href="#" class="nav__link">Plans</a></li>
+        <li><a href="#" class="nav__link">Contact</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <a href="#" class="btn btn--outline-dark" id="nav-logout-btn">Log out</a>
+      </div>
+
+      <!-- Mobile hamburger label (triggers the hidden checkbox) -->
+      <label class="nav__hamburger" for="nav-toggle">
+        <span></span><span></span><span></span>
+      </label>
+    </nav>
+
+    <!-- Mobile menu: a full-screen nav overlay, shown via CSS when checkbox is checked -->
+    <nav class="nav__mobile" id="nav-mobile-menu" aria-label="Mobile navigation">
+      <label class="nav__mobile-close" for="nav-toggle"><span>&times;</span></label>
+      <ul>
+        <li><a href="#" class="nav__link">Home</a></li>
+        <li><a href="#" class="nav__link">Equipment</a></li>
+        <li><a href="#" class="nav__link">Booking</a></li>
+        <li><a href="#" class="nav__link">Trainers</a></li>
+        <li><a href="#" class="nav__link">Plans</a></li>
+        <li><a href="#" class="nav__link">Contact</a></li>
+        <li><a href="#" class="btn btn--outline-dark nav__mobile-logout">Log out</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ── Main content ────────────────────────────────────────── -->
+  <main class="profile-page" id="main-content">
+
+    <!-- Profile hero banner -->
+    <section class="profile-hero" aria-label="Profile header">
+      <div class="profile-hero__inner container">
+
+        <!-- Avatar: <figure> wraps the user's profile image and its interactive overlay -->
+        <figure class="profile-avatar-wrap">
+          <div class="profile-avatar" id="profile-avatar-container">
+            <img src="../assets/profile-avatar.png" alt="Profile photo of Alex Ferreira" class="profile-avatar__img"
+              id="profile-avatar-img" width="120" height="120">
+            <label class="profile-avatar__change" for="avatar-upload">
+              <span>Change</span>
+            </label>
+            <input type="file" id="avatar-upload" accept="image/*" class="profile-avatar__input"
+              aria-label="Upload profile photo">
+          </div>
+        </figure>
+
+        <!-- Name + role badge: groups a heading with its associated subheading/badge -->
+        <div class="profile-hero__info">
+          <div class="profile-hero__name-row">
+            <h1 class="profile-hero__name">Alex Ferrerira</h1>
+            <span class="badge badge--member">Member</span>
+          </div>
+          <p class="profile-hero__meta">
+            <span>@alexferreira</span>
+            <span class="profile-hero__sep" aria-hidden="true">·</span>
+            <span>Member since March 2024</span>
+            <span class="profile-hero__sep" aria-hidden="true">·</span>
+            <span class="profile-hero__plan">Premium Plan</span>
+          </p>
+        </div>
+
+        <!-- Quick stats -->
+        <ul class="profile-stats" aria-label="Activity stats">
+          <li class="profile-stats__item">
+            <span class="profile-stats__value">24</span>
+            <span class="profile-stats__label">Classes attended</span>
+          </li>
+          <li class="profile-stats__item">
+            <span class="profile-stats__value">3</span>
+            <span class="profile-stats__label">Active bookings</span>
+          </li>
+          <li class="profile-stats__item">
+            <span class="profile-stats__value">12</span>
+            <span class="profile-stats__label">Reviews left</span>
+          </li>
+        </ul>
+
+      </div>
+    </section>
+
+    <!-- ── Content grid ──────────────────────────────────────── -->
+    <div class="profile-grid container">
+
+      <!-- Edit profile form -->
+      <section class="card" aria-labelledby="edit-profile-heading">
+        <header class="card__header">
+          <h2 class="card__title" id="edit-profile-heading">Edit Profile</h2>
+          <p class="card__subtitle">Update your personal information</p>
+        </header>
+
+        <form class="form" id="profile-edit-form" novalidate>
+          <input type="hidden" name="csrf_token" value="PLACEHOLDER_CSRF">
+
+          <!-- fieldset groups related fields; legend provides an accessible label -->
+          <fieldset class="form-fieldset">
+            <legend class="form-legend">Personal details</legend>
+
+            <div class="form-row form-row--two">
+              <div class="form-group">
+                <label class="form-label" for="first-name">First name</label>
+                <input class="form-input" type="text" id="first-name" name="first_name" value="Alex"
+                  autocomplete="given-name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="last-name">Last name</label>
+                <input class="form-input" type="text" id="last-name" name="last_name" value="Ferreira"
+                  autocomplete="family-name" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="username">Username</label>
+              <div class="form-input-wrap">
+                <span class="form-input-prefix" aria-hidden="true">@</span>
+                <input class="form-input form-input--prefixed" type="text" id="username" name="username"
+                  value="alexferreira" autocomplete="username" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="email">Email address</label>
+              <input class="form-input" type="email" id="email" name="email" value="alex@flowgym.io"
+                autocomplete="email" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone number <span
+                  class="form-label__optional">(optional)</span></label>
+              <input class="form-input" type="tel" id="phone" name="phone" value="+351 912 345 678" autocomplete="tel">
+            </div>
+          </fieldset>
+
+          <hr class="form-divider" aria-hidden="true">
+
+          <fieldset class="form-fieldset">
+            <legend class="form-legend">Change Password</legend>
+
+            <div class="form-group">
+              <label class="form-label" for="current-password">Current password</label>
+              <div class="form-input-wrap">
+                <input class="form-input form-input--suffixed" type="password" id="current-password"
+                  name="current_password" autocomplete="current-password" placeholder="••••••••">
+                <button type="button" class="form-input-toggle" data-target="current-password">
+                  Show
+                </button>
+              </div>
+            </div>
+
+            <div class="form-row form-row--two">
+              <div class="form-group">
+                <label class="form-label" for="new-password">New password</label>
+                <div class="form-input-wrap">
+                  <input class="form-input form-input--suffixed" type="password" id="new-password" name="new_password"
+                    autocomplete="new-password" placeholder="••••••••">
+                  <button type="button" class="form-input-toggle" data-target="new-password">
+                    Show
+                  </button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="confirm-password">Confirm new password</label>
+                <div class="form-input-wrap">
+                  <input class="form-input form-input--suffixed" type="password" id="confirm-password"
+                    name="confirm_password" autocomplete="new-password" placeholder="••••••••">
+                  <button type="button" class="form-input-toggle" data-target="confirm-password">
+                    Show
+                  </button>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Inline status feedback -->
+          <div class="form-feedback" id="profile-form-feedback" role="alert" aria-live="polite"></div>
+
+          <!-- form footer: contains the form's action buttons -->
+          <footer class="form-actions">
+            <button type="reset" class="btn btn--ghost" id="profile-reset-btn">Discard changes</button>
+            <button type="submit" class="btn btn--dark" id="profile-save-btn">Save changes</button>
+          </footer>
+        </form>
+      </section>
+
+      <!-- Sidebar -->
+      <aside class="profile-sidebar">
+
+        <!-- Membership card -->
+        <section class="card card--plan" aria-label="Membership plan">
+          <div class="plan-tier">
+            <div>
+              <p class="plan-tier__name">Premium</p>
+              <p class="plan-tier__renewal">Renews 19 May 2026</p>
+            </div>
+            <span class="plan-tier__badge">Active</span>
+          </div>
+
+          <ul class="plan-perks" aria-label="Included in your plan">
+            <li class="plan-perk">
+              Unlimited bookings
+              <span class="plan-perk__yes">Included</span>
+            </li>
+            <li class="plan-perk">
+              Trainer sessions
+              <span class="plan-perk__yes">Included</span>
+            </li>
+            <li class="plan-perk">
+              Equipment reserve
+              <span class="plan-perk__yes">Included</span>
+            </li>
+            <li class="plan-perk">
+              Waitlist priority
+              <span class="plan-perk__yes">Included</span>
+            </li>
+          </ul>
+
+          <a href="#" class="btn btn--dark btn--full" id="manage-plan-btn">Manage plan</a>
+        </section>
+
+        <!-- Physical Stats -->
+        <section class="card" aria-labelledby="physical-stats-heading">
+          <header class="card__header">
+            <h2 class="card__title" id="physical-stats-heading">Physical Stats</h2>
+            <p class="card__subtitle card__subtitle--right">Edit your physical stats</p>
+          </header>
+
+          <form class="form form--stats" id="physical-stats-form" novalidate>
+            <div class="form-row form-row--two">
+              <div class="form-group">
+                <label class="form-label" for="weight">Weight (kg)</label>
+                <input class="form-input" type="number" id="weight" name="weight" value="75.0" step="0.1" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="height">Height (cm)</label>
+                <input class="form-input" type="number" id="height" name="height" value="180" step="1" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="body-fat">Body Fat (%) <span class="form-label__optional">(optional)</span></label>
+              <input class="form-input" type="number" id="body-fat" name="body_fat" value="15.5" step="0.1">
+            </div>
+            <footer class="form-actions form-actions--stats">
+              <button type="submit" class="btn btn--dark" id="stats-save-btn">Update Stats</button>
+            </footer>
+          </form>
+        </section>
+
+
+
+      </aside>
+    </div>
+
+  </main>
+
+  <!-- ── Footer ──────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="footer__inner container">
+      <p class="footer__brand">FlowGym</p>
+      <p class="footer__copy">&copy; 2026 FlowGym. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>

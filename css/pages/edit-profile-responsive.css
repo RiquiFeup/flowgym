@@ -1,0 +1,206 @@
+/* ════════════════════════════════════════════════════════════
+   pages/profile-responsive.css — Responsive overrides for the
+   profile page only.
+   Load order: after profile.css
+   ════════════════════════════════════════════════════════════ */
+
+/* ── Tablet / small laptop (≤1024px) ──────────────────────── */
+@media (max-width: 1024px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-sidebar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: var(--space-6);
+  }
+
+
+}
+
+/* ── Mobile landscape / large phone (≤768px) ───────────────── */
+@media (max-width: 768px) {
+  /* Hero: stack vertically, center everything */
+  .profile-hero {
+    padding-block: var(--space-8) var(--space-6);
+  }
+
+  .profile-hero__inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-5);
+  }
+
+  .profile-hero__info {
+    width: 100%;
+  }
+
+  .profile-hero__name-row {
+    justify-content: center;
+  }
+
+  .profile-hero__meta {
+    justify-content: center;
+  }
+
+  .profile-hero__name {
+    font-size: var(--text-3xl);
+  }
+
+  /* Stats: horizontally scrollable strip */
+  .profile-stats {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    border-radius: var(--radius-xl);
+  }
+  .profile-stats::-webkit-scrollbar { display: none; }
+
+  .profile-stats__item {
+    padding: var(--space-4) var(--space-5);
+    min-width: 80px;
+    flex-shrink: 0;
+  }
+
+  /* Grid: single column */
+  .profile-grid {
+    padding-block: var(--space-6);
+    gap: var(--space-6);
+  }
+
+  /* Sidebar: single column */
+  .profile-sidebar {
+    grid-template-columns: 1fr;
+  }
+
+
+  /* Form: single column */
+  .form-row--two {
+    grid-template-columns: 1fr;
+  }
+
+  /* Bigger touch targets for inputs */
+  .form-input {
+    padding: 0.8em 0.9em;
+    font-size: var(--text-base);
+  }
+
+  .form-input--prefixed {
+    padding-left: 2em;
+  }
+
+  .form-input--suffixed {
+    padding-right: 3em;
+  }
+
+  /* Cancel buttons: easier to tap */
+  .class-item__cancel {
+    padding: 0.5em 0.9em;
+    font-size: var(--text-sm);
+  }
+
+  .class-item {
+    padding: var(--space-4) 0;
+  }
+}
+
+/* ── Small phone portrait (≤480px) ────────────────────────── */
+@media (max-width: 480px) {
+  .profile-page {
+    padding-top: calc(var(--nav-height) + var(--space-4));
+  }
+
+  .profile-hero {
+    padding-block: var(--space-6) var(--space-5);
+  }
+
+  .profile-hero__name {
+    font-size: var(--text-2xl);
+  }
+
+  /* Avatar slightly smaller */
+  .profile-avatar {
+    width: 96px;
+    height: 96px;
+  }
+
+  .profile-card {
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+  }
+
+  .profile-card__header {
+    margin-bottom: var(--space-4);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+  }
+
+  /* Form actions: stacked full-width */
+  .form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: var(--space-3);
+  }
+
+  .form-actions .btn {
+    width: 100%;
+    justify-content: center;
+    padding: 0.85em 1.4em;
+  }
+
+  /* Plan badge: compact */
+  .plan-badge {
+    padding: var(--space-3);
+    gap: var(--space-2);
+    border-radius: var(--radius-md);
+  }
+
+  .plan-badge__icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Stats scale down */
+  .profile-stats__value {
+    font-size: var(--text-xl);
+  }
+
+  .profile-stats__label {
+    font-size: 0.65rem;
+  }
+
+  .profile-grid {
+    padding-block: var(--space-5);
+    gap: var(--space-4);
+  }
+}
+
+/* ── Very small phone (≤375px) ─────────────────────────────── */
+@media (max-width: 375px) {
+  .profile-hero__name {
+    font-size: var(--text-xl);
+  }
+
+  .profile-stats__item {
+    padding: var(--space-3);
+    min-width: 70px;
+  }
+
+  .badge {
+    font-size: 0.65rem;
+    padding: 0.18em 0.6em;
+  }
+
+  .plan-perks {
+    gap: var(--space-2);
+  }
+
+  .profile-card {
+    padding: var(--space-4);
+  }
+}
