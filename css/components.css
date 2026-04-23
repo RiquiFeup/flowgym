@@ -1,0 +1,161 @@
+@import url('buttons.css');
+@import url('badges.css');
+@import url('cards.css');
+
+/* ==========================================================================
+   Typography
+   ========================================================================== */
+
+.section-title {
+  font-size: var(--text-5xl);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   Navbar
+   ========================================================================== */
+
+.navbar {
+  width: 100%;
+  max-width: min(100%, 78rem);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-xl);
+  background: color-mix(in srgb, var(--color-dark) 85%, transparent);
+  border: 1px solid color-mix(in srgb, #ffffff 8%, transparent);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.navbar .logo,
+.navbar .nav-item {
+  color: #ffffff;
+}
+
+
+
+/* ==========================================================================
+   Logo
+   ========================================================================== */
+
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-dark);
+  letter-spacing: -0.02em;
+}
+
+.logo--light {
+  color: var(--color-surface);
+}
+
+/* ==========================================================================
+   Nav list
+   ========================================================================== */
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.nav-item {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  transition:
+    background-color var(--transition-fast),
+    color            var(--transition-fast),
+    transform        var(--transition-fast);
+}
+
+.nav-item:hover {
+  background-color: color-mix(in srgb, #ffffff 8%, transparent);
+  color: var(--color-green-muted);
+  transform: translateY(-1px);
+}
+
+.nav-item.active {
+  background: color-mix(in srgb, var(--color-green) 12%, transparent);
+  color: var(--color-green-muted);
+}
+
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.footer {
+  background:
+    radial-gradient(circle at top left, color-mix(in srgb, var(--color-green) 16%, transparent), transparent 34%),
+    var(--gradient-footer);
+  color: #ffffff;
+  padding-block: var(--space-12);
+  padding-inline: max(var(--container-pad), calc((100% - var(--container-width)) / 2 + var(--container-pad)));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.footer-tagline {
+  font-size: var(--text-sm);
+  color: color-mix(in srgb, #ffffff 58%, transparent);
+  margin-top: var(--space-2);
+}
+
+.footer-nav {
+  display: flex;
+  gap: var(--space-6);
+}
+
+.footer-link {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: color-mix(in srgb, #ffffff 68%, transparent);
+  transition: color var(--transition-fast);
+}
+
+.footer-link:hover {
+  color: var(--color-green-muted);
+}
+
+.footer-copy {
+  width: 100%;
+  font-size: var(--text-xs);
+  color: color-mix(in srgb, #ffffff 38%, transparent);
+  text-align: center;
+  padding-top: var(--space-8);
+  border-top: 1px solid color-mix(in srgb, #ffffff 10%, transparent);
+}
+
+.footer-contact {
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: color-mix(in srgb, #ffffff 68%, transparent);
+}
+
+.footer-contact a {
+  transition: color var(--transition-fast);
+}
+
+.footer-contact a:hover {
+  color: var(--color-green-muted);
+}

@@ -1,0 +1,125 @@
+/* ==========================================================================
+   Responsive overrides for home page styling
+   ========================================================================== */
+
+/* Layout & Typography shifts for tablets/smaller laptops */
+@media (max-width: 1080px) {
+  /* Grid conversions to Single Column */
+  .hero,
+  .about.container,
+  .classes-row,
+  .classes-row--reverse {
+    grid-template-columns: 1fr;
+  }
+
+  /* Structural Gap Overrides */
+  .hero,
+  .classes-row,
+  .classes-row--reverse {
+    gap: 3rem;
+  }
+  .about.container {
+    gap: 3.5rem;
+  }
+
+  /* Typography scaled down for 1080px */
+  .hero-title {
+    font-size: 4rem;
+    max-width: 12ch;
+  }
+  .about-title {
+    font-size: 3.2rem;
+  }
+  .stats-value {
+    font-size: 2.5rem;
+  }
+  .plan-price strong {
+    font-size: 4rem;
+  }
+  .classes-heading {
+    font-size: 2.6rem;
+  }
+
+  /* Layout tweaks */
+  .hero-visuals  { min-height: 34rem; }
+  .about-images  { min-height: 36rem; }
+
+  .hero-athlete {
+    margin-inline: auto;
+  }
+
+  .plans.container {
+    grid-template-columns: 1fr;
+  }
+
+  .plan--image {
+    min-height: 24rem;
+    order: -1;
+  }
+}
+
+/* Layout shifts for mobile devices */
+@media (max-width: 720px) {
+  .hero {
+    padding-top: calc(var(--nav-height) + var(--space-16));
+    padding-bottom: var(--space-16);
+    gap: 2rem;
+  }
+
+  /* Typography minimum sizes for mobile */
+  .hero-title {
+    font-size: 3rem;
+  }
+  .about-title {
+    font-size: 2.5rem;
+  }
+  .stats-value {
+    font-size: 2.1rem;
+  }
+  .plan-price strong {
+    font-size: 3.2rem;
+  }
+  .classes-heading {
+    font-size: 2rem;
+  }
+
+  .hero-visuals::before {
+    inset: 0;
+  }
+
+  .hero-athlete {
+    width: 100%;
+    height: 31rem;
+    padding: 0.75rem;
+  }
+
+  .about-images  { min-height: 30rem; }
+
+  .about-img--back {
+    width: 74%;
+    height: 22rem;
+  }
+
+  .about-img--front {
+    width: 44%;
+    height: 16rem;
+    bottom: 1rem;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+  
+  .about.container {
+    gap: 2rem;
+  }
+
+  .classes-row {
+    padding-block: var(--space-10);
+    gap: 2rem;
+  }
+
+  .classes-media {
+    aspect-ratio: 1 / 1;
+  }
+}
