@@ -1,5 +1,17 @@
-/* ── Tablet / small laptop ──────────────────────── */
+/* ── Tablet / small laptop (≤1024px) ──────────────────────── */
 @media (max-width: 1024px) {
+  .profile-hero {
+    padding-block: var(--space-10) var(--space-8);
+  }
+
+  .profile-hero__inner {
+    gap: var(--space-6) var(--space-8);
+  }
+
+  .profile-stats {
+    width: 100%;
+  }
+
   .grid-sidebar {
     grid-template-columns: 1fr;
   }
@@ -10,8 +22,6 @@
     align-items: start;
     gap: var(--space-6);
   }
-
-
 }
 
 /* ── Mobile landscape / large phone ───────────────── */
