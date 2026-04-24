@@ -113,3 +113,8 @@ main > section,
   padding-block: var(--space-20);
   position: relative;
 }
+
+/* ── Responsive Utilities ──────────────────────────────────── */
+@media (max-width: 1080px) {
+  .desktop-only { display: none; }
+}

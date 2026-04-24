@@ -15,12 +15,7 @@
   .plans { grid-template-columns: 1fr; }
 
   .plan-img {
-    min-height: 24rem;
-    max-height: 32rem;
-    order: -1;
-    object-fit: cover;
-    width: 100%;
-    height: auto;
+    display: none;
   }
 
   .hero-title           { font-size: var(--text-display-lg); max-width: none; }
@@ -42,8 +37,6 @@
     padding-bottom: var(--space-16);
     gap: var(--space-8);
   }
-
-  .plan-img { display: none; }
 
   .hero-title           { font-size: var(--text-display-md); }
   .about-title          { font-size: var(--text-display-sm); }
@@ -88,6 +81,4 @@
   .about-title { font-size: var(--text-2xl); }
 
   .card-plan { padding: var(--space-8) var(--space-6); }
-
-  .plan-img { min-height: 16rem; }
 }
