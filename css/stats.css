@@ -9,8 +9,7 @@
 }
 
 /* Stat value + label — shared across all variants */
-.stat-box .stats-value,
-.stat-box .profile-stats__value {
+.stat-box .stats-value {
   display: block;
   font-family: var(--font-display);
   font-size: clamp(2rem, 3.4vw, 3.25rem);
@@ -19,8 +18,7 @@
   color: var(--color-dark);
 }
 
-.stat-box .stats-label,
-.stat-box .profile-stats__label {
+.stat-box .stats-label {
   display: block;
   margin-top: 0.4rem;
   font-size: var(--text-xs);

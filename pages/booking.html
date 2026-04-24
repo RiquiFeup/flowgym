@@ -33,13 +33,13 @@
 
   <body>
     <header class="header">
-      <nav class="navbar" aria-label="Main navigation">
+      <nav class="navbar">
         <a href="home.html" class="logo">FlowGym</a>
 
         <ul class="nav-list">
           <li><a href="home.html">Home</a></li>
           <li><a href="equipment.html">Equipment</a></li>
-          <li><a href="booking.html" aria-current="page">Booking</a></li>
+          <li><a href="booking.html">Booking</a></li>
           <li><a href="trainers.html">Trainers</a></li>
           <li><a href="plans.html">Plans</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -53,7 +53,6 @@
       <!-- Hero banner -->
       <section
         class="booking-hero pt-nav--tight"
-        aria-labelledby="booking-heading"
       >
         <div class="container">
           <div class="booking-hero__panel">
@@ -68,7 +67,7 @@
             </header>
 
             <!-- Quick stats about this week's schedule -->
-            <dl class="booking-hero__stats" aria-label="Schedule summary">
+            <dl class="booking-hero__stats">
               <div class="stat-box stat-box--dark">
                 <dt>This week</dt>
                 <dd>38 sessions</dd>
@@ -90,18 +89,16 @@
       <section
         class="section-shell section-shell--tight"
         id="schedule"
-        aria-label="Class schedule and booking"
       >
         <div class="container stack-lg">
           <!-- Filter controls -->
-          <form class="filters-bar" aria-label="Filter classes">
+          <form class="filters-bar">
             <label class="form-input form-input--inline booking-filter--search" for="filter-search">
               <span>Search</span>
               <input
                 id="filter-search"
                 type="search"
                 placeholder="Search class or coach"
-                aria-label="Search classes"
               />
             </label>
             <label class="form-input form-input--inline">
@@ -131,15 +128,14 @@
           </form>
 
           <!-- Weekly timetable -->
-          <div class="schedule-shell surface">
+          <div class="schedule-shell card card--bare">
             <!-- role="grid" makes the visual grid navigable for AT users -->
-            <table class="schedule-table" role="grid" aria-label="Weekly class timetable">
+            <table class="schedule-table" role="grid">
               <thead>
                 <tr>
                   <th
                     class="schedule-table__corner"
                     scope="col"
-                    aria-label="Time"
                   >
                     Time
                   </th>
@@ -731,7 +727,6 @@
                   <td rowspan="4" class="schedule-cell is-today">
                     <article
                       class="class-card class-card--combat class-card--selected is-live"
-                      aria-selected="true"
                     >
                       <time class="class-card__time" datetime="19:00"
                         >19:00</time
@@ -872,9 +867,7 @@
 
           <!-- Selected class detail panel -->
           <section
-            class="selection-strip surface"
-            aria-label="Selected class details"
-            aria-live="polite"
+            class="selection-strip card card--bare"
           >
             <div class="selection-strip__class">
               <p class="eyebrow">Selected class</p>
@@ -947,7 +940,7 @@
           <a href="home.html" class="logo logo--light">FlowGym</a>
           <p class="footer-tagline">Move Better. Live Better.</p>
         </div>
-        <nav aria-label="Footer navigation">
+        <nav>
           <ul class="footer-nav">
             <li><a href="booking.html">Booking</a></li>
             <li><a href="trainers.html">Trainers</a></li>

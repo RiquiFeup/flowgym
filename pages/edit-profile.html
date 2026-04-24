@@ -31,7 +31,7 @@
 
   <body>
     <header class="header">
-      <nav class="navbar" aria-label="Main navigation">
+      <nav class="navbar">
         <a href="home.html" class="logo">FlowGym</a>
 
         <ul class="nav-list">
@@ -51,7 +51,7 @@
 
     <main class="profile-page pt-nav--compact" id="main-content">
       <!-- Profile hero banner -->
-      <section class="profile-hero" aria-labelledby="profile-name">
+      <section class="profile-hero">
         <div class="profile-hero__inner container">
           <!-- Avatar — figure wraps the image and its interactive overlay -->
           <div class="avatar-editor" id="profile-avatar-container">
@@ -71,7 +71,6 @@
               id="avatar-upload"
               accept="image/*"
               class="avatar-editor__input"
-              aria-label="Upload new profile photo"
             />
           </div>
 
@@ -85,26 +84,26 @@
             </div>
             <p class="profile-hero__meta">
               <span>@alexferreira</span>
-              <span class="profile-hero__sep" aria-hidden="true">·</span>
+              <span class="profile-hero__sep">·</span>
               <span>Member since March 2024</span>
-              <span class="profile-hero__sep" aria-hidden="true">·</span>
+              <span class="profile-hero__sep">·</span>
               <span class="profile-hero__plan">Premium Plan</span>
             </p>
           </div>
 
           <!-- Activity quick stats -->
-          <ul class="profile-stats" aria-label="Activity stats">
+          <ul class="profile-stats">
             <li class="stat-box">
-              <span class="profile-stats__value">24</span>
-              <span class="profile-stats__label">Classes attended</span>
+              <span class="stats-value">24</span>
+              <span class="stats-label">Classes attended</span>
             </li>
             <li class="stat-box">
-              <span class="profile-stats__value">3</span>
-              <span class="profile-stats__label">Active bookings</span>
+              <span class="stats-value">3</span>
+              <span class="stats-label">Active bookings</span>
             </li>
             <li class="stat-box">
-              <span class="profile-stats__value">12</span>
-              <span class="profile-stats__label">Reviews left</span>
+              <span class="stats-value">12</span>
+              <span class="stats-label">Reviews left</span>
             </li>
           </ul>
         </div>
@@ -113,7 +112,7 @@
       <!-- Content grid: main form + sidebar -->
       <div class="container grid-sidebar">
         <!-- Edit profile form -->
-        <section class="card" aria-labelledby="edit-profile-heading">
+        <section class="card">
           <header class="card__header">
             <h2 class="card__title" id="edit-profile-heading">Edit Profile</h2>
             <p class="card__subtitle">Update your personal information</p>
@@ -155,7 +154,7 @@
               <div class="form-group">
                 <label class="form-label" for="username">Username</label>
                 <div class="form-input-wrap">
-                  <span class="form-input-prefix" aria-hidden="true">@</span>
+                  <span class="form-input-prefix">@</span>
                   <input
                     class="form-input form-input--prefixed"
                     type="text"
@@ -197,7 +196,7 @@
               </div>
             </fieldset>
 
-            <hr class="form-divider" aria-hidden="true" />
+            <hr class="form-divider" />
 
             <fieldset class="form-fieldset">
               <legend class="form-legend">Change Password</legend>
@@ -215,14 +214,7 @@
                     autocomplete="current-password"
                     placeholder="••••••••"
                   />
-                  <button
-                    type="button"
-                    class="form-input-toggle"
-                    aria-controls="current-password"
-                    aria-label="Show current password"
-                  >
-                    Show
-                  </button>
+                  <button type="button" class="form-input-toggle">Show</button>
                 </div>
               </div>
 
@@ -240,12 +232,7 @@
                       autocomplete="new-password"
                       placeholder="••••••••"
                     />
-                    <button
-                      type="button"
-                      class="form-input-toggle"
-                      aria-controls="new-password"
-                      aria-label="Show new password"
-                    >
+                    <button type="button" class="form-input-toggle">
                       Show
                     </button>
                   </div>
@@ -263,12 +250,7 @@
                       autocomplete="new-password"
                       placeholder="••••••••"
                     />
-                    <button
-                      type="button"
-                      class="form-input-toggle"
-                      aria-controls="confirm-password"
-                      aria-label="Show confirm password"
-                    >
+                    <button type="button" class="form-input-toggle">
                       Show
                     </button>
                   </div>
@@ -280,7 +262,6 @@
               class="form-feedback"
               id="profile-form-feedback"
               role="alert"
-              aria-live="polite"
             ></div>
 
             <footer class="form-actions">
@@ -301,16 +282,16 @@
         <!-- Sidebar -->
         <aside class="profile-sidebar">
           <!-- Membership plan card -->
-          <section class="card" aria-labelledby="plan-heading">
+          <section class="card">
             <div class="plan-tier">
               <div>
-                <p class="plan-tier__name" id="plan-heading">Premium</p>
+                <h2 class="plan-tier__name" id="plan-heading">Premium</h2>
                 <p class="plan-tier__renewal">Renews 19 May 2026</p>
               </div>
               <span class="plan-tier__badge">Active</span>
             </div>
 
-            <ul class="plan-perks" aria-label="Included in your plan">
+            <ul class="plan-perks">
               <li class="plan-perk">
                 Unlimited bookings <span class="plan-perk__yes">Included</span>
               </li>
@@ -331,7 +312,7 @@
           </section>
 
           <!-- Physical stats form -->
-          <section class="card" aria-labelledby="physical-stats-heading">
+          <section class="card">
             <header class="card__header">
               <h2 class="card__title" id="physical-stats-heading">
                 Physical Stats
@@ -402,7 +383,7 @@
           <a href="home.html" class="logo logo--light">FlowGym</a>
           <p class="footer-tagline">Move Better. Live Better.</p>
         </div>
-        <nav aria-label="Footer navigation">
+        <nav>
           <ul class="footer-nav">
             <li><a href="booking.html">Booking</a></li>
             <li><a href="trainers.html">Trainers</a></li>

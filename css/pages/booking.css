@@ -21,7 +21,7 @@ main.booking-page { overflow: clip; }
   border-radius: var(--radius-2xl);
   border: var(--border-thin);
   border-left: 0;
-  background: linear-gradient(90deg, #f7faf7 0%, #dbe7e0 35%, #0d2b21 100%);
+  background: linear-gradient(90deg, var(--color-surface) 0%, var(--color-surface-hover) 35%, var(--color-green-dark) 100%);
   box-shadow: var(--shadow-sm);
 }
 
@@ -47,8 +47,8 @@ main.booking-page { overflow: clip; }
   grid-template-columns: 1.35fr repeat(4, minmax(10rem, 1fr));
   gap: var(--space-4);
   padding: var(--space-4);
-  background: #eef3ef;
-  border: 1px solid rgba(3, 19, 15, 0.08);
+  background: var(--color-surface-hover);
+  border: var(--border-thin);
   border-radius: var(--radius-xl);
   box-shadow: 0 14px 34px rgba(6, 22, 17, 0.07);
 }
@@ -67,7 +67,7 @@ main.booking-page { overflow: clip; }
 .selection-strip__coach { padding: var(--space-8); }
 
 .selection-strip__class {
-  background: #0b2f24;
+  background: var(--color-green-dark);
   color: var(--color-on-primary);
 }
 
@@ -99,7 +99,7 @@ main.booking-page { overflow: clip; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
   align-content: center;
-  border-left: 1px solid rgba(18, 32, 25, 0.08);
+  border-left: var(--border-thin);
   background: var(--color-surface-trans-84);
 }
 
@@ -114,7 +114,7 @@ main.booking-page { overflow: clip; }
 /* ── Coach panel ──────────────────────────────────────────── */
 .selection-strip__coach {
   background: var(--color-surface-trans-84);
-  border-left: 1px solid rgba(18, 32, 25, 0.08);
+  border-left: var(--border-thin);
 }
 
 .coach-eyebrow { margin-bottom: var(--space-5); }
@@ -131,7 +131,7 @@ main.booking-page { overflow: clip; }
   height: 6.8rem;
   object-fit: cover;
   border-radius: 999px;
-  border: 2px solid rgba(18, 32, 25, 0.12);
+  border: var(--border-thick);
 }
 
 .coach-panel__header {
@@ -143,7 +143,6 @@ main.booking-page { overflow: clip; }
 }
 
 .coach-panel__header h4 {
-  font-family: var(--font-display);
   font-size: clamp(1.7rem, 2vw, 2.5rem);
   line-height: 1;
   color: var(--color-dark);
