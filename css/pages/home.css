@@ -136,24 +136,11 @@ main {
   pointer-events: none;
 }
 
-.hero-tag {
-  position: absolute;
-  right: 2rem;
-  top: 1rem;
-  z-index: 0;
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  color: var(--color-dark-trans-68);
-  font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.28em;
-}
-
 .hero-athlete img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 62% center; 
+  object-position: 62% center;
   border-radius: calc(var(--radius-2xl) - 0.5rem);
   display: block;
   filter: saturate(0.86) contrast(1.04);
@@ -247,7 +234,7 @@ main {
   min-height: 28rem;
 }
 
-.plans > .section-title {
+.plans>.section-title {
   grid-column: 1 / -1;
   margin-bottom: var(--space-12);
 }
@@ -280,7 +267,7 @@ main {
   padding-block: var(--space-14);
 }
 
-.classes-row + .classes-row {
+.classes-row+.classes-row {
   border-top: 1px solid var(--color-border-plans);
 }
 
