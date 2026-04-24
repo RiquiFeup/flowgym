@@ -21,7 +21,7 @@
   border: 1.5px solid var(--btn-border);
   cursor: pointer;
   white-space: nowrap;
-  box-shadow: 0 12px 24px rgba(15, 15, 18, 0.10);
+  box-shadow: 0 12px 24px var(--color-ink-trans-10);
   transition:
     background-color var(--transition-fast),
     color            var(--transition-fast),
@@ -34,7 +34,7 @@
   background-color: var(--btn-hover-bg);
   color: var(--btn-hover-color);
   transform: translateY(-2px);
-  box-shadow: 0 18px 28px rgba(15, 15, 18, 0.14);
+  box-shadow: 0 18px 28px var(--color-ink-trans-14);
 }
 
 .btn:active { transform: scale(0.97); }
@@ -53,7 +53,7 @@
 .btn--outline-dark {
   --btn-bg:          var(--color-dark);
   --btn-color:       var(--color-on-primary);
-  --btn-border:      rgba(255, 255, 255, 0.35);
+  --btn-border:      var(--color-white-trans-35);
   --btn-hover-bg:    var(--color-dark-muted);
 }
 
@@ -80,8 +80,8 @@
 .btn--secondary {
   --btn-bg:          var(--color-on-primary);
   --btn-color:       var(--color-dark);
-  --btn-border:      rgba(18, 18, 20, 0.10);
-  --btn-hover-bg:    rgba(255, 255, 255, 0.35);
+  --btn-border:      var(--color-ink-trans-10);
+  --btn-hover-bg:    var(--color-white-trans-35);
   --btn-hover-color: var(--color-primary-hover);
   box-shadow: none;
 }
@@ -96,14 +96,14 @@
 /* ── Danger ─────────────────────────────────────────────────── */
 .btn--danger {
   --btn-bg:          transparent;
-  --btn-color:       #c0392b;
-  --btn-border:      rgba(192, 57, 43, 0.35);
-  --btn-hover-bg:    rgba(192, 57, 43, 0.07);
+  --btn-color:       var(--color-error);
+  --btn-border:      var(--color-error-trans-35);
+  --btn-hover-bg:    var(--color-error-trans-7);
   box-shadow: none;
 }
 
 .btn--danger:hover {
-  border-color: rgba(192, 57, 43, 0.6);
+  border-color: var(--color-error-trans-60);
 }
 
 /* ── Size modifiers ─────────────────────────────────────────── */

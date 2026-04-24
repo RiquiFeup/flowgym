@@ -78,7 +78,7 @@
 }
 
 .form-input:invalid:not(:placeholder-shown) {
-  border-color: rgba(192, 57, 43, 0.55);
+  border-color: var(--color-error-trans-55);
 }
 
 label.form-input--inline {
@@ -87,7 +87,7 @@ label.form-input--inline {
   gap: var(--space-2);
   min-height: 3rem;
   padding: 0.85rem 1rem;
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--color-white-trans-72);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
   color: var(--color-text-muted);
@@ -167,9 +167,9 @@ label.form-input--inline select {
 }
 
 .form-feedback--error {
-  background: rgba(192, 57, 43, 0.07);
-  color: #c0392b;
-  border: 1px solid rgba(192, 57, 43, 0.18);
+  background: var(--color-error-trans-7);
+  color: var(--color-error);
+  border: 1px solid var(--color-error-trans-18);
 }
 
 .form-actions {
