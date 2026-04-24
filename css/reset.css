@@ -1,0 +1,78 @@
+/* ==========================================================================
+   RESET — normalises default browser styles
+   Load FIRST, before any other stylesheet. Never edit after initial setup.
+   ========================================================================== */
+
+/* Universal box model — padding and border included in width */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Remove default margin and padding from all elements */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* Smooth scrolling and full page height */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Inherit body font everywhere and enable font smoothing */
+body {
+  font-family: inherit;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Responsive media by default */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Form elements inherit the body font (they don't by default) */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Prevent text overflow on headings and paragraphs */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* Remove list bullets and numbering */
+ul,
+ol {
+  list-style: none;
+}
+
+/* Links inherit colour and have no underline */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Buttons stripped of browser styles */
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font: inherit;
+}

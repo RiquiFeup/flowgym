@@ -1,0 +1,119 @@
+/* ==========================================================================
+   DESIGN TOKENS — global variables
+   ========================================================================== */
+
+:root {
+  /* --- Surfaces ---------------------------------------------------------- */
+  --color-bg:             #f5f3ef; 
+  --color-surface:        #f7faf7;
+  --color-surface-hover:  #e7eee8;
+  --color-surface-strong: #d9e3db;
+
+  /* --- Dark tones -------------------------------------------------------- */
+  --color-dark:       #0c1511;
+  --color-dark-muted: #16211b;
+
+  /* --- Green scale (dark → light) ----------------------------------------
+     green-dark  : hover states, text emphasis, CTA overrides
+     green       : primary action colour (buttons, accents)
+     green-mid   : alternative button shade
+     green-muted : subtle tints, footer hover, soft details
+  ------------------------------------------------------------------------- */
+  --color-green-dark:  #173729;
+  --color-green:       #1f4d3a;
+  --color-green-mid:   #284f3d;
+  --color-green-muted: #7fa089;
+
+  /* --- Text & borders ---------------------------------------------------- */
+  --color-text:          #122019;
+  --color-text-muted:    #56665d;
+  --color-border:        rgba(18, 32, 25, 0.09);
+  --color-border-strong: rgba(18, 32, 25, 0.16);
+  --color-border-plans:  rgba(31, 77, 58, 0.10);
+
+  /* --- Gradients & Overlays ---------------------------------------------- */
+  --gradient-footer:       linear-gradient(180deg, #101814, #09100d 72%);
+  --gradient-plan-dark:    linear-gradient(180deg, #16211b 0%, #0d1511 100%);
+  --gradient-plan-light:   linear-gradient(180deg, #f7faf7 0%, #e7eee8 100%);
+  --gradient-glass:        linear-gradient(145deg, rgba(248, 251, 248, 0.96), rgba(223, 232, 225, 0.88));
+  --gradient-img-overlay:  linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.22));
+  --gradient-card-overlay: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.20));
+
+  /* --- Transparencies / Overlays ----------------------------------------- */
+  --color-hero-tag:        rgba(232, 240, 235, 0.68);
+  --color-green-trans-8:   rgba(39, 77, 58, 0.08);
+  --color-green-trans-12:  rgba(39, 77, 58, 0.12);
+  --color-green-trans-16:  rgba(39, 77, 58, 0.16);
+  --color-green-trans-20:  rgba(39, 77, 58, 0.20);
+  --color-dark-trans-8:    rgba(23, 55, 41, 0.08); /* Glow variant */
+  --color-dark-trans-12:   rgba(12, 21, 17, 0.12);
+  --color-dark-trans-92:   rgba(12, 21, 17, 0.92);
+  --color-white-trans-4:   rgba(255, 255, 255, 0.04);
+  --color-white-trans-92:  rgba(255, 255, 255, 0.92);
+  --color-white-trans-98:  rgba(255, 248, 239, 0.98);
+  --color-surface-trans-78:rgba(247, 250, 247, 0.78);
+  --color-surface-trans-84:rgba(247, 250, 247, 0.84);
+  --color-surface-trans-86:rgba(247, 250, 247, 0.86);
+  --color-shadow-hero:     rgba(10, 10, 10, 0.24);
+
+  /* --- Typography -------------------------------------------------------- */
+  --font-display: 'Source Serif 4', serif;
+  --font-body:    'Inter', sans-serif;
+
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.25rem;
+  --text-2xl:  1.5rem;
+  --text-3xl:  1.875rem;
+  --text-4xl:  2.25rem;
+  --text-5xl:  3rem;
+  --text-6xl:  4.5rem;
+
+  /* --- Spacing ----------------------------------------------------------- */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* --- Border radius ----------------------------------------------------- */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-2xl:  36px;
+  --radius-pill: 9999px;
+
+  /* --- Borders ----------------------------------------------------------- */
+  --border-thin:  1px solid var(--color-border);
+  --border-thick: 2px solid var(--color-border-strong);
+
+  /* --- Shadows ----------------------------------------------------------- */
+  --shadow-sm:    0 8px 24px  rgba(12, 21, 17, 0.06);
+  --shadow-md:    0 18px 40px rgba(12, 21, 17, 0.10);
+  --shadow-lg:    0 30px 80px rgba(12, 21, 17, 0.14);
+  --shadow-soft:  0 16px 50px rgba(31, 77, 58, 0.10);
+  --shadow-glass: 0 14px 40px rgba(8,  18, 14, 0.10);
+
+  /* --- Layout ------------------------------------------------------------ */
+  --nav-height:      72px;
+  --container-width: 1280px;
+  --container-pad:   var(--space-8);
+
+  /* --- Transitions ------------------------------------------------------- */
+  --transition-fast:   150ms ease;
+  --transition-base:   250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 400ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+
+}
