@@ -3,8 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="FlowGym booking page — reserve your next class." />
-    <title>FlowGym — Booking</title>
+    <meta
+      name="description"
+      content="FlowGym booking page reserve your next class."
+    />
+    <title>FlowGym Booking</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,21 +24,19 @@
     <link rel="stylesheet" href="../css/badges.css" />
     <link rel="stylesheet" href="../css/cards.css" />
     <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/forms.css" />
+    <link rel="stylesheet" href="../css/stats.css" />
     <link rel="stylesheet" href="../css/pages/booking.css" />
   </head>
 
   <body>
     <header class="header">
-      <nav class="navbar">
+      <nav class="navbar" aria-label="Main navigation">
         <a href="home.html" class="logo">FlowGym</a>
 
         <ul class="nav-list">
-          <li>
-            <a href="home.html">Home</a>
-          </li>
-          <li>
-            <a href="equipment.html">Equipment</a>
-          </li>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="equipment.html">Equipment</a></li>
           <li><a href="booking.html" aria-current="page">Booking</a></li>
           <li><a href="trainers.html">Trainers</a></li>
           <li><a href="plans.html">Plans</a></li>
@@ -46,329 +47,918 @@
       </nav>
     </header>
 
-    <main class="booking-page">
-      <section class="booking-hero">
-        <div class="container booking-container-wide">
+    <main class="booking-page" id="main-content">
+      <!-- Hero banner -->
+      <section
+        class="booking-hero pt-nav--tight"
+        aria-labelledby="booking-heading"
+      >
+        <div class="container">
           <div class="booking-hero__panel">
-            <span class="eyebrow">Booking page</span>
-              <h1 class="display-title">Reserve your next class.</h1>
+            <header>
+              <p class="eyebrow">Booking</p>
+              <h1 class="display-title" id="booking-heading">
+                Reserve your next class.
+              </h1>
+              <p class="booking-hero__copy">
+                Explore the weekly schedule and book your spot in seconds.
+              </p>
+            </header>
 
-            <p class="booking-hero__copy">Explore the weekly schedule and book your spot in seconds.</p>
-
-            <dl class="booking-hero__stats" aria-label="Booking summary">
-              <div class="booking-stat">
+            <!-- Quick stats about this week's schedule -->
+            <dl class="booking-hero__stats" aria-label="Schedule summary">
+              <div class="stat-box stat-box--dark">
                 <dt>This week</dt>
                 <dd>38 sessions</dd>
               </div>
-              <div class="booking-stat">
+              <div class="stat-box stat-box--dark">
                 <dt>Peak time</dt>
-                <dd>18:00–20:00</dd>
+                <dd>18:00 - 20:00</dd>
               </div>
-              <div class="booking-stat">
+              <div class="stat-box stat-box--dark">
                 <dt>Focus</dt>
-                <dd>Strength  Combat  Recovery</dd>
+                <dd>Strength Combat Recovery</dd>
               </div>
             </dl>
           </div>
         </div>
       </section>
 
-      <section class="section-shell section-shell--tight" id="schedule">
-        <div class="container stack-lg booking-flow">
-          <div class="filters-bar" aria-label="Booking filters">
-            <label class="input-shell booking-filter booking-filter--search">
+      <!-- Schedule & booking flow -->
+      <section
+        class="section-shell section-shell--tight"
+        id="schedule"
+        aria-label="Class schedule and booking"
+      >
+        <div class="container stack-lg">
+          <!-- Filter controls -->
+          <form class="filters-bar" aria-label="Filter classes">
+            <label class="form-input form-input--inline booking-filter--search">
               <span>Search</span>
-              <input type="text" placeholder="Search class or coach" aria-label="Search classes" />
+              <input
+                type="search"
+                placeholder="Search class or coach"
+                aria-label="Search classes"
+              />
             </label>
-            <label class="select-shell booking-filter">
+            <label class="form-input form-input--inline">
               <span>Coach</span>
-              <select aria-label="Filter by coach"><option>All coaches</option></select>
+              <select>
+                <option value="">All coaches</option>
+              </select>
             </label>
-            <label class="select-shell booking-filter">
+            <label class="form-input form-input--inline">
               <span>Level</span>
-              <select aria-label="Filter by level"><option>All levels</option></select>
+              <select>
+                <option value="">All levels</option>
+              </select>
             </label>
-            <label class="select-shell booking-filter">
+            <label class="form-input form-input--inline">
               <span>Category</span>
-              <select aria-label="Filter by category"><option>All categories</option></select>
+              <select>
+                <option value="">All categories</option>
+              </select>
             </label>
-            <label class="select-shell booking-filter">
+            <label class="form-input form-input--inline">
               <span>Time</span>
-              <select aria-label="Filter by time"><option>Any time</option></select>
+              <select>
+                <option value="">Any time</option>
+              </select>
             </label>
+          </form>
+
+          <!-- Weekly timetable -->
+          <div class="schedule-shell surface">
+            <!-- role="grid" makes the visual grid navigable for AT users -->
+            <table class="schedule-table" aria-label="Weekly class timetable">
+              <thead>
+                <tr>
+                  <th
+                    class="schedule-table__corner"
+                    scope="col"
+                    aria-label="Time"
+                  >
+                    Time
+                  </th>
+                  <th class="schedule-day-head" scope="col">
+                    <strong>Monday</strong><span>Apr 22</span>
+                  </th>
+                  <th class="schedule-day-head is-today" scope="col">
+                    <strong>Tuesday</strong><span>Apr 23</span>
+                  </th>
+                  <th class="schedule-day-head" scope="col">
+                    <strong>Wednesday</strong><span>Apr 24</span>
+                  </th>
+                  <th class="schedule-day-head" scope="col">
+                    <strong>Thursday</strong><span>Apr 25</span>
+                  </th>
+                  <th class="schedule-day-head" scope="col">
+                    <strong>Friday</strong><span>Apr 26</span>
+                  </th>
+                  <th class="schedule-day-head" scope="col">
+                    <strong>Saturday</strong><span>Apr 27</span>
+                  </th>
+                  <th class="schedule-day-head" scope="col">
+                    <strong>Sunday</strong><span>Apr 28</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th class="schedule-times" scope="row" rowspan="4">
+                    <time datetime="07:00">07:00</time>
+                  </th>
+                  <td rowspan="4" class="schedule-cell">
+                    <article class="class-card class-card--strength">
+                      <time class="class-card__time" datetime="07:00"
+                        >07:00</time
+                      >
+                      <strong>Mobility Flow</strong>
+                      <small>Coach Inês 14 spots</small>
+                    </article>
+                  </td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td rowspan="4" class="schedule-cell">
+                    <article class="class-card">
+                      <time class="class-card__time" datetime="07:00"
+                        >07:00</time
+                      >
+                      <strong>Power Primer</strong>
+                      <small>Coach André - 9 spots</small>
+                    </article>
+                  </td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell is-today"></td>
+                  <td rowspan="4" class="schedule-cell">
+                    <article class="class-card">
+                      <time class="class-card__time" datetime="07:30"
+                        >07:30</time
+                      >
+                      <strong>Morning HIIT</strong>
+                      <small>Coach André 12 spots</small>
+                    </article>
+                  </td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <th class="schedule-times" scope="row" rowspan="4">
+                    <time datetime="08:00">08:00</time>
+                  </th>
+                  <td class="schedule-cell"></td>
+                  <td rowspan="4" class="schedule-cell is-today">
+                    <article class="class-card">
+                      <time class="class-card__time" datetime="08:00"
+                        >08:00</time
+                      >
+                      <strong>Functional Circuits</strong>
+                      <small>Coach André 10 spots</small>
+                    </article>
+                  </td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <th class="schedule-times" scope="row" rowspan="4">
+                    <time datetime="09:00">09:00</time>
+                  </th>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td rowspan="4" class="schedule-cell">
+                    <article class="class-card">
+                      <time class="class-card__time" datetime="09:00"
+                        >09:00</time
+                      >
+                      <strong>Full Body Circuit</strong>
+                      <small>Coach Leonor 14 spots</small>
+                    </article>
+                  </td>
+                  <td class="schedule-cell"></td>
+                  <td rowspan="4" class="schedule-cell">
+                    <article class="class-card">
+                      <time class="class-card__time" datetime="09:00"
+                        >09:00</time
+                      >
+                      <strong>Conditioning Combo</strong>
+                      <small>Coach Leonor 12 spots</small>
+                    </article>
+                  </td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <th class="schedule-times" scope="row" rowspan="4">
+                    <time datetime="10:00">10:00</time>
+                  </th>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td rowspan="4" class="schedule-cell">
+                    <article class="class-card">
+                      <time class="class-card__time" datetime="10:00"
+                        >10:00</time
+                      >
+                      <strong>Strength Basics</strong>
+                      <small>Coach André 8 spots</small>
+                    </article>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <th class="schedule-times" scope="row" rowspan="4">
+                    <time datetime="11:00">11:00</time>
+                  </th>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td rowspan="4" class="schedule-cell">
+                    <article class="class-card class-card--strength">
+                      <time class="class-card__time" datetime="11:00"
+                        >11:00</time
+                      >
+                      <strong>Barbell Basics</strong>
+                      <small>Coach Rita 10 spots</small>
+                    </article>
+                  </td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td rowspan="4" class="schedule-cell">
+                    <article class="class-card class-card--strength">
+                      <time class="class-card__time" datetime="11:00"
+                        >11:00</time
+                      >
+                      <strong>Mobility; Recover</strong>
+                      <small>Coach Inês 10 spots</small>
+                    </article>
+                  </td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <th class="schedule-times" scope="row" rowspan="4">
+                    <time datetime="12:00">12:00</time>
+                  </th>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td rowspan="4" class="schedule-cell">
+                    <article class="class-card class-card--strength">
+                      <time class="class-card__time" datetime="12:00"
+                        >12:00</time
+                      >
+                      <strong>Yoga Flow</strong>
+                      <small>Coach Inês 14 spots</small>
+                    </article>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td rowspan="4" class="schedule-cell">
+                    <article class="class-card">
+                      <time class="class-card__time" datetime="12:30"
+                        >12:30</time
+                      >
+                      <strong>Lunch Break Lift</strong>
+                      <small>Coach André 13 spots</small>
+                    </article>
+                  </td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <th class="schedule-times" scope="row" rowspan="4">
+                    <time datetime="13:00">13:00</time>
+                  </th>
+                  <td class="schedule-cell"></td>
+                  <td rowspan="4" class="schedule-cell is-today">
+                    <article class="class-card">
+                      <time class="class-card__time" datetime="13:00"
+                        >13:00</time
+                      >
+                      <strong>Recovery Session</strong>
+                      <small>Coach Inês 16 spots</small>
+                    </article>
+                  </td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <th class="schedule-times" scope="row" rowspan="4">
+                    <time datetime="14:00">14:00</time>
+                  </th>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <th class="schedule-times" scope="row" rowspan="4">
+                    <time datetime="15:00">15:00</time>
+                  </th>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <th class="schedule-times" scope="row" rowspan="4">
+                    <time datetime="16:00">16:00</time>
+                  </th>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td rowspan="4" class="schedule-cell">
+                    <article class="class-card class-card--combat">
+                      <time class="class-card__time" datetime="16:00"
+                        >16:00</time
+                      >
+                      <strong>Open Mat Boxing</strong>
+                      <small>Coach Miguel 6 spots</small>
+                    </article>
+                  </td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <th class="schedule-times" scope="row" rowspan="4">
+                    <time datetime="17:00">17:00</time>
+                  </th>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td rowspan="4" class="schedule-cell">
+                    <article class="class-card">
+                      <time class="class-card__time" datetime="17:00"
+                        >17:00</time
+                      >
+                      <strong>Core &amp; Stability</strong>
+                      <small>Coach Leonor 10 spots</small>
+                    </article>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td rowspan="4" class="schedule-cell">
+                    <article class="class-card">
+                      <time class="class-card__time" datetime="17:30"
+                        >17:30</time
+                      >
+                      <strong>Glutes &amp; Legs</strong>
+                      <small>Coach Rita 8 spots</small>
+                    </article>
+                  </td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <th class="schedule-times" scope="row" rowspan="4">
+                    <time datetime="18:00">18:00</time>
+                  </th>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td rowspan="4" class="schedule-cell">
+                    <article class="class-card">
+                      <time class="class-card__time" datetime="18:30"
+                        >18:30</time
+                      >
+                      <strong>Strength &amp; Conditioning</strong>
+                      <small>Coach Rita 12 spots</small>
+                    </article>
+                  </td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td rowspan="4" class="schedule-cell">
+                    <article class="class-card">
+                      <time class="class-card__time" datetime="18:30"
+                        >18:30</time
+                      >
+                      <strong>Engine Builder</strong>
+                      <small>Coach Leonor 8 spots</small>
+                    </article>
+                  </td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <th class="schedule-times" scope="row" rowspan="4">
+                    <time datetime="19:00">19:00</time>
+                  </th>
+                  <td rowspan="4" class="schedule-cell is-today">
+                    <article
+                      class="class-card class-card--combat class-card--selected is-live"
+                      aria-selected="true"
+                    >
+                      <time class="class-card__time" datetime="19:00"
+                        >19:00</time
+                      >
+                      <strong>Muay Thai Intermediate</strong>
+                      <small>Coach Miguel 4 spots</small>
+                    </article>
+                  </td>
+                  <td class="schedule-cell"></td>
+                  <td rowspan="4" class="schedule-cell">
+                    <article class="class-card class-card--combat">
+                      <time class="class-card__time" datetime="19:00"
+                        >19:00</time
+                      >
+                      <strong>Muay Thai Advanced</strong>
+                      <small>Coach Miguel 2 spots</small>
+                    </article>
+                  </td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td rowspan="4" class="schedule-cell">
+                    <article class="class-card class-card--combat">
+                      <time class="class-card__time" datetime="19:15"
+                        >19:15</time
+                      >
+                      <strong>Muay Thai Beginners</strong>
+                      <small>Coach Miguel 6 spots</small>
+                    </article>
+                  </td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <th class="schedule-times" scope="row" rowspan="4">
+                    <time datetime="20:00">20:00</time>
+                  </th>
+                  <td rowspan="4" class="schedule-cell">
+                    <article class="class-card">
+                      <time class="class-card__time" datetime="20:00"
+                        >20:00</time
+                      >
+                      <strong>Core Reset</strong>
+                      <small>Coach Leonor 8 spots</small>
+                    </article>
+                  </td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td rowspan="4" class="schedule-cell">
+                    <article class="class-card class-card--strength">
+                      <time class="class-card__time" datetime="20:15"
+                        >20:15</time
+                      >
+                      <strong>Guided Stretch</strong>
+                      <small>Coach Ins 10 spots</small>
+                    </article>
+                  </td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <th class="schedule-times" scope="row" rowspan="4">
+                    <time datetime="21:00">21:00</time>
+                  </th>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+                <tr>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell is-today"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                  <td class="schedule-cell"></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
+          <!-- /.schedule-shell -->
 
-          <section class="schedule-shell surface" aria-label="Weekly class schedule">
-            <div class="schedule-table">
-              <div class="schedule-table__corner">Time</div>
-              <div class="schedule-day-head"><strong>Monday</strong><span>Apr 22</span></div>
-              <div class="schedule-day-head is-today"><strong>Tuesday</strong><span>Apr 23</span></div>
-              <div class="schedule-day-head"><strong>Wednesday</strong><span>Apr 24</span></div>
-              <div class="schedule-day-head"><strong>Thursday</strong><span>Apr 25</span></div>
-              <div class="schedule-day-head"><strong>Friday</strong><span>Apr 26</span></div>
-              <div class="schedule-day-head"><strong>Saturday</strong><span>Apr 27</span></div>
-              <div class="schedule-day-head"><strong>Sunday</strong><span>Apr 28</span></div>
-
-              <div class="schedule-times">
-                <span class="time-0700">07:00</span>
-                <span class="time-0800">08:00</span>
-                <span class="time-0900">09:00</span>
-                <span class="time-1000">10:00</span>
-                <span class="time-1100">11:00</span>
-                <span class="time-1200">12:00</span>
-                <span class="time-1300">13:00</span>
-                <span class="time-1400">14:00</span>
-                <span class="time-1500">15:00</span>
-                <span class="time-1600">16:00</span>
-                <span class="time-1700">17:00</span>
-                <span class="time-1800">18:00</span>
-                <span class="time-1900">19:00</span>
-                <span class="time-2000">20:00</span>
-                <span class="time-2100">21:00</span>
-              </div>
-
-              <div class="schedule-column">
-                <article class="class-card class-card--strength class-card--t0700">
-                  <time class="class-card__time" datetime="07:00">07:00</time>
-                  <strong>Mobility Flow</strong>
-                  <small>Coach Inês</small>
-                  <small>14 spots</small>
-                </article>
-                <article class="class-card class-card--t1830">
-                  <time class="class-card__time" datetime="18:30">18:30</time>
-                  <strong>Strength &amp; Conditioning</strong>
-                  <small>Coach Rita</small>
-                  <small>12 spots</small>
-                </article>
-                <article class="class-card class-card--t2000">
-                  <time class="class-card__time" datetime="20:00">20:00</time>
-                  <strong>Core Reset</strong>
-                  <small>Coach Leonor</small>
-                  <small>8 spots</small>
-                </article>
-              </div>
-
-              <div class="schedule-column is-today">
-                <article class="class-card class-card--t0800">
-                  <time class="class-card__time" datetime="08:00">08:00</time>
-                  <strong>Functional Circuits</strong>
-                  <small>Coach André</small>
-                  <small>10 spots</small>
-                </article>
-                <article class="class-card class-card--t1300">
-                  <time class="class-card__time" datetime="13:00">13:00</time>
-                  <strong>Recovery Session</strong>
-                  <small>Coach Inês</small>
-                  <small>16 spots</small>
-                </article>
-                <article class="class-card class-card--combat class-card--selected is-live class-card--t1900">
-                  <time class="class-card__time" datetime="19:00">19:00</time>
-                  <strong>Muay Thai Intermediate</strong>
-                  <small>Coach Miguel</small>
-                  <small>4 spots</small>
-                </article>
-                <article class="class-card class-card--t2030">
-                  <time class="class-card__time" datetime="20:30">20:30</time>
-                  <strong>HIIT Express</strong>
-                  <small>Coach Rita</small>
-                  <small>9 spots</small>
-                </article>
-              </div>
-
-              <div class="schedule-column">
-                <article class="class-card class-card--t0730">
-                  <time class="class-card__time" datetime="07:30">07:30</time>
-                  <strong>Barbell Basics</strong>
-                  <small>Coach André</small>
-                  <small>11 spots</small>
-                </article>
-                <article class="class-card class-card--combat class-card--t1800">
-                  <time class="class-card__time" datetime="18:00">18:00</time>
-                  <strong>Boxing Fundamentals</strong>
-                  <small>Coach Miguel</small>
-                  <small>7 spots</small>
-                </article>
-                <article class="class-card class-card--t1915">
-                  <time class="class-card__time" datetime="19:15">19:15</time>
-                  <strong>Conditioning Lab</strong>
-                  <small>Coach Rita</small>
-                  <small>6 spots</small>
-                </article>
-                <article class="class-card class-card--t2015">
-                  <time class="class-card__time" datetime="20:15">20:15</time>
-                  <strong>Guided Stretch</strong>
-                  <small>Coach Inês</small>
-                  <small>10 spots</small>
-                </article>
-              </div>
-
-              <div class="schedule-column">
-                <article class="class-card class-card--t1230">
-                  <time class="class-card__time" datetime="12:30">12:30</time>
-                  <strong>Lunch Break Lift</strong>
-                  <small>Coach André</small>
-                  <small>13 spots</small>
-                </article>
-                <article class="class-card class-card--t1830">
-                  <time class="class-card__time" datetime="18:30">18:30</time>
-                  <strong>Engine Builder</strong>
-                  <small>Coach Leonor</small>
-                  <small>8 spots</small>
-                </article>
-                <article class="class-card class-card--strength class-card--t2015">
-                  <time class="class-card__time" datetime="20:15">20:15</time>
-                  <strong>Guided Stretch</strong>
-                  <small>Coach Inês</small>
-                  <small>10 spots</small>
-                </article>
-              </div>
-
-              <div class="schedule-column">
-                <article class="class-card class-card--t0700">
-                  <time class="class-card__time" datetime="07:00">07:00</time>
-                  <strong>Power Primer</strong>
-                  <small>Coach André</small>
-                  <small>9 spots</small>
-                </article>
-                <article class="class-card class-card--t1730">
-                  <time class="class-card__time" datetime="17:30">17:30</time>
-                  <strong>Glutes &amp; Legs</strong>
-                  <small>Coach Rita</small>
-                  <small>8 spots</small>
-                </article>
-                <article class="class-card class-card--combat class-card--t1900">
-                  <time class="class-card__time" datetime="19:00">19:00</time>
-                  <strong>Muay Thai Advanced</strong>
-                  <small>Coach Miguel</small>
-                  <small>2 spots</small>
-                </article>
-              </div>
-
-              <div class="schedule-column">
-                <article class="class-card class-card--t0900">
-                  <time class="class-card__time" datetime="09:00">09:00</time>
-                  <strong>Conditioning Combo</strong>
-                  <small>Coach Leonor</small>
-                  <small>12 spots</small>
-                </article>
-                <article class="class-card class-card--strength class-card--t1100">
-                  <time class="class-card__time" datetime="11:00">11:00</time>
-                  <strong>Mobility &amp; Recover</strong>
-                  <small>Coach Inês</small>
-                  <small>10 spots</small>
-                </article>
-                <article class="class-card class-card--combat class-card--t1600">
-                  <time class="class-card__time" datetime="16:00">16:00</time>
-                  <strong>Open Mat Boxing</strong>
-                  <small>Coach Miguel</small>
-                  <small>6 spots</small>
-                </article>
-              </div>
-
-              <div class="schedule-column">
-                <article class="class-card class-card--t1000">
-                  <time class="class-card__time" datetime="10:00">10:00</time>
-                  <strong>Strength Basics</strong>
-                  <small>Coach André</small>
-                  <small>8 spots</small>
-                </article>
-                  <article class="class-card class-card--strength class-card--t1200">
-                    <time class="class-card__time" datetime="12:00">12:00</time>
-                    <strong>Yoga Flow</strong>
-                    <small>Coach Inês</small>
-                    <small>14 spots</small>
-                  </article>
-                  <article class="class-card class-card--t1700">
-                    <time class="class-card__time" datetime="17:00">17:00</time>
-                    <strong>Core &amp; Stability</strong>
-                    <small>Coach Leonor</small>
-                    <small>10 spots</small>
-                  </article>
-                </div>
-            </div>
-          </section>
-
-          <section class="selection-strip surface" aria-label="Selected class details">
+          <!-- Selected class detail panel -->
+          <section
+            class="selection-strip surface"
+            aria-label="Selected class details"
+            aria-live="polite"
+          >
             <article class="selection-strip__class">
-              <span class="eyebrow">Selected class</span>
-              <h3>Muay Thai Intermediate</h3>
-              <p>A high-demand combat session with focused bag work, pad drills and conditioning rounds.</p>
+              <p class="eyebrow">Selected class</p>
+              <h2>Muay Thai Intermediate</h2>
+              <p>
+                A high-demand combat session with focused bag work, pad drills
+                and conditioning rounds.
+              </p>
             </article>
 
             <div class="selection-strip__meta">
-              <dl class="info-mini">
+              <dl class="stat-box stat-box--inline">
                 <dt>When</dt>
-                <dd><strong>Tuesday</strong> <small>Apr 23 · 19:00</small></dd>
+                <dd><strong>Tuesday</strong> <small>Apr 23 19:00</small></dd>
               </dl>
-              <dl class="info-mini">
+              <dl class="stat-box stat-box--inline">
                 <dt>Duration</dt>
                 <dd><strong>55 min</strong></dd>
               </dl>
-              <dl class="info-mini">
+              <dl class="stat-box stat-box--inline">
                 <dt>Level</dt>
                 <dd><strong>Intermediate</strong></dd>
               </dl>
-              <dl class="info-mini">
+              <dl class="stat-box stat-box--inline">
                 <dt>Spots left</dt>
                 <dd><strong>4 spots</strong></dd>
               </dl>
               <div class="selection-strip__actions">
                 <a href="#" class="btn btn--outline-green">Book this class</a>
-                <button class="bookmark-btn" aria-label="Save class">⌂</button>
               </div>
             </div>
 
             <article class="selection-strip__coach">
-              <span class="eyebrow coach-eyebrow">Coach</span>
+              <p class="eyebrow coach-eyebrow">Coach</p>
               <div class="coach-panel">
-                <img src="../assets/img_3.jpg" alt="Coach Miguel Silva" class="coach-panel__image" />
+                <img
+                  src="../assets/img_3.jpg"
+                  alt="Coach Miguel Silva"
+                  class="coach-panel__image"
+                  width="108"
+                  height="108"
+                />
                 <div class="coach-panel__content">
-                  <div class="coach-panel__header">
-                    <h4>Miguel Silva</h4>
-                    <span class="coach-panel__tag">Muay Thai / Boxing</span>
-                  </div>
-                  <div class="coach-panel__pills">
-                    <span>8 years coaching</span>
-                    <span>High-energy technical rounds</span>
-                  </div>
-                  <p>Specializes in striking technique, fight IQ and conditioning under pressure.</p>
+                  <header class="coach-panel__header">
+                    <h3>Miguel Silva</h3>
+                    <span class="badge badge--tag">Muay Thai / Boxing</span>
+                  </header>
+                  <ul class="coach-panel__pills">
+                    <li class="badge badge--tag">8 years coaching</li>
+                    <li class="badge badge--tag">
+                      High-energy technical rounds
+                    </li>
+                  </ul>
+                  <p>
+                    Specializes in striking technique, fight IQ and conditioning
+                    under pressure.
+                  </p>
+                </div>
               </div>
             </article>
           </section>
         </div>
+        <!-- /.container -->
       </section>
     </main>
 
     <footer class="footer" id="contact">
       <div class="footer-inner">
         <div class="footer-brand">
-          <a href="home.html" class="logo logo--light"> FlowGym </a>
+          <a href="home.html" class="logo logo--light">FlowGym</a>
           <p class="footer-tagline">Move Better. Live Better.</p>
         </div>
-
-        <nav>
+        <nav aria-label="Footer navigation">
           <ul class="footer-nav">
-            <li>
-              <a href="booking.html">Booking</a>
-            </li>
-            <li>
-              <a href="trainers.html">Trainers</a>
-            </li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="trainers.html">Trainers</a></li>
             <li><a href="plans.html">Plans</a></li>
-            <li>
-              <a href="equipment.html">Equipment</a>
-            </li>
+            <li><a href="equipment.html">Equipment</a></li>
           </ul>
         </nav>
-
-        <address class="footer-contact">
+        <address>
           <a href="mailto:flow@flowgym.com">flow@flowgym.com</a>
           <a href="tel:+351910000000">+351 910 000 000</a>
-          Rua do Porto, 123 — Porto, Portugal
+          <span>Rua do Porto, 123 Porto, Portugal</span>
         </address>
       </div>
-
-      <p class="footer-copy">&copy; 2026 FlowGym. All rights reserved.</p>
+      <p>&copy; 2026 FlowGym. All rights reserved.</p>
     </footer>
   </body>
 </html>

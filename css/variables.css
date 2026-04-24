@@ -1,10 +1,12 @@
+/* ==========================================================================
+   variables.css — Design tokens for FlowGym
+   ========================================================================== */
 
 :root {
   /* ── Surfaces ────────────────────────────────────────────── */
   --color-bg:             #f5f3ef;
   --color-surface:        #f7faf7;
   --color-surface-hover:  #e7eee8;
-  --color-surface-strong: #d9e3db;
 
   /* ── Dark tones ─────────────────────────────────────────── */
   --color-dark:       #0c1511;
@@ -16,7 +18,6 @@
   /* ── Greens ─────────────────────────────────────────────── */
   --color-green-dark:  #173729;
   --color-green:       #1f4d3a;
-  --color-green-mid:   #284f3d;
   --color-green-muted: #7fa089;
 
   /* ── Text & borders ─────────────────────────────────────── */
@@ -36,44 +37,39 @@
   --gradient-plan-dark:    linear-gradient(180deg, #16211b 0%, #0d1511 100%);
   --gradient-plan-light:   linear-gradient(180deg, #f7faf7 0%, #e7eee8 100%);
   --gradient-glass:        linear-gradient(145deg, rgba(248, 251, 248, 0.96), rgba(223, 232, 225, 0.88));
-  --gradient-img-overlay:  linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.22));
   --gradient-card-overlay: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.20));
 
-  /* ── Alpha tokens ────────────────────────────────────────── */
-  --color-dark-trans-68: color-mix(in srgb, var(--color-dark) 68%, transparent);
-  --color-white-trans-68: rgba(255, 255, 255, 0.68);
-  --color-primary-trans-12: color-mix(in srgb, var(--color-primary) 12%, transparent);
-  --color-dark-trans-85: color-mix(in srgb, var(--color-dark) 85%, transparent);
-  --color-primary-trans-16: color-mix(in srgb, var(--color-primary) 16%, transparent);
-  --color-gold-accent-trans-16: color-mix(in srgb, var(--color-gold-accent) 16%, transparent);
-  --color-white-trans-10: rgba(255, 255, 255, 0.10);
-  --color-white-trans-58: rgba(255, 255, 255, 0.58);
-  --color-primary-trans-20: color-mix(in srgb, var(--color-primary) 20%, transparent);
-  --color-white-trans-8: rgba(255, 255, 255, 0.08);
-  --color-white-trans-38: rgba(255, 255, 255, 0.38);
-  --color-white-warm-trans-98: rgba(255, 254, 248, 0.98);
-  --color-hero-tag:        rgba(232, 240, 235, 0.68);
-  --color-green-trans-8:   rgba(39, 77, 58, 0.08);
-  --color-green-trans-12:  rgba(39, 77, 58, 0.12);
-  --color-green-trans-16:  rgba(39, 77, 58, 0.16);
-  --color-green-trans-20:  rgba(39, 77, 58, 0.20);
-  --color-green-trans-32:  rgba(39, 77, 58, 0.32);
-  --color-dark-trans-8:    rgba(23, 55, 41, 0.08);
-  --color-dark-trans-12:   rgba(12, 21, 17, 0.12);
-  --color-dark-trans-92:   rgba(12, 21, 17, 0.92);
-  --color-white-trans-4:   rgba(255, 255, 255, 0.04);
-  --color-white-trans-92:  rgba(255, 255, 255, 0.92);
-  --color-white-trans-98:  rgba(255, 248, 239, 0.98);
-  --color-surface-trans-78:rgba(247, 250, 247, 0.78);
-  --color-surface-trans-84:rgba(247, 250, 247, 0.84);
-  --color-surface-trans-86:rgba(247, 250, 247, 0.86);
-  --color-shadow-hero:     rgba(10, 10, 10, 0.24);
+  /* ── Alpha tokens (only those actually used across the codebase) ── */
+  --color-dark-trans-8:        color-mix(in srgb, var(--color-dark) 8%, transparent);
+  --color-dark-trans-12:       color-mix(in srgb, var(--color-dark) 12%, transparent);
+  --color-dark-trans-68:       color-mix(in srgb, var(--color-dark) 68%, transparent);
+  --color-dark-trans-85:       color-mix(in srgb, var(--color-dark) 85%, transparent);
+  --color-dark-trans-92:       color-mix(in srgb, var(--color-dark) 92%, transparent);
+  --color-white-trans-4:       color-mix(in srgb, white 4%, transparent);
+  --color-white-trans-8:       color-mix(in srgb, white 8%, transparent);
+  --color-white-trans-38:      color-mix(in srgb, white 38%, transparent);
+  --color-white-trans-58:      color-mix(in srgb, white 58%, transparent);
+  --color-white-trans-68:      color-mix(in srgb, white 68%, transparent);
+  --color-white-trans-92:      color-mix(in srgb, white 92%, transparent);
+  --color-white-warm-trans-98: color-mix(in srgb, #fffef8 98%, transparent);
+  --color-white-trans-98:      color-mix(in srgb, #fff8ef 98%, transparent);
+  --color-green-trans-8:       color-mix(in srgb, var(--color-green) 8%, transparent);
+  --color-green-trans-12:      color-mix(in srgb, var(--color-green) 12%, transparent);
+  --color-green-trans-16:      color-mix(in srgb, var(--color-green) 16%, transparent);
+  --color-green-trans-20:      color-mix(in srgb, var(--color-green) 20%, transparent);
+  --color-green-trans-32:      color-mix(in srgb, var(--color-green) 32%, transparent);
+  --color-primary-trans-12:    color-mix(in srgb, var(--color-primary) 12%, transparent);
+  --color-primary-trans-16:    color-mix(in srgb, var(--color-primary) 16%, transparent);
+  --color-primary-trans-20:    color-mix(in srgb, var(--color-primary) 20%, transparent);
+  --color-gold-accent-trans-16:color-mix(in srgb, var(--color-gold-accent) 16%, transparent);
+  --color-surface-trans-78:    color-mix(in srgb, var(--color-surface) 78%, transparent);
+  --color-surface-trans-84:    color-mix(in srgb, var(--color-surface) 84%, transparent);
 
   /* ── Typography ─────────────────────────────────────────── */
   --font-display: 'Source Serif 4', serif;
   --font-body:    'Inter', sans-serif;
 
-  /* Typographic scale – body */
+  /* Scale — body */
   --text-xs:   0.75rem;
   --text-sm:   0.875rem;
   --text-base: 1rem;
@@ -82,15 +78,13 @@
   --text-2xl:  1.5rem;
   --text-3xl:  1.875rem;
   --text-4xl:  2.25rem;
-  --text-5xl:  3rem;
-  --text-6xl:  4.5rem;
 
-  /* Typographic scale – display */
-  --text-display-xl: 5rem;    /* hero / page titles */
-  --text-display-lg: 4.2rem;  /* section headlines */
-  --text-display-md: 3.35rem; /* sub-headlines */
-  --text-display-sm: 2.5rem;  /* card titles, smaller headings */
-  --text-price:      4.7rem;  /* large price figures */
+  /* Scale — display */
+  --text-display-xl: 5rem;
+  --text-display-lg: 4.2rem;
+  --text-display-md: 3.35rem;
+  --text-display-sm: 2.5rem;
+  --text-price:      4.7rem;
 
   /* ── Spacing ─────────────────────────────────────────────── */
   --space-1:  0.25rem;
@@ -107,7 +101,6 @@
   --space-16: 4rem;
   --space-20: 5rem;
   --space-24: 6rem;
-  --space-32: 8rem;
 
   /* ── Radii ───────────────────────────────────────────────── */
   --radius-sm:   4px;
@@ -125,7 +118,6 @@
   --shadow-sm:    0 8px 24px  rgba(12, 21, 17, 0.06);
   --shadow-md:    0 18px 40px rgba(12, 21, 17, 0.10);
   --shadow-lg:    0 30px 80px rgba(12, 21, 17, 0.14);
-  --shadow-soft:  0 16px 50px rgba(31, 77, 58, 0.10);
   --shadow-glass: 0 14px 40px rgba(8, 18, 14, 0.10);
 
   /* ── Layout ─────────────────────────────────────────────── */
@@ -138,5 +130,3 @@
   --transition-base:   250ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-bounce: 400ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
-
-

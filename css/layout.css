@@ -1,9 +1,6 @@
 /* ==========================================================================
-   LAYOUT — container, fixed header, structural utilities
-   Load THIRD, after reset.css and variables.css.
+   layout.css — Container, fixed header, structural utilities (layer 1)
    ========================================================================== */
-
-/* --- Body base ---------------------------------------------------------- */
 
 body {
   background:
@@ -15,8 +12,7 @@ body {
   font-size: var(--text-base);
 }
 
-/* --- Container ---------------------------------------------------------- */
-
+/* ── Container ────────────────────────────────────────────── */
 .container {
   width: 100%;
   max-width: var(--container-width);
@@ -24,9 +20,8 @@ body {
   padding-inline: var(--container-pad);
 }
 
-/* --- Header — fixed, floats above the hero ------------------------------ */
-/* pointer-events: none on the wrapper prevents blocking underlying content */
-
+/* ── Fixed header — floats above content ─────────────────── */
+/* pointer-events: none prevents the wrapper blocking underlying content */
 .header {
   position: fixed;
   top: var(--space-4);
@@ -36,12 +31,9 @@ body {
   pointer-events: none;
 }
 
-.header > * {
-  pointer-events: auto;
-}
+.header > * { pointer-events: auto; }
 
-/* --- Section title ------------------------------------------------------ */
-
+/* ── Section title ────────────────────────────────────────── */
 .section-title {
   font-family: var(--font-display);
   font-size: var(--text-3xl);
@@ -52,13 +44,7 @@ body {
   margin-bottom: var(--space-12);
 }
 
-/* --- Border utilities --------------------------------------------------- */
-
-.border-top    { border-top:    var(--border-thin); }
-.border-bottom { border-bottom: var(--border-thin); }
-
-/* --- Layout helpers ----------------------------------------------------- */
-
+/* ── Section shell ────────────────────────────────────────── */
 main > section,
 .section-shell {
   padding-block: var(--space-24);
@@ -68,6 +54,11 @@ main > section,
   padding-block: var(--space-2) var(--space-24);
 }
 
+/* ── Border utilities ─────────────────────────────────────── */
+.border-top    { border-top:    var(--border-thin); }
+.border-bottom { border-bottom: var(--border-thin); }
+
+/* ── Eyebrow label ────────────────────────────────────────── */
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -87,6 +78,7 @@ main > section,
   opacity: 0.35;
 }
 
+/* ── Display title ────────────────────────────────────────── */
 .display-title {
   font-family: var(--font-display);
   font-size: clamp(3rem, 7vw, 6.25rem);
@@ -95,6 +87,7 @@ main > section,
   color: var(--color-dark);
 }
 
+/* ── Lead text ────────────────────────────────────────────── */
 .lead {
   max-width: 38rem;
   color: var(--color-text-muted);
@@ -102,6 +95,18 @@ main > section,
   line-height: 1.75;
 }
 
+/* ── Stack spacing helpers ────────────────────────────────── */
 .stack-sm > * + * { margin-top: var(--space-3); }
 .stack-md > * + * { margin-top: var(--space-6); }
 .stack-lg > * + * { margin-top: var(--space-8); }
+
+/* -- Utilities --------------------------------------------- */
+.pt-nav {
+  padding-top: calc(var(--nav-height) + var(--space-20));
+}
+.pt-nav--tight {
+  padding-top: calc(var(--nav-height) + var(--space-12));
+}
+.pt-nav--compact {
+  padding-top: calc(var(--nav-height) + var(--space-10));
+}

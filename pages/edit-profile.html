@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Manage your FlowGym member profile — update your personal details, photo, and membership settings all in one place."
+      content="Manage your FlowGym member profile — update your personal details, photo, and membership settings."
     />
     <title>Edit Profile — FlowGym</title>
 
@@ -25,66 +25,62 @@
     <link rel="stylesheet" href="../css/components.css" />
     <link rel="stylesheet" href="../css/cards.css" />
     <link rel="stylesheet" href="../css/forms.css" />
-    <link rel="stylesheet" href="../css/responsive.css" />
+    <link rel="stylesheet" href="../css/stats.css" />
     <link rel="stylesheet" href="../css/pages/edit-profile.css" />
-    <link rel="stylesheet" href="../css/pages/edit-profile-responsive.css" />
   </head>
 
   <body>
     <header class="header">
-      <nav class="navbar">
+      <nav class="navbar" aria-label="Main navigation">
         <a href="home.html" class="logo">FlowGym</a>
 
         <ul class="nav-list">
-          <li>
-            <a href="home.html">Home</a>
-          </li>
-          <li>
-            <a href="equipment.html">Equipment</a>
-          </li>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="equipment.html">Equipment</a></li>
           <li><a href="booking.html">Booking</a></li>
           <li><a href="trainers.html">Trainers</a></li>
           <li><a href="plans.html">Plans</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
 
-        <a href="#" class="btn btn--secondary" id="nav-logout-btn">Log out</a>
+        <button type="button" class="btn btn--secondary" id="nav-logout-btn">
+          Log out
+        </button>
       </nav>
     </header>
 
-    <!-- ── Main content ────────────────────────────────────────── -->
-    <main class="profile-page" id="main-content">
+    <main class="profile-page pt-nav--compact" id="main-content">
       <!-- Profile hero banner -->
-      <section class="profile-hero" aria-label="Profile header">
+      <section class="profile-hero" aria-labelledby="profile-name">
         <div class="profile-hero__inner container">
-          <!-- Avatar: <figure> wraps the user's profile image and its interactive overlay -->
-          <div class="profile-avatar-wrap">
-            <div class="profile-avatar" id="profile-avatar-container">
-              <img
-                src="../assets/profile-avatar.png"
-                alt="Profile photo of Alex Ferreira"
-                class="profile-avatar__img"
-                id="profile-avatar-img"
-                width="120"
-                height="120"
-              />
-              <label class="profile-avatar__change" for="avatar-upload">
-                <span>Change</span>
-              </label>
-              <input
-                type="file"
-                id="avatar-upload"
-                accept="image/*"
-                class="profile-avatar__input"
-                aria-label="Upload profile photo"
-              />
-            </div>
-          </div>
+          <!-- Avatar — figure wraps the image and its interactive overlay -->
+          <figure class="profile-avatar" id="profile-avatar-container">
+            <img
+              src="../assets/profile-avatar.png"
+              alt="Profile photo of Alex Ferreira"
+              class="profile-avatar__img"
+              id="profile-avatar-img"
+              width="120"
+              height="120"
+            />
+            <label class="profile-avatar__change" for="avatar-upload">
+              <span>Change</span>
+            </label>
+            <input
+              type="file"
+              id="avatar-upload"
+              accept="image/*"
+              class="profile-avatar__input"
+              aria-label="Upload new profile photo"
+            />
+          </figure>
 
-          <!-- Name + role badge: groups a heading with its associated subheading/badge -->
+          <!-- Name, badge, and meta info -->
           <div class="profile-hero__info">
             <div class="profile-hero__name-row">
-              <h1 class="profile-hero__name">Alex Ferreira</h1>
+              <h1 class="profile-hero__name" id="profile-name">
+                Alex Ferreira
+              </h1>
               <span class="badge badge--member">Member</span>
             </div>
             <p class="profile-hero__meta">
@@ -96,17 +92,17 @@
             </p>
           </div>
 
-          <!-- Quick stats -->
+          <!-- Activity quick stats -->
           <ul class="profile-stats" aria-label="Activity stats">
-            <li class="profile-stats__item">
+            <li class="stat-box">
               <span class="profile-stats__value">24</span>
               <span class="profile-stats__label">Classes attended</span>
             </li>
-            <li class="profile-stats__item">
+            <li class="stat-box">
               <span class="profile-stats__value">3</span>
               <span class="profile-stats__label">Active bookings</span>
             </li>
-            <li class="profile-stats__item">
+            <li class="stat-box">
               <span class="profile-stats__value">12</span>
               <span class="profile-stats__label">Reviews left</span>
             </li>
@@ -114,19 +110,18 @@
         </div>
       </section>
 
-      <!-- ── Content grid ──────────────────────────────────────── -->
+      <!-- Content grid: main form + sidebar -->
       <div class="profile-grid container">
         <!-- Edit profile form -->
         <section class="card" aria-labelledby="edit-profile-heading">
-          <div class="card__header">
+          <header class="card__header">
             <h2 class="card__title" id="edit-profile-heading">Edit Profile</h2>
             <p class="card__subtitle">Update your personal information</p>
-          </div>
+          </header>
 
           <form class="form" id="profile-edit-form" novalidate>
             <input type="hidden" name="csrf_token" value="PLACEHOLDER_CSRF" />
 
-            <!-- fieldset groups related fields; legend provides an accessible label -->
             <fieldset class="form-fieldset">
               <legend class="form-legend">Personal details</legend>
 
@@ -187,10 +182,10 @@
               </div>
 
               <div class="form-group">
-                <label class="form-label" for="phone"
-                  >Phone number
-                  <span class="form-label__optional">(optional)</span></label
-                >
+                <label class="form-label" for="phone">
+                  Phone number
+                  <span class="form-label__optional">(optional)</span>
+                </label>
                 <input
                   class="form-input"
                   type="tel"
@@ -223,7 +218,8 @@
                   <button
                     type="button"
                     class="form-input-toggle"
-                    data-target="current-password"
+                    aria-controls="current-password"
+                    aria-label="Show current password"
                   >
                     Show
                   </button>
@@ -247,7 +243,8 @@
                     <button
                       type="button"
                       class="form-input-toggle"
-                      data-target="new-password"
+                      aria-controls="new-password"
+                      aria-label="Show new password"
                     >
                       Show
                     </button>
@@ -269,7 +266,8 @@
                     <button
                       type="button"
                       class="form-input-toggle"
-                      data-target="confirm-password"
+                      aria-controls="confirm-password"
+                      aria-label="Show confirm password"
                     >
                       Show
                     </button>
@@ -278,7 +276,6 @@
               </div>
             </fieldset>
 
-            <!-- Inline status feedback -->
             <div
               class="form-feedback"
               id="profile-form-feedback"
@@ -286,7 +283,6 @@
               aria-live="polite"
             ></div>
 
-            <!-- form footer: contains the form's action buttons -->
             <footer class="form-actions">
               <button
                 type="reset"
@@ -304,11 +300,11 @@
 
         <!-- Sidebar -->
         <aside class="profile-sidebar">
-          <!-- Membership card -->
-          <section class="card card--plan" aria-label="Membership plan">
+          <!-- Membership plan card -->
+          <section class="card" aria-labelledby="plan-heading">
             <div class="plan-tier">
               <div>
-                <p class="plan-tier__name">Premium</p>
+                <p class="plan-tier__name" id="plan-heading">Premium</p>
                 <p class="plan-tier__renewal">Renews 19 May 2026</p>
               </div>
               <span class="plan-tier__badge">Active</span>
@@ -316,20 +312,16 @@
 
             <ul class="plan-perks" aria-label="Included in your plan">
               <li class="plan-perk">
-                Unlimited bookings
-                <span class="plan-perk__yes">Included</span>
+                Unlimited bookings <span class="plan-perk__yes">Included</span>
               </li>
               <li class="plan-perk">
-                Trainer sessions
-                <span class="plan-perk__yes">Included</span>
+                Trainer sessions <span class="plan-perk__yes">Included</span>
               </li>
               <li class="plan-perk">
-                Equipment reserve
-                <span class="plan-perk__yes">Included</span>
+                Equipment reserve <span class="plan-perk__yes">Included</span>
               </li>
               <li class="plan-perk">
-                Waitlist priority
-                <span class="plan-perk__yes">Included</span>
+                Waitlist priority <span class="plan-perk__yes">Included</span>
               </li>
             </ul>
 
@@ -338,18 +330,18 @@
             >
           </section>
 
-          <!-- Physical Stats -->
+          <!-- Physical stats form -->
           <section class="card" aria-labelledby="physical-stats-heading">
-            <div class="card__header">
+            <header class="card__header">
               <h2 class="card__title" id="physical-stats-heading">
                 Physical Stats
               </h2>
               <p class="card__subtitle card__subtitle--right">
                 Edit your physical stats
               </p>
-            </div>
+            </header>
 
-            <form class="form form--stats" id="physical-stats-form" novalidate>
+            <form class="form" id="physical-stats-form" novalidate>
               <div class="form-row form-row--two">
                 <div class="form-group">
                   <label class="form-label" for="weight">Weight (kg)</label>
@@ -376,11 +368,12 @@
                   />
                 </div>
               </div>
+
               <div class="form-group">
-                <label class="form-label" for="body-fat"
-                  >Body Fat (%)
-                  <span class="form-label__optional">(optional)</span></label
-                >
+                <label class="form-label" for="body-fat">
+                  Body Fat (%)
+                  <span class="form-label__optional">(optional)</span>
+                </label>
                 <input
                   class="form-input"
                   type="number"
@@ -390,6 +383,7 @@
                   step="0.1"
                 />
               </div>
+
               <footer class="form-actions">
                 <button type="submit" class="btn btn--dark" id="stats-save-btn">
                   Update Stats
@@ -399,39 +393,30 @@
           </section>
         </aside>
       </div>
+      <!-- /.profile-grid -->
     </main>
 
-    <!-- ── Footer ──────────────────────────────────────────────── -->
     <footer class="footer" id="contact">
       <div class="footer-inner">
         <div class="footer-brand">
-          <a href="home.html" class="logo logo--light"> FlowGym </a>
+          <a href="home.html" class="logo logo--light">FlowGym</a>
           <p class="footer-tagline">Move Better. Live Better.</p>
         </div>
-
-        <nav>
+        <nav aria-label="Footer navigation">
           <ul class="footer-nav">
-            <li>
-              <a href="booking.html">Booking</a>
-            </li>
-            <li>
-              <a href="trainers.html">Trainers</a>
-            </li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="trainers.html">Trainers</a></li>
             <li><a href="plans.html">Plans</a></li>
-            <li>
-              <a href="equipment.html">Equipment</a>
-            </li>
+            <li><a href="equipment.html">Equipment</a></li>
           </ul>
         </nav>
-
-        <address class="footer-contact">
+        <address>
           <a href="mailto:flow@flowgym.com">flow@flowgym.com</a>
           <a href="tel:+351910000000">+351 910 000 000</a>
-          Rua do Porto, 123 — Porto, Portugal
+          <span>Rua do Porto, 123 — Porto, Portugal</span>
         </address>
       </div>
-
-      <p class="footer-copy">&copy; 2026 FlowGym. All rights reserved.</p>
+      <p>&copy; 2026 FlowGym. All rights reserved.</p>
     </footer>
   </body>
 </html>

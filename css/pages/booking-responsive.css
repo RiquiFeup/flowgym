@@ -1,0 +1,72 @@
+/* ════════════════════════════════════════════════════════════
+   pages/booking-responsive.css — Responsive overrides for the
+   booking page.
+   Load order: after booking.css
+   ════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1320px) {
+  .booking-hero__panel {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-hero__copy {
+    max-width: none;
+  }
+
+  .booking-hero__stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .filters-bar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .booking-filter--search {
+    grid-column: 1 / -1;
+  }
+
+  .schedule-shell {
+    overflow-x: auto;
+  }
+
+  .schedule-table {
+    min-width: 82rem;
+  }
+
+  .selection-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .selection-strip__meta,
+  .selection-strip__coach {
+    border-left: 0;
+    border-top: 1px solid rgba(18,32,25,0.08);
+  }
+}
+
+@media (max-width: 860px) {
+  .booking-hero {
+    padding-top: calc(var(--nav-height) + var(--space-20));
+  }
+
+  .booking-hero__panel {
+    padding: var(--space-6);
+  }
+
+  .booking-hero__stats,
+  .filters-bar,
+  .selection-strip__meta {
+    grid-template-columns: 1fr;
+  }
+
+  .selection-strip__class,
+  .selection-strip__meta,
+  .selection-strip__coach {
+    padding: var(--space-6);
+  }
+
+  .coach-panel {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+}

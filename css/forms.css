@@ -80,6 +80,33 @@
   border-color: rgba(192, 57, 43, 0.55);
 }
 
+/* Modifier for inline wrapper variants (e.g. Booking filters) */
+label.form-input--inline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  padding: 0.85rem 1rem;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  width: auto;
+}
+
+label.form-input--inline input,
+label.form-input--inline select {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-text);
+  width: 100%;
+  font: inherit;
+  box-shadow: none;
+  padding: 0;
+}
+
 /* Prefix/suffix wrapper */
 .form-input-wrap {
   position: relative;
