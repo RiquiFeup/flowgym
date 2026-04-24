@@ -19,6 +19,7 @@
   --color-green-dark:  #173729;
   --color-green:       #1f4d3a;
   --color-green-muted: #7fa089;
+  --color-green-light: color-mix(in srgb, var(--color-green) 20%, white);
 
   /* ── Text & borders ─────────────────────────────────────── */
   --color-text:          #122019;
@@ -109,6 +110,7 @@
   --radius-xl:   24px;
   --radius-2xl:  36px;
   --radius-pill: 9999px;
+  --radius-default: var(--radius-2xl);
 
   /* ── Borders ─────────────────────────────────────────────── */
   --border-thin:  1px solid var(--color-border);
@@ -119,6 +121,7 @@
   --shadow-md:    0 18px 40px rgba(12, 21, 17, 0.10);
   --shadow-lg:    0 30px 80px rgba(12, 21, 17, 0.14);
   --shadow-glass: 0 14px 40px rgba(8, 18, 14, 0.10);
+  --shadow-heavy: 0 20px 40px rgba(10, 10, 10, 0.24);
 
   /* ── Layout ─────────────────────────────────────────────── */
   --nav-height:      72px;

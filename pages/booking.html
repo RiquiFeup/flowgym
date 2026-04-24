@@ -93,9 +93,10 @@
         <div class="container stack-lg">
           <!-- Filter controls -->
           <form class="filters-bar" aria-label="Filter classes">
-            <label class="form-input form-input--inline booking-filter--search">
+            <label class="form-input form-input--inline booking-filter--search" for="filter-search">
               <span>Search</span>
               <input
+                id="filter-search"
                 type="search"
                 placeholder="Search class or coach"
                 aria-label="Search classes"
@@ -130,7 +131,7 @@
           <!-- Weekly timetable -->
           <div class="schedule-shell surface">
             <!-- role="grid" makes the visual grid navigable for AT users -->
-            <table class="schedule-table" aria-label="Weekly class timetable">
+            <table class="schedule-table" role="grid" aria-label="Weekly class timetable">
               <thead>
                 <tr>
                   <th
@@ -735,7 +736,7 @@
                       >
                       <strong>Muay Thai Intermediate</strong>
                       <small>Coach Miguel 4 spots</small>
-                    </article>
+                    </div>
                   </td>
                   <td class="schedule-cell"></td>
                   <td rowspan="4" class="schedule-cell">
@@ -873,14 +874,14 @@
             aria-label="Selected class details"
             aria-live="polite"
           >
-            <article class="selection-strip__class">
+            <div class="selection-strip__class">
               <p class="eyebrow">Selected class</p>
               <h2>Muay Thai Intermediate</h2>
               <p>
                 A high-demand combat session with focused bag work, pad drills
                 and conditioning rounds.
               </p>
-            </article>
+            </div>
 
             <div class="selection-strip__meta">
               <dl class="stat-box stat-box--inline">
@@ -904,7 +905,7 @@
               </div>
             </div>
 
-            <article class="selection-strip__coach">
+            <div class="selection-strip__coach">
               <p class="eyebrow coach-eyebrow">Coach</p>
               <div class="coach-panel">
                 <img
@@ -931,7 +932,7 @@
                   </p>
                 </div>
               </div>
-            </article>
+            </div>
           </section>
         </div>
         <!-- /.container -->

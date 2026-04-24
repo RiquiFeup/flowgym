@@ -32,15 +32,15 @@
 }
 
 .badge--trainer {
-  background: rgba(182, 138, 57, 0.12);
-  color: #8a6422;
-  border: 1px solid rgba(182, 138, 57, 0.2);
+  background: color-mix(in srgb, var(--color-gold-accent) 12%, transparent);
+  color: var(--color-gold-accent);
+  border: 1px solid color-mix(in srgb, var(--color-gold-accent) 20%, transparent);
 }
 
 .badge--admin {
-  background: rgba(12, 21, 17, 0.08);
+  background: var(--color-dark-trans-8);
   color: var(--color-dark);
-  border: 1px solid rgba(12, 21, 17, 0.14);
+  border: 1px solid color-mix(in srgb, var(--color-dark) 14%, transparent);
 }
 
 
@@ -56,9 +56,9 @@
   font-weight: 600;
 }
 .badge--tag.badge--dark {
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.88);
-  border-color: rgba(255, 255, 255, 0.08);
+  background: var(--color-white-trans-8);
+  color: color-mix(in srgb, var(--color-on-primary) 88%, transparent);
+  border-color: var(--color-white-trans-8);
 }
 .badge--tag.badge-dot::before {
   content: "";

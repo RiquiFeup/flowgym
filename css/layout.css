@@ -110,3 +110,22 @@ main > section,
 .pt-nav--compact {
   padding-top: calc(var(--nav-height) + var(--space-10));
 }
+
+/* ── Grelhas Utilitárias ──────────────────────────────────── */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-12);
+}
+
+.grid-sidebar {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: var(--space-10);
+}
+
+/* ── Hero Base ────────────────────────────────────────────── */
+.hero-section {
+  padding-block: var(--space-20);
+  position: relative;
+}

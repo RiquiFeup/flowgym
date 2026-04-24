@@ -141,7 +141,7 @@
   background:
     radial-gradient(circle at top left, var(--color-primary-trans-20), transparent 36%),
     var(--gradient-plan-dark);
-  color: #ffffff;
+  color: var(--color-on-primary);
   border-top-left-radius: var(--radius-2xl);
   border-bottom-left-radius: var(--radius-2xl);
 }
@@ -222,8 +222,8 @@
   margin-top: 0.85rem;
   padding: var(--space-3) var(--space-3) var(--space-3) 1.15rem;
   border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(18, 32, 25, 0.07);
+  background: var(--color-white-trans-92);
+  border: 1px solid var(--color-border);
   box-shadow: 0 8px 20px rgba(12, 21, 17, 0.04);
   position: relative;
   cursor: pointer;
@@ -249,13 +249,13 @@
 
 .class-card.is-live,
 .class-card--selected {
-  background: #cfe2d8;
+  background: var(--color-green-light);
   border-color: rgba(31, 77, 58, 0.28);
   box-shadow: 0 16px 32px rgba(31, 77, 58, 0.14);
 }
 
 .class-card.is-live::before,
-.class-card--selected::before { background: #1f4d3a; }
+.class-card--selected::before { background: var(--color-green); }
 
 .class-card__time {
   font-size: 0.7rem;

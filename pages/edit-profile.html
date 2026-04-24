@@ -54,26 +54,26 @@
       <section class="profile-hero" aria-labelledby="profile-name">
         <div class="profile-hero__inner container">
           <!-- Avatar — figure wraps the image and its interactive overlay -->
-          <figure class="profile-avatar" id="profile-avatar-container">
+          <div class="avatar-editor" id="profile-avatar-container">
             <img
               src="../assets/profile-avatar.png"
               alt="Profile photo of Alex Ferreira"
-              class="profile-avatar__img"
+              class="avatar-editor__img"
               id="profile-avatar-img"
               width="120"
               height="120"
             />
-            <label class="profile-avatar__change" for="avatar-upload">
+            <label class="avatar-editor__change" for="avatar-upload">
               <span>Change</span>
             </label>
             <input
               type="file"
               id="avatar-upload"
               accept="image/*"
-              class="profile-avatar__input"
+              class="avatar-editor__input"
               aria-label="Upload new profile photo"
             />
-          </figure>
+          </div>
 
           <!-- Name, badge, and meta info -->
           <div class="profile-hero__info">
@@ -111,7 +111,7 @@
       </section>
 
       <!-- Content grid: main form + sidebar -->
-      <div class="profile-grid container">
+      <div class="container grid-sidebar">
         <!-- Edit profile form -->
         <section class="card" aria-labelledby="edit-profile-heading">
           <header class="card__header">
