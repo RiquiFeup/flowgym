@@ -1,4 +1,4 @@
-/* ── Tablet / small laptop (≤1024px) ──────────────────────── */
+/* ── Tablet / small laptop ──────────────────────── */
 @media (max-width: 1024px) {
   .profile-hero {
     padding-block: var(--space-10) var(--space-8);
