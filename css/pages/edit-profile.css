@@ -198,8 +198,4 @@
   flex-grow: 1;
   gap: var(--space-7)
 }
-
-.form-actions--stats {
-  border-top: var(--border-thin);
-  justify-content: flex-end;
-}
+

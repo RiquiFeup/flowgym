@@ -7,7 +7,7 @@
 
 body {
   background:
-    radial-gradient(circle at top left, color-mix(in srgb, var(--color-gold-accent) 16%, transparent), transparent 30%),
+    radial-gradient(circle at top left, var(--color-gold-accent-trans-16), transparent 30%),
     radial-gradient(circle at 100% 10%, rgba(200, 225, 200, 0.474), transparent 24%),
     linear-gradient(180deg, #f8f4ee 0%, #f4f0ea 48%, #f7f4ef 100%);
   color: var(--color-text);
@@ -59,6 +59,7 @@ body {
 
 /* --- Layout helpers ----------------------------------------------------- */
 
+main > section,
 .section-shell {
   padding-block: var(--space-24);
 }

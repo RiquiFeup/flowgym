@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700;8..60,800&display=swap');
 
 :root {
   /* ── Surfaces ────────────────────────────────────────────── */
@@ -41,11 +40,24 @@
   --gradient-card-overlay: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.20));
 
   /* ── Alpha tokens ────────────────────────────────────────── */
+  --color-dark-trans-68: color-mix(in srgb, var(--color-dark) 68%, transparent);
+  --color-white-trans-68: rgba(255, 255, 255, 0.68);
+  --color-primary-trans-12: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  --color-dark-trans-85: color-mix(in srgb, var(--color-dark) 85%, transparent);
+  --color-primary-trans-16: color-mix(in srgb, var(--color-primary) 16%, transparent);
+  --color-gold-accent-trans-16: color-mix(in srgb, var(--color-gold-accent) 16%, transparent);
+  --color-white-trans-10: rgba(255, 255, 255, 0.10);
+  --color-white-trans-58: rgba(255, 255, 255, 0.58);
+  --color-primary-trans-20: color-mix(in srgb, var(--color-primary) 20%, transparent);
+  --color-white-trans-8: rgba(255, 255, 255, 0.08);
+  --color-white-trans-38: rgba(255, 255, 255, 0.38);
+  --color-white-warm-trans-98: rgba(255, 254, 248, 0.98);
   --color-hero-tag:        rgba(232, 240, 235, 0.68);
   --color-green-trans-8:   rgba(39, 77, 58, 0.08);
   --color-green-trans-12:  rgba(39, 77, 58, 0.12);
   --color-green-trans-16:  rgba(39, 77, 58, 0.16);
   --color-green-trans-20:  rgba(39, 77, 58, 0.20);
+  --color-green-trans-32:  rgba(39, 77, 58, 0.32);
   --color-dark-trans-8:    rgba(23, 55, 41, 0.08);
   --color-dark-trans-12:   rgba(12, 21, 17, 0.12);
   --color-dark-trans-92:   rgba(12, 21, 17, 0.92);
@@ -127,21 +139,4 @@
   --transition-bounce: 400ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-/* ==========================================================================
-   Base Elements
-   ========================================================================== */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
-  color: var(--color-dark);
-  line-height: 1.1;
-}
 
-p {
-  color: var(--color-text-muted);
-  line-height: 1.75;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}

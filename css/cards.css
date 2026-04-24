@@ -12,9 +12,7 @@
   transition: box-shadow var(--transition-base);
 }
 
-.card--plan {
-  background: var(--color-surface);
-}
+
 
 /* card <header> */
 .card__header {
@@ -137,7 +135,7 @@
    ========================================================================== */
 .card-stat {
   padding: 1.35rem 1.25rem;
-  background: color-mix(in srgb, var(--color-surface) 78%, transparent);
+  background: var(--color-surface-trans-78);
   border: 1px solid var(--color-border-plans);
   border-radius: 1.2rem;
   box-shadow: var(--shadow-sm);
@@ -183,7 +181,7 @@
 
 .card-plan--yearly {
   background:
-    radial-gradient(circle at top left, color-mix(in srgb, var(--color-primary) 20%, transparent), transparent 36%),
+    radial-gradient(circle at top left, var(--color-primary-trans-20), transparent 36%),
     var(--gradient-plan-dark);
   color: #ffffff;
   border-top-left-radius: var(--radius-2xl);
@@ -191,12 +189,12 @@
 }
 
 .card-plan--yearly::before {
-  background: color-mix(in srgb, #ffffff 4%, transparent);
+  background: var(--color-white-trans-4);
 }
 
 .card-plan--monthly {
   background:
-    radial-gradient(circle at bottom right, color-mix(in srgb, var(--color-primary) 12%, transparent), transparent 28%),
+    radial-gradient(circle at bottom right, var(--color-primary-trans-12), transparent 28%),
     var(--gradient-plan-light);
   color: var(--color-dark);
   border-top-right-radius: var(--radius-2xl);
