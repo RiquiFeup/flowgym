@@ -1,8 +1,3 @@
-/* ==========================================================================
-   components.css — Reusable UI components (layer 2)
-   Contains: logo · navbar · footer · surface · chip · split-heading · eyebrow
-   ========================================================================== */
-
 /* ── Logo ─────────────────────────────────────────────────── */
 .logo {
   display: flex;
@@ -63,10 +58,8 @@
   color: var(--color-green-muted);
 }
 
-/* Hidden checkbox – powers the CSS-only hamburger */
 .nav-toggle__input { display: none; }
 
-/* Hamburger button – hidden on desktop */
 .nav-toggle__btn {
   display: none;
   flex-direction: column;
@@ -91,20 +84,17 @@
   transition: transform 0.28s ease, opacity 0.2s ease;
 }
 
-/* ── Mobile navbar (≤720px) ──────────────────────────────── */
+/* ── Mobile navbar ──────────────────────────────── */
 @media (max-width: 720px) {
   .navbar {
     flex-wrap: wrap;
     padding: var(--space-3) var(--space-4);
   }
 
-  /* Show the hamburger button */
   .nav-toggle__btn { display: flex; }
 
-  /* Hide the nav CTA (Profile / Log out) on mobile */
   .nav-cta { display: none; }
 
-  /* Nav links: hidden by default */
   .nav-list {
     display: none;
     width: 100%;
@@ -122,10 +112,8 @@
     border-radius: var(--radius-md);
   }
 
-  /* Checkbox checked → show the menu */
   .nav-toggle__input:checked ~ .nav-list { display: flex; }
 
-  /* Animate bars → X when open */
   .nav-toggle__input:checked ~ .nav-toggle__btn .nav-toggle__bar:nth-child(1) {
     transform: translateY(7px) rotate(45deg);
   }
@@ -188,7 +176,6 @@
   text-align: center;
   padding-top: var(--space-8);
   border-top: 1px solid var(--color-white-trans-8);
-  /* note: color-mix token is used instead of --color-white-trans-10 (removed duplicate) */
 }
 
 .footer address {

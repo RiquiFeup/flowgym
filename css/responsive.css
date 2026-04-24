@@ -1,17 +1,9 @@
-/* ════════════════════════════════════════════════════════════
-   responsive.css — Global responsive overrides for FlowGym
-   Applies to: layout, navigation, footer
-   ════════════════════════════════════════════════════════════ */
-
-/* ── Tablet / large phone (≤768px) ────────────────────────── */
 @media (max-width: 768px) {
-  /* Hide desktop links on small screens for global navbar */
   .nav-list,
   #nav-logout-btn {
     display: none;
   }
 
-  /* The footer is a flex row usually, but on smaller screens we center stack */
   .footer {
     flex-direction: column;
     align-items: flex-start;
@@ -19,14 +11,11 @@
   }
 }
 
-/* ── Small phone (≤480px) ──────────────────────────────────── */
 @media (max-width: 480px) {
-  /* Reduce container horizontal padding */
   :root {
     --container-pad: var(--space-4);
   }
 
-  /* Section titles scale down */
   .section-title {
     font-size: var(--text-2xl);
     margin-bottom: var(--space-8);

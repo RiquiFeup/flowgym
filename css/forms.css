@@ -1,13 +1,9 @@
-/* ══════════════════════════════════════════════════════════════
-   forms.css — Reusable form styles for FlowGym
-   ══════════════════════════════════════════════════════════════ */
 .form {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
 }
 
-/* <fieldset> replaces grouping divs; strip default browser styling */
 .form-fieldset {
   border: none;
   padding: 0;
@@ -17,7 +13,6 @@
   gap: var(--space-4);
 }
 
-/* <legend> acts as the section label (formerly .form-section-title) */
 .form-legend {
   font-size: var(--text-sm);
   font-weight: 600;
@@ -86,7 +81,6 @@
   border-color: rgba(192, 57, 43, 0.55);
 }
 
-/* Modifier for inline wrapper variants (e.g. Booking filters) */
 label.form-input--inline {
   display: flex;
   align-items: center;
@@ -113,7 +107,6 @@ label.form-input--inline select {
   padding: 0;
 }
 
-/* Prefix/suffix wrapper */
 .form-input-wrap {
   position: relative;
   display: flex;
@@ -150,14 +143,12 @@ label.form-input--inline select {
   color: var(--color-text);
 }
 
-/* Divider between fieldsets */
 .form-divider {
   border: none;
   border-top: var(--border-thin);
   margin-block: var(--space-4);
 }
 
-/* Feedback */
 .form-feedback {
   min-height: 0;
   font-size: var(--text-sm);
@@ -181,7 +172,6 @@ label.form-input--inline select {
   border: 1px solid rgba(192, 57, 43, 0.18);
 }
 
-/* Form <footer>: contains action buttons */
 .form-actions {
   display: flex;
   align-items: center;

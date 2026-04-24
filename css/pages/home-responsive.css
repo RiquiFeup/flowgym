@@ -1,11 +1,5 @@
-/* ════════════════════════════════════════════════════════════
-   home-responsive.css — Responsive overrides for the home page.
-   Load after home.css.
-   ════════════════════════════════════════════════════════════ */
-
-/* ── Tablet / small laptop (≤1080px) ──────────────────────── */
+/* ── Tablet / small laptop  ──────────────────────── */
 @media (max-width: 1080px) {
-  /* Hero, about, classes: single-column stack */
   .hero,
   .about,
   .classes-row,
@@ -18,10 +12,8 @@
   .classes-row,
   .classes-row--reverse { gap: var(--space-12); }
 
-  /* Plans: stack yearly / image / monthly vertically */
   .plans { grid-template-columns: 1fr; }
 
-  /* Plan image: constrain to proper height when stacked */
   .plan-img {
     min-height: 24rem;
     max-height: 32rem;
@@ -31,16 +23,13 @@
     height: auto;
   }
 
-  /* Typography */
   .hero-title           { font-size: var(--text-display-lg); max-width: none; }
   .about-title          { font-size: var(--text-display-md); }
   .classes-heading      { font-size: var(--text-display-sm); }
   .card-plan-price strong { font-size: 4rem; }
 
-  /* Stat values: stop them being too large */
   .stats .stats-value { font-size: clamp(1.8rem, 3vw, 2.6rem); }
 
-  /* Visuals */
   .hero-visuals  { min-height: 34rem; }
   .about-images  { min-height: 36rem; }
   .hero-athlete  { margin-inline: auto; }
@@ -54,17 +43,14 @@
     gap: var(--space-8);
   }
 
-  /* Hide the plans gym photo on mobile — it breaks layout */
   .plan-img { display: none; }
 
-  /* Typography minimums */
   .hero-title           { font-size: var(--text-display-md); }
   .about-title          { font-size: var(--text-display-sm); }
   .classes-heading      { font-size: var(--text-2xl); }
   .card-plan-price strong { font-size: var(--text-display-sm); }
   .stats .stats-value   { font-size: clamp(1.6rem, 5vw, 2.2rem); }
 
-  /* Hero visual adjustments */
   .hero-visuals::before { inset: 0; }
 
   .hero-athlete {
@@ -73,7 +59,6 @@
     padding: 0.75rem;
   }
 
-  /* About images: scale down on mobile */
   .about-images { min-height: 30rem; }
 
   .about-img--back {
@@ -87,16 +72,13 @@
     bottom: var(--space-4);
   }
 
-  /* Stats: single column */
   .stats { grid-template-columns: 1fr; }
 
-  /* Classes rows */
   .classes-row {
     padding-block: var(--space-10);
     gap: var(--space-8);
   }
 
-  /* Card media: square crop on mobile */
   .card-media { aspect-ratio: 1 / 1; }
 }
 
@@ -105,9 +87,7 @@
   .hero-title  { font-size: var(--text-display-sm); }
   .about-title { font-size: var(--text-2xl); }
 
-  /* Plan cards: reduce generous desktop padding */
   .card-plan { padding: var(--space-8) var(--space-6); }
 
-  /* Plan image: reduce height on very small screens */
   .plan-img { min-height: 16rem; }
 }

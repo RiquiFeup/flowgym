@@ -1,7 +1,3 @@
-/* ==========================================================================
-   pages/edit-profile.css — Profile page–specific styles
-   ========================================================================== */
-
 .profile-page {
   min-height: 100vh;
 }
@@ -112,7 +108,6 @@
   gap: var(--space-8);
 }
 
-/* Physical stats card fills remaining sidebar height */
 .profile-sidebar > .card:last-child {
   flex-grow: 1;
   display: flex;

@@ -1,7 +1,3 @@
-/* ==========================================================================
-   cards.css — Card components (layer 2)
-   ========================================================================== */
-
 /* ── Generic card shell ───────────────────────────────────── */
 .card {
   background: var(--color-surface);
@@ -145,7 +141,6 @@
   min-height: 32rem;
 }
 
-/* shared pseudo-element for plan card overlays */
 .card-plan::before {
   content: "";
   position: absolute;
@@ -252,7 +247,6 @@
   gap: 0.2rem;
 }
 
-/* colour accent bar */
 .class-card::before {
   content: "";
   position: absolute;

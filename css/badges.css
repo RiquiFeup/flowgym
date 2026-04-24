@@ -1,7 +1,3 @@
-/* ==========================================================================
-   Badges
-   ========================================================================== */
-
 .badge { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; border-radius: var(--radius-pill); }
 
 .badge--role {

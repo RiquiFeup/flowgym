@@ -1,7 +1,3 @@
-/* ==========================================================================
-   pages/booking.css — Booking page–specific styles
-   ========================================================================== */
-
 main.booking-page { overflow: clip; }
 
 .booking-page .container { max-width: 1500px; }

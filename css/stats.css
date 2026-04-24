@@ -1,14 +1,9 @@
-/* ==========================================================================
-   stats.css — Stat block components (layer 2)
-   ========================================================================== */
-
 .stat-box {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
 }
 
-/* Stat value + label — shared across all variants */
 .stat-box .stats-value {
   display: block;
   font-family: var(--font-display);
@@ -28,7 +23,6 @@
   color: var(--color-green-dark);
 }
 
-/* ── Card variant (about section stats) ─────────────────────── */
 .stat-box--card {
   padding: 1.35rem 1.25rem;
   background: var(--color-surface-trans-78);
@@ -37,8 +31,6 @@
   box-shadow: var(--shadow-sm);
 }
 
-/* ── Dark variant (booking hero, dark panels) ───────────────── */
-/* Use <dl>/<dt>/<dd> inside this variant */
 .stat-box--dark {
   min-height: 5.25rem;
   padding: var(--space-4) var(--space-5);
@@ -67,8 +59,6 @@
   font-weight: bold;
 }
 
-/* ── Inline variant (selection strip meta) ──────────────────── */
-/* Use <dl>/<dt>/<dd> inside this variant */
 .stat-box--inline {
   min-height: 5rem;
   padding: var(--space-3) 0;
