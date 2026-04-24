@@ -1,91 +1,71 @@
-/* ==========================================================================
-   Responsive overrides for home page styling
-   ========================================================================== */
+/* ════════════════════════════════════════════════════════════
+   home-responsive.css — Responsive overrides for the home page.
+   Load after home.css.
+   ════════════════════════════════════════════════════════════ */
 
-/* Layout & Typography shifts for tablets/smaller laptops */
+/* ── Tablet / small laptop (≤1080px) ──────────────────────── */
 @media (max-width: 1080px) {
-  /* Grid conversions to Single Column */
+  /* Hero, about, classes: single-column stack */
   .hero,
-  .about.container,
+  .about,
   .classes-row,
   .classes-row--reverse {
     grid-template-columns: 1fr;
   }
 
-  /* Structural Gap Overrides */
-  .hero,
+  .hero          { gap: var(--space-12); }
+  .about         { gap: var(--space-14); }
   .classes-row,
-  .classes-row--reverse {
-    gap: 3rem;
-  }
-  .about.container {
-    gap: 3.5rem;
+  .classes-row--reverse { gap: var(--space-12); }
+
+  /* Plans: stack yearly / image / monthly vertically */
+  .plans { grid-template-columns: 1fr; }
+
+  /* Plan image: constrain to proper height when stacked */
+  .plan-img {
+    min-height: 24rem;
+    max-height: 32rem;
+    order: -1;
+    object-fit: cover;
+    width: 100%;
+    height: auto;
   }
 
-  /* Typography scaled down for 1080px */
-  .hero-title {
-    font-size: 4rem;
-    max-width: 12ch;
-  }
-  .about-title {
-    font-size: 3.2rem;
-  }
-  .stats-value {
-    font-size: 2.5rem;
-  }
-  .plan-price strong {
-    font-size: 4rem;
-  }
-  .classes-heading {
-    font-size: 2.6rem;
-  }
+  /* Typography */
+  .hero-title           { font-size: var(--text-display-lg); max-width: none; }
+  .about-title          { font-size: var(--text-display-md); }
+  .classes-heading      { font-size: var(--text-display-sm); }
+  .card-plan-price strong { font-size: 4rem; }
 
-  /* Layout tweaks */
+  /* Stat values: stop them being too large */
+  .stats .stats-value { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+
+  /* Visuals */
   .hero-visuals  { min-height: 34rem; }
   .about-images  { min-height: 36rem; }
-
-  .hero-athlete {
-    margin-inline: auto;
-  }
-
-  .plans.container {
-    grid-template-columns: 1fr;
-  }
-
-  .plan--image {
-    min-height: 24rem;
-    order: -1;
-  }
+  .hero-athlete  { margin-inline: auto; }
 }
 
-/* Layout shifts for mobile devices */
+/* ── Mobile (≤720px) ───────────────────────────────────────── */
 @media (max-width: 720px) {
   .hero {
-    padding-top: calc(var(--nav-height) + var(--space-16));
+    padding-top: calc(var(--nav-height) + 6rem);
     padding-bottom: var(--space-16);
-    gap: 2rem;
+    gap: var(--space-8);
   }
 
-  /* Typography minimum sizes for mobile */
-  .hero-title {
-    font-size: 3rem;
-  }
-  .about-title {
-    font-size: 2.5rem;
-  }
-  .stats-value {
-    font-size: 2.1rem;
-  }
-  .plan-price strong {
-    font-size: 3.2rem;
-  }
-  .classes-heading {
-    font-size: 2rem;
-  }
+  /* Hide the plans gym photo on mobile — it breaks layout */
+  .plan-img { display: none; }
 
-  .hero-visuals::before {
-    inset: 0;
-  }
+  /* Typography minimums */
+  .hero-title           { font-size: var(--text-display-md); }
+  .about-title          { font-size: var(--text-display-sm); }
+  .classes-heading      { font-size: var(--text-2xl); }
+  .card-plan-price strong { font-size: var(--text-display-sm); }
+  .stats .stats-value   { font-size: clamp(1.6rem, 5vw, 2.2rem); }
+
+  /* Hero visual adjustments */
+  .hero-visuals::before { inset: 0; }
 
   .hero-athlete {
     width: 100%;
@@ -93,7 +73,8 @@
     padding: 0.75rem;
   }
 
-  .about-images  { min-height: 30rem; }
+  /* About images: scale down on mobile */
+  .about-images { min-height: 30rem; }
 
   .about-img--back {
     width: 74%;
@@ -103,23 +84,30 @@
   .about-img--front {
     width: 44%;
     height: 16rem;
-    bottom: 1rem;
+    bottom: var(--space-4);
   }
 
-  .stats {
-    grid-template-columns: 1fr;
-  }
-  
-  .about.container {
-    gap: 2rem;
-  }
+  /* Stats: single column */
+  .stats { grid-template-columns: 1fr; }
 
+  /* Classes rows */
   .classes-row {
     padding-block: var(--space-10);
-    gap: 2rem;
+    gap: var(--space-8);
   }
 
-  .classes-media {
-    aspect-ratio: 1 / 1;
-  }
+  /* Card media: square crop on mobile */
+  .card-media { aspect-ratio: 1 / 1; }
+}
+
+/* ── Small phone (≤480px) ──────────────────────────────────── */
+@media (max-width: 480px) {
+  .hero-title  { font-size: var(--text-display-sm); }
+  .about-title { font-size: var(--text-2xl); }
+
+  /* Plan cards: reduce generous desktop padding */
+  .card-plan { padding: var(--space-8) var(--space-6); }
+
+  /* Plan image: reduce height on very small screens */
+  .plan-img { min-height: 16rem; }
 }

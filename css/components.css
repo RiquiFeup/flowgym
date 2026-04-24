@@ -63,6 +63,80 @@
   color: var(--color-green-muted);
 }
 
+/* Hidden checkbox – powers the CSS-only hamburger */
+.nav-toggle__input { display: none; }
+
+/* Hamburger button – hidden on desktop */
+.nav-toggle__btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 2.4rem;
+  height: 2.4rem;
+  cursor: pointer;
+  padding: 0.3rem;
+  border-radius: var(--radius-md);
+  transition: background var(--transition-fast);
+}
+
+.nav-toggle__btn:hover { background: var(--color-white-trans-8); }
+
+.nav-toggle__bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--color-on-primary);
+  border-radius: 2px;
+  transition: transform 0.28s ease, opacity 0.2s ease;
+}
+
+/* ── Mobile navbar (≤720px) ──────────────────────────────── */
+@media (max-width: 720px) {
+  .navbar {
+    flex-wrap: wrap;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  /* Show the hamburger button */
+  .nav-toggle__btn { display: flex; }
+
+  /* Hide the nav CTA (Profile / Log out) on mobile */
+  .nav-cta { display: none; }
+
+  /* Nav links: hidden by default */
+  .nav-list {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: var(--space-2) 0 var(--space-1);
+    border-top: 1px solid var(--color-white-trans-8);
+    margin-top: var(--space-1);
+  }
+
+  .nav-list a {
+    display: block;
+    padding: var(--space-3) var(--space-2);
+    border-radius: var(--radius-md);
+  }
+
+  /* Checkbox checked → show the menu */
+  .nav-toggle__input:checked ~ .nav-list { display: flex; }
+
+  /* Animate bars → X when open */
+  .nav-toggle__input:checked ~ .nav-toggle__btn .nav-toggle__bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .nav-toggle__input:checked ~ .nav-toggle__btn .nav-toggle__bar:nth-child(2) {
+    opacity: 0;
+  }
+  .nav-toggle__input:checked ~ .nav-toggle__btn .nav-toggle__bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
 /* ── Footer ───────────────────────────────────────────────── */
 .footer {
   background:

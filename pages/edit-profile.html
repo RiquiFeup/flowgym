@@ -27,12 +27,19 @@
     <link rel="stylesheet" href="../css/forms.css" />
     <link rel="stylesheet" href="../css/stats.css" />
     <link rel="stylesheet" href="../css/pages/edit-profile.css" />
+    <link rel="stylesheet" href="../css/pages/edit-profile-responsive.css" />
   </head>
 
   <body>
     <header class="header">
       <nav class="navbar">
+        <input type="checkbox" id="nav-toggle" class="nav-toggle__input">
         <a href="home.html" class="logo">FlowGym</a>
+        <label for="nav-toggle" class="nav-toggle__btn">
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+        </label>
 
         <ul class="nav-list">
           <li><a href="home.html">Home</a></li>
@@ -41,9 +48,10 @@
           <li><a href="trainers.html">Trainers</a></li>
           <li><a href="plans.html">Plans</a></li>
           <li><a href="#contact">Contact</a></li>
+          <li><a href="edit-profile.html">Profile</a></li>
         </ul>
 
-        <button type="button" class="btn btn--secondary" id="nav-logout-btn">
+        <button type="button" class="btn btn--secondary nav-cta" id="nav-logout-btn">
           Log out
         </button>
       </nav>
