@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.btn {
+  --btn-bg:          var(--color-primary);
+  --btn-color:       var(--color-on-primary);
+  --btn-border:      transparent;
+  --btn-hover-bg:    var(--color-primary-hover);
+  --btn-hover-color: var(--btn-color);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.65em 1.4em;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  color: var(--btn-color);
+  background: var(--btn-bg);
+  border: 1.5px solid var(--btn-border);
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 12px 24px rgba(15, 15, 18, 0.10);
+  transition:
+    background-color var(--transition-fast),
+    color            var(--transition-fast),
+    border-color     var(--transition-fast),
+    box-shadow       var(--transition-fast),
+    transform        var(--transition-fast);
+}
+
+.btn:hover {
+  background-color: var(--btn-hover-bg);
+  color: var(--btn-hover-color);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 28px rgba(15, 15, 18, 0.14);
+}
+
+.btn:active { transform: scale(0.97); }
+
+/* ── Filled dark (primary) ─────────────────────────────────── */
+.btn--dark {
+  --btn-bg:          var(--color-dark);
+  --btn-color:       #ffffff;
+  --btn-border:      var(--color-dark);
+  --btn-hover-bg:    var(--color-green-dark);
+  --btn-hover-color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── Outline dark (nav / hero style) ───────────────────────── */
+.btn--outline-dark {
+  --btn-bg:          var(--color-dark);
+  --btn-color:       var(--color-on-primary);
+  --btn-border:      rgba(255, 255, 255, 0.35);
+  --btn-hover-bg:    var(--color-dark-muted);
+}
+
+/* ── Ghost (transparent with border) ───────────────────────── */
+.btn--ghost {
+  --btn-bg:          transparent;
+  --btn-color:       var(--color-text-muted);
+  --btn-border:      var(--color-border-strong);
+  --btn-hover-bg:    var(--color-surface-hover);
+  --btn-hover-color: var(--color-text);
+  box-shadow: none;
+}
+
+/* ── Outline green ──────────────────────────────────────────── */
+.btn--outline-green {
+  --btn-bg:          transparent;
+  --btn-color:       var(--color-green);
+  --btn-border:      var(--color-green);
+  --btn-hover-bg:    var(--color-green-trans-8);
+  box-shadow: none;
+}
+
+/* ── Secondary (white pill, used on dark backgrounds) ───────── */
+.btn--secondary {
+  --btn-bg:          #ffffff;
+  --btn-color:       var(--color-dark);
+  --btn-border:      rgba(18, 18, 20, 0.10);
+  --btn-hover-bg:    rgba(255, 255, 255, 0.35);
+  --btn-hover-color: var(--color-primary-hover);
+  box-shadow: none;
+}
+
+/* ── Green mid ──────────────────────────────────────────────── */
+.btn--green-mid {
+  --btn-bg:       var(--color-primary);
+  --btn-color:    var(--color-on-primary);
+  --btn-hover-bg: var(--color-primary-hover);
+}
+
+/* ── Danger ─────────────────────────────────────────────────── */
+.btn--danger {
+  --btn-bg:          transparent;
+  --btn-color:       #c0392b;
+  --btn-border:      rgba(192, 57, 43, 0.35);
+  --btn-hover-bg:    rgba(192, 57, 43, 0.07);
+  box-shadow: none;
+}
+
+.btn--danger:hover {
+  border-color: rgba(192, 57, 43, 0.6);
+}
+
+/* ── Size modifiers ─────────────────────────────────────────── */
+.btn--small {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-xs);
+}
+
+.btn--rounded {
+  padding: var(--space-4) var(--space-8);
+}
+
+/* ── Layout modifiers ───────────────────────────────────────── */
+.btn--full { width: 100%; }
+
+/* Sub-label inside a button */
+.btn-sub {
+  font-size: var(--text-xs);
+  font-weight: 400;
+  opacity: 0.74;
+  line-height: 1;
+}

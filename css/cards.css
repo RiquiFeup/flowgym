@@ -1,6 +1,8 @@
-/* ══════════════════════════════════════════════════════════════
-   cards.css — Reusable card components for FlowGym
-   ══════════════════════════════════════════════════════════════ */
+/* ==========================================================================
+   Cards
+   ========================================================================== */
+
+/* ── Generic card shell (profile page) ──────────────────────── */
 .card {
   background: var(--color-surface);
   border: var(--border-thin);
@@ -56,9 +58,9 @@
   color: var(--color-green-dark);
 }
 
-/* ══════════════════════════════════════════════════════════════
-   Membership plan card
-   ══════════════════════════════════════════════════════════════ */
+/* ==========================================================================
+   Membership plan card (profile sidebar)
+   ========================================================================== */
 .plan-tier {
   display: flex;
   align-items: flex-start;
@@ -121,11 +123,143 @@
 }
 
 .plan-perk:first-child { padding-top: 0; }
-.plan-perk:last-child { padding-bottom: 0; border-bottom: none; }
+.plan-perk:last-child  { padding-bottom: 0; border-bottom: none; }
 
 .plan-perk__yes {
   font-family: var(--font-body);
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--color-green-dark);
+}
+
+/* ==========================================================================
+   Stats card (homepage about section)
+   ========================================================================== */
+.card-stat {
+  padding: 1.35rem 1.25rem;
+  background: color-mix(in srgb, var(--color-surface) 78%, transparent);
+  border: 1px solid var(--color-border-plans);
+  border-radius: 1.2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.stats-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stats-label {
+  display: block;
+  margin-top: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-green-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* ==========================================================================
+   Plan card (homepage plans section)
+   ========================================================================== */
+.card-plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--space-12) var(--space-10);
+  gap: var(--space-6);
+  min-height: 32rem;
+}
+
+.card-plan::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.card-plan--yearly {
+  background:
+    radial-gradient(circle at top left, color-mix(in srgb, var(--color-primary) 20%, transparent), transparent 36%),
+    var(--gradient-plan-dark);
+  color: #ffffff;
+  border-top-left-radius: var(--radius-2xl);
+  border-bottom-left-radius: var(--radius-2xl);
+}
+
+.card-plan--yearly::before {
+  background: color-mix(in srgb, #ffffff 4%, transparent);
+}
+
+.card-plan--monthly {
+  background:
+    radial-gradient(circle at bottom right, color-mix(in srgb, var(--color-primary) 12%, transparent), transparent 28%),
+    var(--gradient-plan-light);
+  color: var(--color-dark);
+  border-top-right-radius: var(--radius-2xl);
+  border-bottom-right-radius: var(--radius-2xl);
+}
+
+.card-plan-label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: inherit;
+}
+
+.card-plan-label span {
+  display: block;
+  font-weight: 400;
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+}
+
+.card-plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: inherit;
+}
+
+.card-plan-price strong {
+  font-family: var(--font-display);
+  font-size: var(--text-price);
+  font-weight: 700;
+  line-height: 1;
+  color: inherit;
+}
+
+.card-plan-price span {
+  font-size: var(--text-sm);
+}
+
+/* ==========================================================================
+   Media card (homepage classes section)
+   ========================================================================== */
+.card-media {
+  position: relative;
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-card-overlay);
+  z-index: 1;
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }

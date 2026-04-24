@@ -17,6 +17,8 @@
   <link rel="stylesheet" href="../css/reset.css">
   <link rel="stylesheet" href="../css/variables.css">
   <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/buttons.css">
+  <link rel="stylesheet" href="../css/badges.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/cards.css">
   <link rel="stylesheet" href="../css/forms.css">
@@ -27,44 +29,20 @@
 
 <body>
 
-  <!-- ── Navigation ─────────────────────────────────────────── -->
-  <input type="checkbox" id="nav-toggle" class="nav__toggle-input" aria-hidden="true">
-
   <header class="header">
-    <nav class="nav" aria-label="Main navigation">
-      <a href="../index.html" class="nav__logo" aria-label="FlowGym home">FlowGym</a>
+    <nav class="navbar">
+      <a href="../home.html" class="logo logo--light">FlowGym</a>
 
-      <ul class="nav__links">
-        <li><a href="#" class="nav__link">Home</a></li>
-        <li><a href="#" class="nav__link">Equipment</a></li>
-        <li><a href="#" class="nav__link">Booking</a></li>
-        <li><a href="#" class="nav__link">Trainers</a></li>
-        <li><a href="#" class="nav__link">Plans</a></li>
-        <li><a href="#" class="nav__link">Contact</a></li>
+      <ul class="nav-list">
+        <li><a href="../home.html" class="nav-item">Home</a></li>
+        <li><a href="equipment.html" class="nav-item">Equipment</a></li>
+        <li><a href="booking.html" class="nav-item">Booking</a></li>
+        <li><a href="trainers.html" class="nav-item">Trainers</a></li>
+        <li><a href="plans.html" class="nav-item">Plans</a></li>
+        <li><a href="#contact" class="nav-item">Contact</a></li>
       </ul>
 
-      <div class="nav__actions">
-        <a href="#" class="btn btn--outline-dark" id="nav-logout-btn">Log out</a>
-      </div>
-
-      <!-- Mobile hamburger label (triggers the hidden checkbox) -->
-      <label class="nav__hamburger" for="nav-toggle">
-        <span></span><span></span><span></span>
-      </label>
-    </nav>
-
-    <!-- Mobile menu: a full-screen nav overlay, shown via CSS when checkbox is checked -->
-    <nav class="nav__mobile" id="nav-mobile-menu" aria-label="Mobile navigation">
-      <label class="nav__mobile-close" for="nav-toggle"><span>&times;</span></label>
-      <ul>
-        <li><a href="#" class="nav__link">Home</a></li>
-        <li><a href="#" class="nav__link">Equipment</a></li>
-        <li><a href="#" class="nav__link">Booking</a></li>
-        <li><a href="#" class="nav__link">Trainers</a></li>
-        <li><a href="#" class="nav__link">Plans</a></li>
-        <li><a href="#" class="nav__link">Contact</a></li>
-        <li><a href="#" class="btn btn--outline-dark nav__mobile-logout">Log out</a></li>
-      </ul>
+      <a href="#" class="btn btn--secondary" id="nav-logout-btn">Log out</a>
     </nav>
   </header>
 
@@ -296,11 +274,26 @@
   </main>
 
   <!-- ── Footer ──────────────────────────────────────────────── -->
-  <footer class="footer">
-    <div class="footer__inner container">
-      <p class="footer__brand">FlowGym</p>
-      <p class="footer__copy">&copy; 2026 FlowGym. All rights reserved.</p>
-    </div>
+  <footer class="footer" id="contact">
+    <a href="../home.html" class="logo logo--light"> FlowGym </a>
+    <p class="footer-tagline">Move Better. Live Better.</p>
+
+    <nav>
+      <ul class="footer-nav">
+        <li><a href="booking.html" class="footer-link">Booking</a></li>
+        <li><a href="trainers.html" class="footer-link">Trainers</a></li>
+        <li><a href="plans.html" class="footer-link">Plans</a></li>
+        <li><a href="equipment.html" class="footer-link">Equipment</a></li>
+      </ul>
+    </nav>
+
+    <address class="footer-contact">
+      <a href="mailto:flow@flowgym.com">flow@flowgym.com</a>
+      <a href="tel:+351910000000">+351 910 000 000</a>
+      <p>Rua do Porto, 123 — Porto, Portugal</p>
+    </address>
+
+    <p class="footer-copy">&copy; 2026 FlowGym. All rights reserved.</p>
   </footer>
 
 </body>
