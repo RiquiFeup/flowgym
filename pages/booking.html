@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="FlowGym booking page — reserve your next class." />
+    <title>FlowGym — Booking</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700;8..60,800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../css/reset.css" />
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/pages/booking.css" />
+  </head>
+
+  <body>
+    <header class="header booking-header">
+      <nav class="booking-topbar" aria-label="Main navigation">
+        <div class="booking-topbar__inner">
+          <a href="../pages/home.html" class="booking-topbar__brand" aria-label="FlowGym home">FlowGym</a>
+
+          <ul class="booking-topbar__nav">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="#">Equipment</a></li>
+            <li><a href="booking.html" class="is-active" aria-current="page">Booking</a></li>
+            <li><a href="trainers.html">Trainers</a></li>
+            <li><a href="#">Plans</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+
+          <a href="login.html" class="booking-topbar__action">Login</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="booking-page">
+      <section class="booking-hero">
+        <div class="container booking-container-wide">
+          <div class="booking-hero__panel">
+            <div class="booking-hero__intro">
+              <span class="eyebrow">Booking page</span>
+              <h1 class="display-title">Reserve your next class.</h1>
+            </div>
+
+            <p class="booking-hero__copy">Explore the weekly schedule and book your spot in seconds.</p>
+
+            <div class="booking-hero__stats" aria-label="Booking summary">
+              <div class="booking-stat">
+                <span>This week</span>
+                <strong>38 sessions</strong>
+              </div>
+              <div class="booking-stat">
+                <span>Peak time</span>
+                <strong>18:00–20:00</strong>
+              </div>
+              <div class="booking-stat">
+                <span>Focus</span>
+                <strong>Strength · Combat · Recovery</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell section-shell--tight" id="schedule">
+        <div class="container stack-lg booking-flow">
+          <div class="filters-bar" aria-label="Booking filters">
+            <label class="input-shell booking-filter booking-filter--search">
+              <span>Search</span>
+              <input type="text" placeholder="Search class or coach" aria-label="Search classes" />
+            </label>
+            <label class="select-shell booking-filter">
+              <span>Coach</span>
+              <select aria-label="Filter by coach"><option>All coaches</option></select>
+            </label>
+            <label class="select-shell booking-filter">
+              <span>Level</span>
+              <select aria-label="Filter by level"><option>All levels</option></select>
+            </label>
+            <label class="select-shell booking-filter">
+              <span>Category</span>
+              <select aria-label="Filter by category"><option>All categories</option></select>
+            </label>
+            <label class="select-shell booking-filter">
+              <span>Time</span>
+              <select aria-label="Filter by time"><option>Any time</option></select>
+            </label>
+          </div>
+
+          <section class="schedule-shell surface" aria-label="Weekly class schedule">
+            <div class="schedule-table">
+              <div class="schedule-table__corner">Time</div>
+
+              <div class="schedule-day-head"><strong>Monday</strong><span>Apr 22</span></div>
+              <div class="schedule-day-head is-today"><strong>Tuesday</strong><span>Apr 23</span></div>
+              <div class="schedule-day-head"><strong>Wednesday</strong><span>Apr 24</span></div>
+              <div class="schedule-day-head"><strong>Thursday</strong><span>Apr 25</span></div>
+              <div class="schedule-day-head"><strong>Friday</strong><span>Apr 26</span></div>
+              <div class="schedule-day-head"><strong>Saturday</strong><span>Apr 27</span></div>
+              <div class="schedule-day-head"><strong>Sunday</strong><span>Apr 28</span></div>
+
+              <div class="schedule-times">
+                <span class="time-0700">07:00</span>
+                <span class="time-0800">08:00</span>
+                <span class="time-0900">09:00</span>
+                <span class="time-1000">10:00</span>
+                <span class="time-1100">11:00</span>
+                <span class="time-1200">12:00</span>
+                <span class="time-1300">13:00</span>
+                <span class="time-1400">14:00</span>
+                <span class="time-1500">15:00</span>
+                <span class="time-1600">16:00</span>
+                <span class="time-1700">17:00</span>
+                <span class="time-1800">18:00</span>
+                <span class="time-1900">19:00</span>
+                <span class="time-2000">20:00</span>
+                <span class="time-2100">21:00</span>
+              </div>
+
+              <div class="schedule-column">
+                <article class="class-card class-card--strength class-card--t0700">
+                  <span class="class-card__time">07:00</span>
+                  <strong>Mobility Flow</strong>
+                  <small>Coach Inês</small>
+                  <small>14 spots</small>
+                </article>
+                <article class="class-card class-card--t1830">
+                  <span class="class-card__time">18:30</span>
+                  <strong>Strength &amp; Conditioning</strong>
+                  <small>Coach Rita</small>
+                  <small>12 spots</small>
+                </article>
+                <article class="class-card class-card--t2000">
+                  <span class="class-card__time">20:00</span>
+                  <strong>Core Reset</strong>
+                  <small>Coach Leonor</small>
+                  <small>8 spots</small>
+                </article>
+              </div>
+
+              <div class="schedule-column is-today">
+                <article class="class-card class-card--t0800">
+                  <span class="class-card__time">08:00</span>
+                  <strong>Functional Circuits</strong>
+                  <small>Coach André</small>
+                  <small>10 spots</small>
+                </article>
+                <article class="class-card class-card--t1300">
+                  <span class="class-card__time">13:00</span>
+                  <strong>Recovery Session</strong>
+                  <small>Coach Inês</small>
+                  <small>16 spots</small>
+                </article>
+                <article class="class-card class-card--combat class-card--selected is-live class-card--t1900">
+                  <span class="class-card__time">19:00</span>
+                  <strong>Muay Thai Intermediate</strong>
+                  <small>Coach Miguel</small>
+                  <small>4 spots</small>
+                </article>
+                <article class="class-card class-card--t2030">
+                  <span class="class-card__time">20:30</span>
+                  <strong>HIIT Express</strong>
+                  <small>Coach Rita</small>
+                  <small>9 spots</small>
+                </article>
+              </div>
+
+              <div class="schedule-column">
+                <article class="class-card class-card--t0730">
+                  <span class="class-card__time">07:30</span>
+                  <strong>Barbell Basics</strong>
+                  <small>Coach André</small>
+                  <small>11 spots</small>
+                </article>
+                <article class="class-card class-card--combat class-card--t1800">
+                  <span class="class-card__time">18:00</span>
+                  <strong>Boxing Fundamentals</strong>
+                  <small>Coach Miguel</small>
+                  <small>7 spots</small>
+                </article>
+                <article class="class-card class-card--t1915">
+                  <span class="class-card__time">19:15</span>
+                  <strong>Conditioning Lab</strong>
+                  <small>Coach Rita</small>
+                  <small>6 spots</small>
+                </article>
+                <article class="class-card class-card--t2015">
+                  <span class="class-card__time">20:15</span>
+                  <strong>Guided Stretch</strong>
+                  <small>Coach Inês</small>
+                  <small>10 spots</small>
+                </article>
+              </div>
+
+              <div class="schedule-column">
+                <article class="class-card class-card--t1230">
+                  <span class="class-card__time">12:30</span>
+                  <strong>Lunch Break Lift</strong>
+                  <small>Coach André</small>
+                  <small>13 spots</small>
+                </article>
+                <article class="class-card class-card--t1830">
+                  <span class="class-card__time">18:30</span>
+                  <strong>Engine Builder</strong>
+                  <small>Coach Leonor</small>
+                  <small>8 spots</small>
+                </article>
+                <article class="class-card class-card--strength class-card--t2015">
+                  <span class="class-card__time">20:15</span>
+                  <strong>Guided Stretch</strong>
+                  <small>Coach Inês</small>
+                  <small>10 spots</small>
+                </article>
+              </div>
+
+              <div class="schedule-column">
+                <article class="class-card class-card--t0700">
+                  <span class="class-card__time">07:00</span>
+                  <strong>Power Primer</strong>
+                  <small>Coach André</small>
+                  <small>9 spots</small>
+                </article>
+                <article class="class-card class-card--t1730">
+                  <span class="class-card__time">17:30</span>
+                  <strong>Glutes &amp; Legs</strong>
+                  <small>Coach Rita</small>
+                  <small>8 spots</small>
+                </article>
+                <article class="class-card class-card--combat class-card--t1900">
+                  <span class="class-card__time">19:00</span>
+                  <strong>Muay Thai Advanced</strong>
+                  <small>Coach Miguel</small>
+                  <small>2 spots</small>
+                </article>
+              </div>
+
+              <div class="schedule-column">
+                <article class="class-card class-card--t0900">
+                  <span class="class-card__time">09:00</span>
+                  <strong>Conditioning Combo</strong>
+                  <small>Coach Leonor</small>
+                  <small>12 spots</small>
+                </article>
+                <article class="class-card class-card--strength class-card--t1100">
+                  <span class="class-card__time">11:00</span>
+                  <strong>Mobility &amp; Recover</strong>
+                  <small>Coach Inês</small>
+                  <small>10 spots</small>
+                </article>
+                <article class="class-card class-card--combat class-card--t1600">
+                  <span class="class-card__time">16:00</span>
+                  <strong>Open Mat Boxing</strong>
+                  <small>Coach Miguel</small>
+                  <small>6 spots</small>
+                </article>
+              </div>
+
+              <div class="schedule-column">
+                <article class="class-card class-card--t1000">
+                  <span class="class-card__time">10:00</span>
+                  <strong>Strength Basics</strong>
+                  <small>Coach André</small>
+                  <small>8 spots</small>
+                </article>
+                <article class="class-card class-card--strength class-card--t1200">
+                  <span class="class-card__time">12:00</span>
+                  <strong>Yoga Flow</strong>
+                  <small>Coach Inês</small>
+                  <small>14 spots</small>
+                </article>
+                <article class="class-card class-card--t1700">
+                  <span class="class-card__time">17:00</span>
+                  <strong>Core &amp; Stability</strong>
+                  <small>Coach Leonor</small>
+                  <small>10 spots</small>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="selection-strip surface" aria-label="Selected class details">
+            <article class="selection-strip__class">
+              <span class="eyebrow">Selected class</span>
+              <h3>Muay Thai Intermediate</h3>
+              <p>A high-demand combat session with focused bag work, pad drills and conditioning rounds.</p>
+            </article>
+
+            <article class="selection-strip__meta">
+              <div class="info-mini">
+                <span>When</span>
+                <strong>Tuesday</strong>
+                <small>Apr 23 · 19:00</small>
+              </div>
+              <div class="info-mini">
+                <span>Duration</span>
+                <strong>55 min</strong>
+              </div>
+              <div class="info-mini">
+                <span>Level</span>
+                <strong>Intermediate</strong>
+              </div>
+              <div class="info-mini">
+                <span>Spots left</span>
+                <strong>4 spots</strong>
+              </div>
+              <div class="selection-strip__actions">
+                <a href="#" class="btn btn--light-green">Book this class</a>
+                <button class="bookmark-btn" aria-label="Save class">⌂</button>
+              </div>
+            </article>
+
+            <article class="selection-strip__coach">
+              <span class="eyebrow coach-eyebrow">Coach</span>
+              <div class="coach-panel">
+                <img src="../assets/img_3.jpg" alt="Coach Miguel Silva" class="coach-panel__image" />
+                <div class="coach-panel__content">
+                  <div class="coach-panel__header">
+                    <h4>Miguel Silva</h4>
+                    <span class="coach-panel__tag">Muay Thai / Boxing</span>
+                  </div>
+                  <div class="coach-panel__pills">
+                    <span>8 years coaching</span>
+                    <span>High-energy technical rounds</span>
+                  </div>
+                  <p>Specializes in striking technique, fight IQ and conditioning under pressure.</p>
+                </div>
+              </div>
+            </article>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="contact">
+      <div class="container footer__inner">
+        <div class="footer__brand">
+          <a href="home.html" class="logo logo--light" aria-label="FlowGym home">
+            <span class="logo__icon" aria-hidden="true">F</span>
+            FlowGym
+          </a>
+          <p class="footer__tagline">Move Better. Live Better.</p>
+        </div>
+
+        <nav aria-label="Footer navigation">
+          <ul class="footer__nav">
+            <li><a class="footer__link" href="home.html">Home</a></li>
+            <li><a class="footer__link" href="booking.html">Booking</a></li>
+            <li><a class="footer__link" href="trainers.html">Trainers</a></li>
+            <li><a class="footer__link" href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <p class="footer__copy">© 2025 FlowGym. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

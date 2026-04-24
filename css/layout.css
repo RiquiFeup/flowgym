@@ -1,3 +1,8 @@
+/* ==========================================================================
+   LAYOUT — container, fixed header, structural utilities
+   Load THIRD, after reset.css and variables.css.
+   ========================================================================== */
+
 /* --- Body base ---------------------------------------------------------- */
 
 body {
@@ -19,7 +24,8 @@ body {
   padding-inline: var(--container-pad);
 }
 
-/* --- Header ------------------------------------------------------------- */
+/* --- Header — fixed, floats above the hero ------------------------------ */
+/* pointer-events: none on the wrapper prevents blocking underlying content */
 
 .header {
   position: fixed;
@@ -50,3 +56,51 @@ body {
 
 .border-top    { border-top:    var(--border-thin); }
 .border-bottom { border-bottom: var(--border-thin); }
+
+/* --- Layout helpers ----------------------------------------------------- */
+
+.section-shell {
+  padding-block: var(--space-24);
+}
+
+.section-shell--tight {
+  padding-block: var(--space-2) var(--space-24);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-green-dark);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+.display-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 6.25rem);
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  color: var(--color-dark);
+}
+
+.lead {
+  max-width: 38rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+  line-height: 1.75;
+}
+
+.stack-sm > * + * { margin-top: var(--space-3); }
+.stack-md > * + * { margin-top: var(--space-6); }
+.stack-lg > * + * { margin-top: var(--space-8); }
