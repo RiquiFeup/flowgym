@@ -1,0 +1,86 @@
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.stat-box .stats-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  color: var(--color-dark);
+}
+
+.stat-box .stats-label {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--color-green-dark);
+}
+
+.stat-box--card {
+  padding: 1.35rem 1.25rem;
+  background: var(--color-surface-trans-78);
+  border: 1px solid var(--color-border-plans);
+  border-radius: 1.2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-box--dark {
+  min-height: 5.25rem;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.stat-box--dark dt {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.stat-box--dark dd,
+.stat-box--dark li {
+  margin: 0;
+  color: #fff;
+  font-size: var(--text-lg);
+  line-height: 1.4;
+  font-weight: bold;
+}
+
+.stat-box--inline {
+  min-height: 5rem;
+  padding: var(--space-3) 0;
+}
+
+.stat-box--inline dt {
+  margin: 0;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.stat-box--inline dd { margin: 0; }
+
+.stat-box--inline dd strong {
+  font-size: var(--text-xl);
+  color: var(--color-dark);
+}
+
+.stat-box--inline dd small {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}

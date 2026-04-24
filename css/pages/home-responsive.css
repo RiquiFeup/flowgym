@@ -1,0 +1,84 @@
+/* ── Tablet / small laptop  ──────────────────────── */
+@media (max-width: 1080px) {
+  .hero,
+  .about,
+  .classes-row,
+  .classes-row--reverse {
+    grid-template-columns: 1fr;
+  }
+
+  .hero          { gap: var(--space-12); }
+  .about         { gap: var(--space-14); }
+  .classes-row,
+  .classes-row--reverse { gap: var(--space-12); }
+
+  .plans { grid-template-columns: 1fr; }
+
+  .plan-img {
+    display: none;
+  }
+
+  .hero-title           { font-size: var(--text-display-lg); max-width: none; }
+  .about-title          { font-size: var(--text-display-md); }
+  .classes-heading      { font-size: var(--text-display-sm); }
+  .card-plan-price strong { font-size: 4rem; }
+
+  .stats .stats-value { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+
+  .hero-visuals  { min-height: 34rem; }
+  .about-images  { min-height: 36rem; }
+  .hero-athlete  { margin-inline: auto; }
+}
+
+/* ── Mobile (≤720px) ───────────────────────────────────────── */
+@media (max-width: 720px) {
+  .hero {
+    padding-top: calc(var(--nav-height) + 6rem);
+    padding-bottom: var(--space-16);
+    gap: var(--space-8);
+  }
+
+  .hero-title           { font-size: var(--text-display-md); }
+  .about-title          { font-size: var(--text-display-sm); }
+  .classes-heading      { font-size: var(--text-2xl); }
+  .card-plan-price strong { font-size: var(--text-display-sm); }
+  .stats .stats-value   { font-size: clamp(1.6rem, 5vw, 2.2rem); }
+
+  .hero-visuals::before { inset: 0; }
+
+  .hero-athlete {
+    width: 100%;
+    height: 31rem;
+    padding: 0.75rem;
+  }
+
+  .about-images { min-height: 30rem; }
+
+  .about-img--back {
+    width: 74%;
+    height: 22rem;
+  }
+
+  .about-img--front {
+    width: 44%;
+    height: 16rem;
+    bottom: var(--space-4);
+  }
+
+  .stats { grid-template-columns: 1fr; }
+
+  .classes-row {
+    padding-block: var(--space-10);
+    gap: var(--space-8);
+  }
+
+  .card-media { aspect-ratio: 1 / 1; }
+}
+
+/* ── Small phone (≤480px) ──────────────────────────────────── */
+@media (max-width: 480px) {
+  .hero-title  { font-size: var(--text-display-sm); }
+  .about-title { font-size: var(--text-2xl); }
+
+  .card-plan { padding: var(--space-8) var(--space-6); }
+}
