@@ -53,10 +53,6 @@ main {
 
 .hero-title {
   max-width: 20ch;
-  font-size: var(--text-display-xl);
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
 }
 
 .hero-title .text-highlight {
@@ -92,19 +88,18 @@ main {
 }
 
 .hero-info-card {
-  position: absolute;
-  left: 0;
-  bottom: 4rem;
-  z-index: 3;
+  position: absolute;       
+  left: 0;                  
+  bottom: 4rem;             
+  z-index: 3;               
+  box-shadow: var(--shadow-heavy);
+  list-style: none;
   padding: 1.15rem 1.25rem;
   border-radius: 1.25rem;
-  background: var(--color-dark-trans-92);
-  color: var(--color-white-trans-92);
   font-size: var(--text-xs);
   line-height: 1.8;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  box-shadow: 0 20px 40px rgba(10, 10, 10, 0.24);
 }
 
 .hero-athlete {
@@ -181,13 +176,7 @@ main {
   gap: var(--space-8);
 }
 
-.about-title {
-  font-size: var(--text-display-lg);
-  font-weight: 700;
-  line-height: 0.98;
-  text-transform: uppercase;
-  letter-spacing: -0.03em;
-}
+
 
 .about-title em {
   font-style: italic;
@@ -268,11 +257,3 @@ main {
   gap: var(--space-8);
 }
 
-.classes-heading {
-  font-family: var(--font-body);
-  font-size: var(--text-display-sm);
-  font-weight: 400;
-  line-height: 1.02;
-  color: var(--color-text);
-  letter-spacing: -0.03em;
-}
