@@ -8,35 +8,35 @@
 
 /* ── Generic card shell ───────────────────────────────────── */
 .card {
-  --card-bg:      var(--color-surface);
-  --card-border:  var(--border-thin);
-  --card-radius:  var(--radius-2xl);
+  --card-bg: var(--color-surface);
+  --card-border: var(--border-thin);
+  --card-radius: var(--radius-2xl);
   --card-padding: var(--space-10);
-  --card-shadow:  var(--shadow-sm);
-  --card-color:   inherit;
+  --card-shadow: var(--shadow-sm);
+  --card-color: inherit;
 
-  background:    var(--card-bg);
-  border:        var(--card-border);
+  background: var(--card-bg);
+  border: var(--card-border);
   border-radius: var(--card-radius);
-  padding:       var(--card-padding);
-  box-shadow:    var(--card-shadow);
-  color:         var(--card-color);
-  transition:    box-shadow var(--transition-base);
+  padding: var(--card-padding);
+  box-shadow: var(--card-shadow);
+  color: var(--card-color);
+  transition: box-shadow var(--transition-base);
 }
 
 .card--bare {
   --card-padding: 0;
-  --card-bg:      var(--color-surface-trans-84);
+  --card-bg: var(--color-surface-trans-84);
 }
 
 .card--strong {
-  --card-bg:     rgba(236, 242, 237, 0.96);
+  --card-bg: rgba(236, 242, 237, 0.96);
   --card-border: 1px solid var(--color-border-strong);
 }
 
 .card--dark {
-  --card-bg:     rgba(12, 21, 17, 0.94);
-  --card-color:  var(--color-on-primary);
+  --card-bg: rgba(12, 21, 17, 0.94);
+  --card-color: var(--color-on-primary);
   --card-border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -78,7 +78,9 @@
   transition: color var(--transition-fast);
 }
 
-.card__link:hover { color: var(--color-green-dark); }
+.card__link:hover {
+  color: var(--color-green-dark);
+}
 
 /* ── Media card (reusable image + overlay) ─────────────────── */
 .card-media {

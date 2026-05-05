@@ -1,11 +1,53 @@
-/* ── Schedule grid ────────────────────────────────────────── */
-.schedule-shell { padding: var(--space-4); overflow: hidden; }
+/* ══════════════════════════════════════════════════════════════
+   Table Generator
+   ──────────────────────────────────────────────────────────────
+   Use the custom-property API to theme any table variant.
+   ══════════════════════════════════════════════════════════════ */
 
-.schedule-table {
+/* ── Generic table shell ──────────────────────────────────── */
+.table {
+  /* ── Generator defaults ── */
+  --table-bg: var(--color-surface);
+  --table-border: var(--border-thin);
+  --table-radius: var(--radius-xl);
+  --table-cell-padding: var(--space-4);
+  --table-head-bg: var(--color-surface-trans-78);
+  --table-head-color: var(--color-text-muted);
+
   width: 100%;
   border-collapse: collapse;
   border-spacing: 0;
-  border-radius: calc(var(--radius-xl) - 0.25rem);
+  border-radius: var(--table-radius);
+  overflow: hidden;
+  background: var(--table-bg);
+}
+
+.table th,
+.table td {
+  padding: var(--table-cell-padding);
+  border: var(--table-border);
+}
+
+.table thead th {
+  background: var(--table-head-bg);
+  color: var(--table-head-color);
+  font-weight: 600;
+  text-align: left;
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   Schedule Table (Booking)
+   ══════════════════════════════════════════════════════════════ */
+
+.schedule-shell { padding: var(--space-4); overflow: hidden; }
+
+.schedule-table {
+  /* Extending base table conceptually, with fixed layout */
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  border-radius: calc(var(--table-radius, var(--radius-xl)) - 0.25rem);
   overflow: hidden;
   background: var(--color-white-trans-38);
   table-layout: fixed;
