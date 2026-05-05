@@ -86,13 +86,6 @@
   box-shadow: none;
 }
 
-/* ── Green mid ──────────────────────────────────────────────── */
-.btn--green-mid {
-  --btn-bg:       var(--color-primary);
-  --btn-color:    var(--color-on-primary);
-  --btn-hover-bg: var(--color-primary-hover);
-}
-
 /* ── Danger ─────────────────────────────────────────────────── */
 .btn--danger {
   --btn-bg:          transparent;
