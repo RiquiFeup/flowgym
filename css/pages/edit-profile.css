@@ -123,3 +123,69 @@
 #physical-stats-form > .form-row:first-child {
   margin-top: 2rem; 
 }
+
+/* ── Membership plan card (profile sidebar) ───────────────── */
+.plan-tier {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-6);
+  border: var(--border-thin);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-6);
+}
+
+.plan-tier__name {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-dark);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.plan-tier__renewal {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-top: var(--space-1);
+  line-height: 1.4;
+}
+
+.plan-tier__badge {
+  flex-shrink: 0;
+  align-self: center;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  padding: 0.25em 0.85em;
+  border-radius: var(--radius-pill);
+  background: var(--color-green-trans-12);
+  color: var(--color-green-dark);
+  border: 1px solid var(--color-green-trans-16);
+  white-space: nowrap;
+}
+
+.plan-perks {
+  display: flex;
+  flex-direction: column;
+  margin: 0 var(--space-6) var(--space-6);
+  list-style: none;
+}
+
+.plan-perk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  padding: var(--space-3) 0;
+  border-bottom: var(--border-thin);
+}
+
+.plan-perk:first-child { padding-top: 0; }
+.plan-perk:last-child  { padding-bottom: 0; border-bottom: none; }
+
+.plan-perk__yes {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-green-dark);
+}
