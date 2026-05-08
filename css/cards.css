@@ -13,10 +13,7 @@
   background: var(--color-surface-trans-84);
 }
 
-.card--strong {
-  background: color-mix(in srgb, var(--color-surface-hover) 96%, transparent);
-  border-color: var(--color-border-strong);
-}
+
 
 .card--dark {
   background: color-mix(in srgb, var(--color-dark) 94%, transparent);
@@ -54,18 +51,10 @@
 
 .card__subtitle--right {
   text-align: right;
-  margin-bottom: 0;
+  margin-bottom: var(--space-6);
 }
 
-.card__link {
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--color-green);
-  white-space: nowrap;
-  transition: color var(--transition-fast);
-}
 
-.card__link:hover { color: var(--color-green-dark); }
 
 
 
