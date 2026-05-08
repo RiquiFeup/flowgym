@@ -16,3 +16,10 @@
     margin-bottom: var(--space-8);
   }
 }
+
+@media (max-width: 720px) {
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+

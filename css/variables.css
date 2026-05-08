@@ -6,7 +6,7 @@
   --color-dark:       #0c1511;
   --color-dark-muted: #16211b;
 
-  --color-gold-accent: rgba(182, 138, 57, 1);
+  --color-gold-accent: #b68a39;
 
   --color-green-dark:  #173729;
   --color-green:       #1f4d3a;
@@ -15,9 +15,9 @@
 
   --color-text:          #122019;
   --color-text-muted:    #56665d;
-  --color-border:        rgba(18, 32, 25, 0.09);
-  --color-border-strong: rgba(18, 32, 25, 0.16);
-  --color-border-plans:  rgba(31, 77, 58, 0.10);
+  --color-border:        color-mix(in srgb, var(--color-text) 9%, transparent);
+  --color-border-strong: color-mix(in srgb, var(--color-text) 16%, transparent);
+  --color-border-plans:  color-mix(in srgb, var(--color-green) 10%, transparent);
 
   --color-primary:       var(--color-green);
   --color-primary-hover: var(--color-green-dark);
@@ -26,22 +26,27 @@
   --gradient-footer:       linear-gradient(180deg, #101814, #09100d 72%);
   --gradient-plan-dark:    linear-gradient(180deg, #16211b 0%, #0d1511 100%);
   --gradient-plan-light:   linear-gradient(180deg, #f7faf7 0%, #e7eee8 100%);
-  --gradient-glass:        linear-gradient(145deg, rgba(248, 251, 248, 0.96), rgba(223, 232, 225, 0.88));
-  --gradient-card-overlay: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.20));
+  --gradient-glass:        linear-gradient(145deg, color-mix(in srgb, #f8fbf8 96%, transparent), color-mix(in srgb, #dfe8e1 88%, transparent));
+  --gradient-card-overlay: linear-gradient(180deg, color-mix(in srgb, white 6%, transparent), color-mix(in srgb, black 20%, transparent));
 
   --color-dark-trans-8:        color-mix(in srgb, var(--color-dark) 8%, transparent);
   --color-dark-trans-12:       color-mix(in srgb, var(--color-dark) 12%, transparent);
   --color-dark-trans-68:       color-mix(in srgb, var(--color-dark) 68%, transparent);
   --color-dark-trans-85:       color-mix(in srgb, var(--color-dark) 85%, transparent);
   --color-dark-trans-92:       color-mix(in srgb, var(--color-dark) 92%, transparent);
+  --color-ink-trans-10:        color-mix(in srgb, #0f0f12 10%, transparent);
+  --color-ink-trans-14:        color-mix(in srgb, #0f0f12 14%, transparent);
+
   --color-white-trans-4:       color-mix(in srgb, white 4%, transparent);
   --color-white-trans-8:       color-mix(in srgb, white 8%, transparent);
-  --color-white-trans-38:      color-mix(in srgb, white 38%, transparent);
+  --color-white-trans-35:      color-mix(in srgb, white 35%, transparent);
   --color-white-trans-58:      color-mix(in srgb, white 58%, transparent);
   --color-white-trans-68:      color-mix(in srgb, white 68%, transparent);
+  --color-white-trans-72:      color-mix(in srgb, white 72%, transparent);
   --color-white-trans-92:      color-mix(in srgb, white 92%, transparent);
   --color-white-warm-trans-98: color-mix(in srgb, #fffef8 98%, transparent);
   --color-white-trans-98:      color-mix(in srgb, #fff8ef 98%, transparent);
+
   --color-green-trans-8:       color-mix(in srgb, var(--color-green) 8%, transparent);
   --color-green-trans-12:      color-mix(in srgb, var(--color-green) 12%, transparent);
   --color-green-trans-16:      color-mix(in srgb, var(--color-green) 16%, transparent);
@@ -61,10 +66,7 @@
   --color-error-trans-55:      color-mix(in srgb, var(--color-error) 55%, transparent);
   --color-error-trans-60:      color-mix(in srgb, var(--color-error) 60%, transparent);
 
-  --color-white-trans-35:      color-mix(in srgb, white 35%, transparent);
-  --color-white-trans-72:      color-mix(in srgb, white 72%, transparent);
-  --color-ink-trans-10:        color-mix(in srgb, #0f0f12 10%, transparent);
-  --color-ink-trans-14:        color-mix(in srgb, #0f0f12 14%, transparent);
+
 
   --font-display: 'Source Serif 4', serif;
   --font-body:    'Inter', sans-serif;
@@ -110,11 +112,11 @@
   --border-thin:  1px solid var(--color-border);
   --border-thick: 2px solid var(--color-border-strong);
 
-  --shadow-sm:    0 8px 24px  rgba(12, 21, 17, 0.06);
-  --shadow-md:    0 18px 40px rgba(12, 21, 17, 0.10);
-  --shadow-lg:    0 30px 80px rgba(12, 21, 17, 0.14);
-  --shadow-glass: 0 14px 40px rgba(8, 18, 14, 0.10);
-  --shadow-heavy: 0 20px 40px rgba(10, 10, 10, 0.24);
+  --shadow-sm:    0 8px 24px  color-mix(in srgb, var(--color-dark) 6%, transparent);
+  --shadow-md:    0 18px 40px color-mix(in srgb, var(--color-dark) 10%, transparent);
+  --shadow-lg:    0 30px 80px color-mix(in srgb, var(--color-dark) 14%, transparent);
+  --shadow-glass: 0 14px 40px color-mix(in srgb, #08120e 10%, transparent);
+  --shadow-heavy: 0 20px 40px color-mix(in srgb, #0a0a0a 24%, transparent);
 
   --nav-height:      72px;
   --container-width: 1280px;

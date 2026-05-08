@@ -1,10 +1,15 @@
 .btn {
-  --btn-bg:          var(--color-primary);
-  --btn-color:       var(--color-on-primary);
-  --btn-border:      transparent;
-  --btn-hover-bg:    var(--color-primary-hover);
-  --btn-hover-color: var(--btn-color);
+  /* ── Token defaults (Primary) ──────────────────── */
+  --btn-bg:           var(--color-primary);
+  --btn-color:        var(--color-on-primary);
+  --btn-border:       transparent;
+  --btn-shadow:       0 12px 24px var(--color-ink-trans-10);
+  --btn-hover-bg:     var(--color-primary-hover);
+  --btn-hover-color:  var(--btn-color);
+  --btn-hover-shadow: 0 18px 28px var(--color-ink-trans-14);
+  --btn-hover-border: var(--btn-border);
 
+  /* ── Core structure ────────────────────────────── */
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -16,109 +21,109 @@
   font-weight: 600;
   letter-spacing: 0.01em;
   line-height: 1.2;
-  color: var(--btn-color);
-  background: var(--btn-bg);
-  border: 1.5px solid var(--btn-border);
   cursor: pointer;
   white-space: nowrap;
-  box-shadow: 0 12px 24px var(--color-ink-trans-10);
-  transition:
-    background-color var(--transition-fast),
-    color            var(--transition-fast),
-    border-color     var(--transition-fast),
-    box-shadow       var(--transition-fast),
-    transform        var(--transition-fast);
+  background-color: var(--btn-bg);
+  color: var(--btn-color);
+  border: 1.5px solid var(--btn-border);
+  box-shadow: var(--btn-shadow);
+  transition: all var(--transition-fast);
+
+  /* ── States ────────────────────────────────────── */
+  &:hover {
+    background-color: var(--btn-hover-bg);
+    color: var(--btn-hover-color);
+    box-shadow: var(--btn-hover-shadow);
+    border-color: var(--btn-hover-border);
+    transform: translateY(-2px);
+  }
+
+  &:active { transform: scale(0.97); }
+
+  /* ── Color modifiers ───────────────────────────── */
+
+  &.btn--dark {
+    --btn-bg:       var(--color-dark);
+    --btn-border:   var(--color-dark);
+    --btn-shadow:   var(--shadow-sm);
+    --btn-hover-bg: var(--color-green-dark);
+  }
+
+  &.btn--outline-dark {
+    --btn-bg:       var(--color-dark);
+    --btn-border:   var(--color-white-trans-35);
+    --btn-hover-bg: var(--color-dark-muted);
+  }
+
+  &.btn--ghost {
+    --btn-bg:           transparent;
+    --btn-color:        var(--color-text-muted);
+    --btn-border:       var(--color-border-strong);
+    --btn-shadow:       none;
+    --btn-hover-bg:     var(--color-surface-hover);
+    --btn-hover-color:  var(--color-text);
+    --btn-hover-shadow: none;
+  }
+
+  &.btn--outline-green {
+    --btn-bg:       transparent;
+    --btn-color:    var(--color-green);
+    --btn-border:   var(--color-green);
+    --btn-shadow:   none;
+    --btn-hover-bg: var(--color-green-trans-8);
+  }
+
+  &.btn--secondary {
+    --btn-bg:           var(--color-on-primary);
+    --btn-color:        var(--color-dark);
+    --btn-border:       var(--color-ink-trans-10);
+    --btn-shadow:       none;
+    --btn-hover-bg:     var(--color-white-trans-35);
+    --btn-hover-color:  var(--color-primary-hover);
+  }
+
+  &.btn--danger {
+    --btn-bg:           transparent;
+    --btn-color:        var(--color-error);
+    --btn-border:       var(--color-error-trans-35);
+    --btn-shadow:       none;
+    --btn-hover-bg:     var(--color-error-trans-7);
+    --btn-hover-border: var(--color-error-trans-60);
+  }
+
+  /* ── Layout modifiers ──────────────────────────── */
+
+  &.btn--small {
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--text-xs);
+  }
+
+  &.btn--rounded {
+    padding: var(--space-4) var(--space-8);
+  }
+
+  &.btn--full { width: 100%; }
+
+  /* ── Icon / inline utility ─────────────────────── */
+  &.btn--icon {
+    --btn-bg:           transparent;
+    --btn-color:        var(--color-text-muted);
+    --btn-border:       transparent;
+    --btn-shadow:       none;
+    --btn-hover-bg:     transparent;
+    --btn-hover-color:  var(--color-text);
+    --btn-hover-shadow: none;
+    padding: 0;
+    font-size: var(--text-xs);
+    font-weight: 400;
+    border-radius: 0;
+
+    &:hover { transform: none; }
+    &:active { transform: none; }
+  }
 }
 
-.btn:hover {
-  background-color: var(--btn-hover-bg);
-  color: var(--btn-hover-color);
-  transform: translateY(-2px);
-  box-shadow: 0 18px 28px var(--color-ink-trans-14);
-}
-
-.btn:active { transform: scale(0.97); }
-
-/* ── Filled dark ─────────────────────────────────── */
-.btn--dark {
-  --btn-bg:          var(--color-dark);
-  --btn-color:       var(--color-on-primary);
-  --btn-border:      var(--color-dark);
-  --btn-hover-bg:    var(--color-green-dark);
-  --btn-hover-color: var(--color-on-primary);
-  box-shadow: var(--shadow-sm);
-}
-
-/* ── Outline dark ───────────────────────── */
-.btn--outline-dark {
-  --btn-bg:          var(--color-dark);
-  --btn-color:       var(--color-on-primary);
-  --btn-border:      var(--color-white-trans-35);
-  --btn-hover-bg:    var(--color-dark-muted);
-}
-
-/* ── Ghost ───────────────────────── */
-.btn--ghost {
-  --btn-bg:          transparent;
-  --btn-color:       var(--color-text-muted);
-  --btn-border:      var(--color-border-strong);
-  --btn-hover-bg:    var(--color-surface-hover);
-  --btn-hover-color: var(--color-text);
-  box-shadow: none;
-}
-
-/* ── Outline green ──────────────────────────────────────────── */
-.btn--outline-green {
-  --btn-bg:          transparent;
-  --btn-color:       var(--color-green);
-  --btn-border:      var(--color-green);
-  --btn-hover-bg:    var(--color-green-trans-8);
-  box-shadow: none;
-}
-
-/* ── Secondary  ───────── */
-.btn--secondary {
-  --btn-bg:          var(--color-on-primary);
-  --btn-color:       var(--color-dark);
-  --btn-border:      var(--color-ink-trans-10);
-  --btn-hover-bg:    var(--color-white-trans-35);
-  --btn-hover-color: var(--color-primary-hover);
-  box-shadow: none;
-}
-
-/* ── Green mid ──────────────────────────────────────────────── */
-.btn--green-mid {
-  --btn-bg:       var(--color-primary);
-  --btn-color:    var(--color-on-primary);
-  --btn-hover-bg: var(--color-primary-hover);
-}
-
-/* ── Danger ─────────────────────────────────────────────────── */
-.btn--danger {
-  --btn-bg:          transparent;
-  --btn-color:       var(--color-error);
-  --btn-border:      var(--color-error-trans-35);
-  --btn-hover-bg:    var(--color-error-trans-7);
-  box-shadow: none;
-}
-
-.btn--danger:hover {
-  border-color: var(--color-error-trans-60);
-}
-
-/* ── Size modifiers ─────────────────────────────────────────── */
-.btn--small {
-  padding: var(--space-2) var(--space-4);
-  font-size: var(--text-xs);
-}
-
-.btn--rounded {
-  padding: var(--space-4) var(--space-8);
-}
-
-/* ── Layout modifiers ───────────────────────────────────────── */
-.btn--full { width: 100%; }
-
+/* ── Sub-label (e.g. plan card secondary text) ─── */
 .btn-sub {
   font-size: var(--text-xs);
   font-weight: 400;
