@@ -95,7 +95,7 @@ function drawHeader(Session $session, string $page = '')
 
 <?php function drawJoinButton()
 { ?>
-    <a href="../pages/register.php" class="btn btn--secondary nav-cta">Join Now</a>
+    <a href="../pages/register.php" class="btn secondary nav-cta">Join Now</a>
 <?php } ?>
 
 <?php function drawLogoutForm(Session $session)
@@ -105,6 +105,6 @@ function drawHeader(Session $session, string $page = '')
         <a href="../pages/profile.php" class="nav-user">
             <?= htmlspecialchars($session->getName(), ENT_QUOTES, 'UTF-8') ?>
         </a>
-        <button type="submit" class="btn btn--secondary btn--small">Logout</button>
+        <button type="submit" class="btn secondary small">Logout</button>
     </form>
 <?php } ?>
