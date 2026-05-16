@@ -12,9 +12,9 @@ function drawHero(bool $isLoggedIn)
                 <span class="text-highlight">built for people</span>
             </h1>
             <?php if ($isLoggedIn) { ?>
-                <a href="../pages/booking.html" class="btn btn--outline-dark hero-btn">Book a Class</a>
+                <a href="../pages/booking.html" class="btn outline dark">Book a Class</a>
             <?php } else { ?>
-                <a href="../pages/register.php" class="btn btn--outline-dark hero-btn">Join Now</a>
+                <a href="../pages/register.php" class="btn outline dark">Join Now</a>
             <?php } ?>
         </header>
 
@@ -99,7 +99,7 @@ function drawHero(bool $isLoggedIn)
                     <strong>$<?= number_format($plan->getPricePerMonth(), 2) ?></strong>
                     <span>per/mo</span>
                 </p>
-                <a href="../pages/register.php?plan=<?= $plan->id ?>" class="btn btn--small">
+                <a href="../pages/register.php?plan=<?= $plan->id ?>" class="btn small">
                     Start 1 Month Free
                 </a>
             </article>
