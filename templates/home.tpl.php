@@ -12,7 +12,7 @@ function drawHero(bool $isLoggedIn)
                 <span class="text-highlight">built for people</span>
             </h1>
             <?php if ($isLoggedIn) { ?>
-                <a href="../pages/schedule.php" class="btn btn--outline-dark hero-btn">Book a Class</a>
+                <a href="../pages/booking.html" class="btn btn--outline-dark hero-btn">Book a Class</a>
             <?php } else { ?>
                 <a href="../pages/register.php" class="btn btn--outline-dark hero-btn">Join Now</a>
             <?php } ?>
@@ -68,7 +68,7 @@ function drawHero(bool $isLoggedIn)
                 </li>
             </ul>
 
-            <a href="../pages/schedule.php" class="btn">View Our Services</a>
+            <a href="../pages/booking.html" class="btn">View Our Services</a>
         </div>
     </section>
 <?php } ?>
@@ -125,7 +125,7 @@ function drawHero(bool $isLoggedIn)
                     <strong>functional strength</strong> and
                     <strong>recovery</strong>.
                 </p>
-                <a href="../pages/schedule.php" class="btn">Book Your Spot</a>
+                <a href="../pages/booking.html" class="btn">Book Your Spot</a>
             </div>
         </div>
 

@@ -32,7 +32,7 @@ function drawHeader(Session $session, string $page = '')
                 <ul class="nav-list">
                     <li><a href="../pages/home.php">Home</a></li>
                     <li><a href="../pages/equipment.php">Equipment</a></li>
-                    <li><a href="../pages/schedule.php">Schedule</a></li>
+                    <li><a href="../pages/booking.html">Booking</a></li>
                     <li><a href="../pages/trainers.php">Trainers</a></li>
                     <li><a href="../pages/plans.php">Plans</a></li>
                     <li><a href="#contact">Contact</a></li>
@@ -72,7 +72,7 @@ function drawHeader(Session $session, string $page = '')
 
                 <nav>
                     <ul class="footer-nav">
-                        <li><a href="../pages/schedule.php">Schedule</a></li>
+                        <li><a href="../pages/booking.html">Booking</a></li>
                         <li><a href="../pages/trainers.php">Trainers</a></li>
                         <li><a href="../pages/plans.php">Plans</a></li>
                         <li><a href="../pages/equipment.php">Equipment</a></li>
