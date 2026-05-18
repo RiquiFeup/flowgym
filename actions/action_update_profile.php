@@ -20,8 +20,8 @@ if (!hash_equals($session->getCsrf(), $_POST['csrf_token'] ?? '')) {
 
 $firstName = trim($_POST['first_name'] ?? '');
 $lastName = trim($_POST['last_name'] ?? '');
-$username = trim($_POST['username'] ?? '');
-$email = trim($_POST['email'] ?? '');
+$username = strtolower(trim($_POST['username'] ?? ''));
+$email = strtolower(trim($_POST['email'] ?? ''));
 $phone = trim($_POST['phone'] ?? '');
 $currentPassword = $_POST['current_password'] ?? '';
 $newPassword = $_POST['new_password'] ?? '';
@@ -33,6 +33,12 @@ if ($firstName === '' || $lastName === '' || $username === '' || !filter_var($em
     exit;
 }
 
+if (!preg_match('/^[a-z0-9_.-]{3,30}$/', $username)) {
+    $session->addMessage('error', 'Username must have 3-30 characters (letters, numbers, ., _, -).');
+    header('Location: ../pages/edit-profile.php');
+    exit;
+}
+
 $db = getDatabaseConnection();
 $userId = $session->getUserId();
 $passwordHash = null;
@@ -40,6 +46,12 @@ $passwordHash = null;
 if ($newPassword !== '' || $confirmPassword !== '') {
     if ($newPassword !== $confirmPassword) {
         $session->addMessage('error', 'The new password confirmation does not match.');
+        header('Location: ../pages/edit-profile.php');
+        exit;
+    }
+
+    if (strlen($newPassword) < 8) {
+        $session->addMessage('error', 'New password must have at least 8 characters.');
         header('Location: ../pages/edit-profile.php');
         exit;
     }
@@ -68,7 +80,7 @@ try {
         $photo
     );
 
-    $_SESSION['name'] = $firstName . ' ' . $lastName;
+    $session->updateCurrentUser($firstName . ' ' . $lastName, $photo);
     $session->addMessage('success', 'Profile updated successfully.');
 } catch (PDOException $exception) {
     $session->addMessage('error', 'That username or email is already in use.');

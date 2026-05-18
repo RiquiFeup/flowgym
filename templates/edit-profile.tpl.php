@@ -268,7 +268,7 @@ function drawMembershipPanel(UserProfile $profile): void
             </li>
         </ul>
 
-        <a href="../pages/plans.php" class="btn dark full" id="manage-plan-btn">Manage plan</a>
+        <a href="../pages/home.php#plans" class="btn dark full" id="manage-plan-btn">Manage plan</a>
     </section>
 <?php }
 
