@@ -15,7 +15,6 @@ function drawHeader(Session $session, string $page = '')
         <title>FlowGym</title>
         <link rel="stylesheet" href="../css/style.css" />
         <link rel="stylesheet" href="../css/pages/<?= $page ?>.css" />
-        <script src="../js/main.js" defer></script>
     </head>
 
     <body>
@@ -39,8 +38,10 @@ function drawHeader(Session $session, string $page = '')
                 </ul>
 
                 <?php
-                if ($session->isLoggedIn()) drawUserProfileButton($session);
-                else drawJoinButton();
+                if ($session->isLoggedIn())
+                    drawUserProfileButton($session);
+                else
+                    drawJoinButton();
                 ?>
             </nav>
         </header>
