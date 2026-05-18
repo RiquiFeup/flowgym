@@ -111,12 +111,29 @@
 
   --border-thin:  1px solid var(--color-border);
   --border-thick: 2px solid var(--color-border-strong);
+  --border-width-md: 1.5px;
 
   --shadow-sm:    0 8px 24px  color-mix(in srgb, var(--color-dark) 6%, transparent);
   --shadow-md:    0 18px 40px color-mix(in srgb, var(--color-dark) 10%, transparent);
   --shadow-lg:    0 30px 80px color-mix(in srgb, var(--color-dark) 14%, transparent);
   --shadow-glass: 0 14px 40px color-mix(in srgb, #08120e 10%, transparent);
   --shadow-heavy: 0 20px 40px color-mix(in srgb, #0a0a0a 24%, transparent);
+
+  --font-weight-regular:  400;
+  --font-weight-semibold: 600;
+
+  --letter-spacing-sm: 0.01em;
+
+  --line-height-none:  1;
+  --line-height-tight: 1.2;
+
+  --motion-raise-sm: -2px;
+
+  --scale-pressed: 0.97;
+
+  --opacity-muted: 0.74;
+
+  --width-full: 100%;
 
   --nav-height:      72px;
   --container-width: 1280px;

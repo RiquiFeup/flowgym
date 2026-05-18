@@ -93,7 +93,7 @@ function drawHeader(Session $session, string $page = '')
 
 <?php function drawJoinButton()
 { ?>
-    <a href="../pages/register.php" class="btn btn--secondary nav-cta">Join Now</a>
+    <a href="../pages/register.php" class="btn secondary nav-cta">Join Now</a>
 <?php } ?>
 
 <?php function drawUserProfileButton(Session $session)
@@ -103,4 +103,14 @@ function drawHeader(Session $session, string $page = '')
     <a href="../pages/profile.php" class="avatar avatar--sm" aria-label="View Profile">
         <img src="<?= htmlspecialchars($photo, ENT_QUOTES, 'UTF-8') ?>" alt="Profile avatar">
     </a>
+<?php } ?>
+<?php function drawLogoutForm(Session $session)
+{ ?>
+    <form action="../actions/action_logout.php" method="post" class="logout-form">
+        <input type="hidden" name="csrf_token" value="<?= $session->getCsrf() ?>">
+        <a href="../pages/profile.php" class="nav-user">
+            <?= htmlspecialchars($session->getName(), ENT_QUOTES, 'UTF-8') ?>
+        </a>
+        <button type="submit" class="btn secondary small">Logout</button>
+    </form>
 <?php } ?>
