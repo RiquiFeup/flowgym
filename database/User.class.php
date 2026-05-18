@@ -49,4 +49,17 @@ class User {
       
       return null;
     }
+
+    static function registerUser(PDO $db, string $name, string $username, string $email, string $password): int {
+      $passwordHash = password_hash($password, PASSWORD_BCRYPT);
+
+      $stmt = $db->prepare('
+        INSERT INTO users (name, username, email, password_hash, role, is_active)
+        VALUES (?, ?, ?, ?, ?, ?)
+      ');
+
+      $stmt->execute(array($name, $username, $email, $passwordHash, 'member', 1));
+
+      return (int)$db->lastInsertId();
+    }
   }
