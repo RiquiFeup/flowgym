@@ -15,7 +15,6 @@ function drawHeader(Session $session, string $page = '')
         <title>FlowGym</title>
         <link rel="stylesheet" href="../css/style.css" />
         <link rel="stylesheet" href="../css/pages/<?= $page ?>.css" />
-        <script src="../js/main.js" defer></script>
     </head>
 
     <body>
@@ -36,14 +35,13 @@ function drawHeader(Session $session, string $page = '')
                     <li><a href="../pages/trainers.php">Trainers</a></li>
                     <li><a href="../pages/plans.php">Plans</a></li>
                     <li><a href="#contact">Contact</a></li>
-                    <?php if ($session->isLoggedIn()) { ?>
-                        <li><a href="../pages/profile.php"><?= htmlspecialchars($session->getName(), ENT_QUOTES, 'UTF-8') ?></a></li>
-                    <?php } ?>
                 </ul>
 
                 <?php
-                if ($session->isLoggedIn()) drawLogoutForm($session);
-                else drawJoinButton();
+                if ($session->isLoggedIn())
+                    drawUserProfileButton($session);
+                else
+                    drawJoinButton();
                 ?>
             </nav>
         </header>
@@ -98,6 +96,14 @@ function drawHeader(Session $session, string $page = '')
     <a href="../pages/register.php" class="btn secondary nav-cta">Join Now</a>
 <?php } ?>
 
+<?php function drawUserProfileButton(Session $session)
+{ 
+    $photo = $session->getPhoto() ? '../assets/users/' . $session->getPhoto() : '../assets/profile-avatar.png';
+?>
+    <a href="../pages/profile.php" class="avatar avatar--sm" aria-label="View Profile">
+        <img src="<?= htmlspecialchars($photo, ENT_QUOTES, 'UTF-8') ?>" alt="Profile avatar">
+    </a>
+<?php } ?>
 <?php function drawLogoutForm(Session $session)
 { ?>
     <form action="../actions/action_logout.php" method="post" class="logout-form">
