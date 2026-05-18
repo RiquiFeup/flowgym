@@ -143,3 +143,4 @@ function drawHero(bool $isLoggedIn)
         </div>
     </section>
 <?php } ?>
+<?php } ?>
