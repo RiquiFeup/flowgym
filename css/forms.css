@@ -165,7 +165,6 @@ label.form-input--inline {
   }
 }
 
-/* ── Actions ────────────────────────────────────────────────── */
 .form-actions {
   display: flex;
   align-items: center;

@@ -209,7 +209,9 @@
   box-shadow: var(--shadow-surface);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: 
+    slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    slideOut 0.4s ease-in forwards 4s;
   max-width: 350px;
 }
 
@@ -242,6 +244,21 @@
   to {
     transform: translateX(0);
     opacity: 1;
+  }
+}
+
+@keyframes slideOut {
+  from { 
+    opacity: 1;
+    max-height: 80px;
+    padding: var(--space-3) var(--space-5);
+    margin-bottom: var(--space-2);
+  }
+  to { 
+    opacity: 0;
+    max-height: 0;
+    padding: 0;
+    margin-bottom: 0;
   }
 }
 

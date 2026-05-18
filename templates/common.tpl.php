@@ -36,13 +36,10 @@ function drawHeader(Session $session, string $page = '')
                     <li><a href="../pages/trainers.php">Trainers</a></li>
                     <li><a href="../pages/plans.php">Plans</a></li>
                     <li><a href="#contact">Contact</a></li>
-                    <?php if ($session->isLoggedIn()) { ?>
-                        <li><a href="../pages/profile.php"><?= htmlspecialchars($session->getName(), ENT_QUOTES, 'UTF-8') ?></a></li>
-                    <?php } ?>
                 </ul>
 
                 <?php
-                if ($session->isLoggedIn()) drawLogoutForm($session);
+                if ($session->isLoggedIn()) drawUserProfileButton($session);
                 else drawJoinButton();
                 ?>
             </nav>
@@ -98,13 +95,9 @@ function drawHeader(Session $session, string $page = '')
     <a href="../pages/register.php" class="btn btn--secondary nav-cta">Join Now</a>
 <?php } ?>
 
-<?php function drawLogoutForm(Session $session)
+<?php function drawUserProfileButton(Session $session)
 { ?>
-    <form action="../actions/action_logout.php" method="post" class="logout-form">
-        <input type="hidden" name="csrf_token" value="<?= $session->getCsrf() ?>">
-        <a href="../pages/profile.php" class="nav-user">
-            <?= htmlspecialchars($session->getName(), ENT_QUOTES, 'UTF-8') ?>
-        </a>
-        <button type="submit" class="btn btn--secondary btn--small">Logout</button>
-    </form>
+    <a href="../pages/profile.php" class="btn btn--secondary nav-cta">
+        <?= htmlspecialchars($session->getName(), ENT_QUOTES, 'UTF-8') ?>
+    </a>
 <?php } ?>

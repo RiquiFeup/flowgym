@@ -6,7 +6,11 @@ class Session
 {
     public function __construct()
     {
-        session_start();
+        if (session_status() !== PHP_SESSION_ACTIVE) {
+            session_start();
+        }
+
+        $this->ensureCsrf();
     }
 
     public function isLoggedIn(): bool
@@ -14,14 +18,71 @@ class Session
         return isset($_SESSION['user_id']);
     }
 
+    public function getUserId(): ?int
+    {
+        if (!isset($_SESSION['user_id'])) {
+            return null;
+        }
+
+        return (int)$_SESSION['user_id'];
+    }
+
     public function getName(): string
     {
         return $_SESSION['name'] ?? '';
     }
 
+    public function getRole(): string
+    {
+        return $_SESSION['role'] ?? '';
+    }
+
     public function getCsrf(): string
     {
-        return $_SESSION['csrf'] ?? '';
+        return $this->ensureCsrf();
+    }
+
+    public function ensureCsrf(): string
+    {
+        if (!isset($_SESSION['csrf']) || !is_string($_SESSION['csrf']) || $_SESSION['csrf'] === '') {
+            $_SESSION['csrf'] = bin2hex(random_bytes(32));
+        }
+
+        return $_SESSION['csrf'];
+    }
+
+    public function rotateCsrf(): string
+    {
+        $_SESSION['csrf'] = bin2hex(random_bytes(32));
+        return $_SESSION['csrf'];
+    }
+
+    public function validateCsrf(string $token): bool
+    {
+        $csrf = $this->getCsrf();
+        return hash_equals($csrf, $token);
+    }
+
+    public function addMessage(string $type, string $text): void
+    {
+        if (!isset($_SESSION['messages']) || !is_array($_SESSION['messages'])) {
+            $_SESSION['messages'] = [];
+        }
+
+        $_SESSION['messages'][] = ['type' => $type, 'text' => $text];
+    }
+
+    public function setUser(int $id, string $name, string $role): void
+    {
+        $_SESSION['user_id'] = $id;
+        $_SESSION['name'] = $name;
+        $_SESSION['role'] = $role;
+    }
+
+    public function logout(): void
+    {
+        unset($_SESSION['user_id'], $_SESSION['name'], $_SESSION['role']);
+        $this->rotateCsrf();
     }
 
     public function getMessages(): array
