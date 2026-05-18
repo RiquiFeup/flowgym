@@ -14,6 +14,15 @@ function drawHeader(Session $session, string $page = '')
         <meta name="description" content="FlowGym — book classes, meet trainers, find your plan." />
         <title>FlowGym</title>
         <link rel="stylesheet" href="../css/style.css" />
+        <?php if ($page !== '' && file_exists(__DIR__ . '/../css/pages/' . $page . '.css')) { ?>
+            <link rel="stylesheet" href="../css/pages/<?= htmlspecialchars($page, ENT_QUOTES, 'UTF-8') ?>.css" />
+        <?php } ?>
+        <?php if ($page !== '' && file_exists(__DIR__ . '/../css/pages/' . $page . '-responsive.css')) { ?>
+            <link rel="stylesheet" href="../css/pages/<?= htmlspecialchars($page, ENT_QUOTES, 'UTF-8') ?>-responsive.css" />
+        <?php } ?>
+        <script src="../js/main.js" defer></script>
+        <title>FlowGym</title>
+        <link rel="stylesheet" href="../css/style.css" />
         <link rel="stylesheet" href="../css/pages/<?= $page ?>.css" />
     </head>
 
@@ -35,6 +44,9 @@ function drawHeader(Session $session, string $page = '')
                     <li><a href="../pages/trainers.php">Trainers</a></li>
                     <li><a href="../pages/plans.php">Plans</a></li>
                     <li><a href="#contact">Contact</a></li>
+                    <?php if ($session->isLoggedIn()) { ?>
+                        <li><a href="../pages/edit-profile.php"><?= htmlspecialchars($session->getName(), ENT_QUOTES, 'UTF-8') ?></a></li>
+                    <?php } ?>
                 </ul>
 
                 <?php
@@ -95,6 +107,10 @@ function drawHeader(Session $session, string $page = '')
 { ?>
     <a href="../pages/register.php" class="btn secondary nav-cta">Join Now</a>
 <?php } ?>
+<?php function drawJoinButton()
+{ ?>
+    <a href="../pages/register.php" class="btn secondary nav-cta">Join Now</a>
+<?php } ?>
 
 <?php function drawUserProfileButton(Session $session)
 { 
@@ -108,7 +124,7 @@ function drawHeader(Session $session, string $page = '')
 { ?>
     <form action="../actions/action_logout.php" method="post" class="logout-form">
         <input type="hidden" name="csrf_token" value="<?= $session->getCsrf() ?>">
-        <a href="../pages/profile.php" class="nav-user">
+        <a href="../pages/edit-profile.php" class="nav-user">
             <?= htmlspecialchars($session->getName(), ENT_QUOTES, 'UTF-8') ?>
         </a>
         <button type="submit" class="btn secondary small">Logout</button>
