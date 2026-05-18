@@ -6,31 +6,6 @@ class Session
 {
     public function __construct()
     {
-        session_start();
-
-        if (!isset($_SESSION['csrf'])) {
-            $_SESSION['csrf'] = bin2hex(random_bytes(32));
-        }
-    }
-
-    public function isLoggedIn(): bool
-    {
-        return isset($_SESSION['user_id']);
-    }
-
-    public function getUserId(): ?int
-    {
-        return isset($_SESSION['user_id']) ? (int)$_SESSION['user_id'] : null;
-    }
-
-    public function getName(): string
-    {
-        return $_SESSION['name'] ?? '';
-    }
-
-    public function getCsrf(): string
-    public function __construct()
-    {
         if (session_status() !== PHP_SESSION_ACTIVE) {
             session_start();
         }
@@ -45,11 +20,7 @@ class Session
 
     public function getUserId(): ?int
     {
-        if (!isset($_SESSION['user_id'])) {
-            return null;
-        }
-
-        return (int)$_SESSION['user_id'];
+        return isset($_SESSION['user_id']) ? (int)$_SESSION['user_id'] : null;
     }
 
     public function getName(): string
@@ -89,25 +60,24 @@ class Session
 
     public function validateCsrf(string $token): bool
     {
-        $csrf = $this->getCsrf();
-        return hash_equals($csrf, $token);
+        return hash_equals($this->getCsrf(), $token);
     }
 
-    public function addMessage(string $type, string $text): void
-    {
-        if (!isset($_SESSION['messages']) || !is_array($_SESSION['messages'])) {
-            $_SESSION['messages'] = [];
-        }
-
-        $_SESSION['messages'][] = ['type' => $type, 'text' => $text];
-    }
-
-    public function setUser(int $id, string $name, string $role, ?string $photo): void
+    public function setUser(int $id, string $name, string $role, ?string $photo = null): void
     {
         $_SESSION['user_id'] = $id;
         $_SESSION['name'] = $name;
         $_SESSION['role'] = $role;
         $_SESSION['photo'] = $photo;
+    }
+
+    public function updateCurrentUser(string $name, ?string $photo): void
+    {
+        $_SESSION['name'] = $name;
+
+        if ($photo !== null) {
+            $_SESSION['photo'] = $photo;
+        }
     }
 
     public function logout(): void
@@ -116,18 +86,23 @@ class Session
         $this->rotateCsrf();
     }
 
-    public function getMessages(): array
-    {
-        $messages = $_SESSION['messages'] ?? [];
-        unset($_SESSION['messages']);
-        return $messages;
-    }
-
     public function addMessage(string $type, string $text): void
     {
+        if (!isset($_SESSION['messages']) || !is_array($_SESSION['messages'])) {
+            $_SESSION['messages'] = [];
+        }
+
         $_SESSION['messages'][] = [
             'type' => $type,
             'text' => $text,
         ];
+    }
+
+    public function getMessages(): array
+    {
+        $messages = $_SESSION['messages'] ?? [];
+        unset($_SESSION['messages']);
+
+        return is_array($messages) ? $messages : [];
     }
 }

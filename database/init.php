@@ -10,7 +10,7 @@ $reset  = in_array('--reset', $argv ?? [], true);
 if (file_exists($dbPath)) {
     if (!$reset) {
         echo "A base de dados já existe em {$dbPath}\n";
-        echo "Para recriar: php db/init.php --reset\n";
+        echo "Para recriar: php database/init.php --reset\n";
         exit(1);
     }
     unlink($dbPath);

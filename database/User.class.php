@@ -25,24 +25,24 @@ class UserProfile
 
     public function __construct(array $row)
     {
-        $this->id                    = (int)$row['id'];
-        $this->name                  = $row['name'];
-        $this->username              = $row['username'];
-        $this->email                 = $row['email'];
-        $this->role                  = $row['role'];
-        $this->photo                 = $row['photo'];
-        $this->phone                 = $row['phone'];
-        $this->created_at            = $row['created_at'];
-        $this->weight_kg             = $row['weight_kg'] !== null ? (float)$row['weight_kg'] : null;
-        $this->height_cm             = $row['height_cm'] !== null ? (float)$row['height_cm'] : null;
-        $this->body_fat_pct          = $row['body_fat_pct'] !== null ? (float)$row['body_fat_pct'] : null;
-        $this->plan_name             = $row['plan_name'];
-        $this->plan_access_level     = $row['plan_access_level'];
+        $this->id = (int)$row['id'];
+        $this->name = $row['name'];
+        $this->username = $row['username'];
+        $this->email = $row['email'];
+        $this->role = $row['role'];
+        $this->photo = $row['photo'];
+        $this->phone = $row['phone'];
+        $this->created_at = $row['created_at'];
+        $this->weight_kg = $row['weight_kg'] !== null ? (float)$row['weight_kg'] : null;
+        $this->height_cm = $row['height_cm'] !== null ? (float)$row['height_cm'] : null;
+        $this->body_fat_pct = $row['body_fat_pct'] !== null ? (float)$row['body_fat_pct'] : null;
+        $this->plan_name = $row['plan_name'];
+        $this->plan_access_level = $row['plan_access_level'];
         $this->subscription_end_date = $row['subscription_end_date'];
-        $this->subscription_status   = $row['subscription_status'];
-        $this->classes_attended      = (int)$row['classes_attended'];
-        $this->active_bookings       = (int)$row['active_bookings'];
-        $this->reviews_left          = (int)$row['reviews_left'];
+        $this->subscription_status = $row['subscription_status'];
+        $this->classes_attended = (int)$row['classes_attended'];
+        $this->active_bookings = (int)$row['active_bookings'];
+        $this->reviews_left = (int)$row['reviews_left'];
     }
 
     public function getFirstName(): string
@@ -64,9 +64,7 @@ class UserProfile
 
     public function getPlanTier(): string
     {
-        return $this->plan_access_level !== null
-            ? ucfirst($this->plan_access_level)
-            : 'Member';
+        return $this->plan_access_level !== null ? ucfirst($this->plan_access_level) : 'Member';
     }
 
     public function getFormattedCreatedAt(): string
@@ -85,13 +83,87 @@ class UserProfile
 
     private static function formatDate(string $date, string $format): string
     {
-        $dateTime = new DateTime($date);
-        return $dateTime->format($format);
+        return (new DateTime($date))->format($format);
     }
 }
 
 class User
 {
+    public int $id;
+    public string $name;
+    public string $username;
+    public string $email;
+    public string $password_hash;
+    public string $role;
+    public int $is_active;
+    public ?string $photo;
+
+    public function __construct(
+        int $id,
+        string $name,
+        string $username,
+        string $email,
+        string $password_hash,
+        string $role,
+        int $is_active,
+        ?string $photo = null
+    ) {
+        $this->id = $id;
+        $this->name = $name;
+        $this->username = $username;
+        $this->email = $email;
+        $this->password_hash = $password_hash;
+        $this->role = $role;
+        $this->is_active = $is_active;
+        $this->photo = $photo;
+    }
+
+    public static function getUserWithPassword(PDO $db, string $identifier, string $password): ?User
+    {
+        $stmt = $db->prepare('
+            SELECT id, name, username, email, password_hash, role, is_active, photo
+            FROM users
+            WHERE (lower(email) = ? OR lower(username) = ?)
+              AND is_active = 1
+        ');
+        $identifier = strtolower(trim($identifier));
+        $stmt->execute([$identifier, $identifier]);
+
+        $row = $stmt->fetch();
+        if (!$row || !password_verify($password, $row['password_hash'])) {
+            return null;
+        }
+
+        return new User(
+            (int)$row['id'],
+            $row['name'],
+            $row['username'],
+            $row['email'],
+            $row['password_hash'],
+            $row['role'],
+            (int)$row['is_active'],
+            $row['photo']
+        );
+    }
+
+    public static function registerUser(PDO $db, string $name, string $username, string $email, string $password): int
+    {
+        $stmt = $db->prepare('
+            INSERT INTO users (name, username, email, password_hash, role, is_active)
+            VALUES (?, ?, ?, ?, ?, ?)
+        ');
+        $stmt->execute([
+            $name,
+            strtolower($username),
+            strtolower($email),
+            password_hash($password, PASSWORD_DEFAULT),
+            'member',
+            1,
+        ]);
+
+        return (int)$db->lastInsertId();
+    }
+
     public static function getPasswordHash(PDO $db, int $id): ?string
     {
         $stmt = $db->prepare('SELECT password_hash FROM users WHERE id = ? AND is_active = 1');
@@ -118,7 +190,7 @@ class User
             'phone = ?',
             'updated_at = CURRENT_TIMESTAMP',
         ];
-        $values = [$name, $username, $email, $phone];
+        $values = [$name, strtolower($username), strtolower($email), $phone];
 
         if ($passwordHash !== null) {
             $fields[] = 'password_hash = ?';
@@ -157,7 +229,7 @@ class User
 
     public static function getProfile(PDO $db, int $id): ?UserProfile
     {
-        $stmt = $db->prepare('
+        $stmt = $db->prepare(<<<'SQL'
             SELECT
                 u.id,
                 u.name,
@@ -183,7 +255,7 @@ class User
                 SELECT id
                 FROM subscriptions
                 WHERE member_id = u.id
-                  AND status = \'active\'
+                  AND status = 'active'
                 ORDER BY end_date DESC
                 LIMIT 1
             )
@@ -192,16 +264,16 @@ class User
                 SELECT ce.member_id, COUNT(*) AS classes_attended
                 FROM class_enrollments ce
                 JOIN class_sessions cs ON cs.id = ce.class_session_id
-                WHERE ce.status = \'enrolled\'
-                  AND cs.status = \'completed\'
+                WHERE ce.status = 'enrolled'
+                  AND cs.status = 'completed'
                 GROUP BY ce.member_id
             ) classes ON classes.member_id = u.id
             LEFT JOIN (
                 SELECT ce.member_id, COUNT(*) AS active_bookings
                 FROM class_enrollments ce
                 JOIN class_sessions cs ON cs.id = ce.class_session_id
-                WHERE ce.status IN (\'enrolled\', \'waitlist\')
-                  AND cs.status IN (\'scheduled\', \'ongoing\')
+                WHERE ce.status IN ('enrolled', 'waitlist')
+                  AND cs.status IN ('scheduled', 'ongoing')
                 GROUP BY ce.member_id
             ) bookings ON bookings.member_id = u.id
             LEFT JOIN (
@@ -211,79 +283,10 @@ class User
             ) reviews ON reviews.member_id = u.id
             WHERE u.id = ?
               AND u.is_active = 1
-        ');
+        SQL);
         $stmt->execute([$id]);
 
         $row = $stmt->fetch();
-        if (!$row) {
-            return null;
-        }
-
-        return new UserProfile($row);
+        return $row ? new UserProfile($row) : null;
     }
 }
-<?php
-
-declare(strict_types=1);
-
-class User {
-    public int $id;
-    public string $name;
-    public string $username;
-    public string $email;
-    public string $password_hash;
-    public string $role;
-    public int $is_active;
-    public ?string $photo;
-
-    public function __construct(int $id, string $name, string $username, string $email, string $password_hash, string $role, int $is_active, ?string $photo = null) {
-      $this->id = $id;
-      $this->name = $name;
-      $this->username = $username;
-      $this->email = $email;
-      $this->password_hash = $password_hash;
-      $this->role = $role;
-      $this->is_active = $is_active;
-      $this->photo = $photo;
-    }
-
-    static function getUserWithPassword(PDO $db, string $identifier, string $password) : ?User {
-      $stmt = $db->prepare('
-        SELECT id, name, username, email, password_hash, role, is_active, photo
-        FROM users
-        WHERE (lower(email) = ? OR lower(username) = ?) AND is_active = 1
-      ');
-
-      $stmt->execute(array(strtolower($identifier), strtolower($identifier)));
-  
-      if ($user = $stmt->fetch()) {
-        if (password_verify($password, $user['password_hash'])) {
-          return new User(
-            (int)$user['id'],
-            $user['name'],
-            $user['username'],
-            $user['email'],
-            $user['password_hash'],
-            $user['role'],
-            (int)$user['is_active'],
-            $user['photo']
-          );
-        }
-      }
-      
-      return null;
-    }
-
-    static function registerUser(PDO $db, string $name, string $username, string $email, string $password): int {
-      $passwordHash = password_hash($password, PASSWORD_BCRYPT);
-
-      $stmt = $db->prepare('
-        INSERT INTO users (name, username, email, password_hash, role, is_active)
-        VALUES (?, ?, ?, ?, ?, ?)
-      ');
-
-      $stmt->execute(array($name, $username, $email, $passwordHash, 'member', 1));
-
-      return (int)$db->lastInsertId();
-    }
-  }

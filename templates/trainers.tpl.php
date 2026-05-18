@@ -64,20 +64,17 @@ function drawTrainersList(array $trainers): void
             ?>
                 <li>
                     <article class="trainer-card card card--bare">
-                        <a href="../pages/trainer-profile.php?id=<?= $trainer->id ?>" 
-                           class="trainer-card__link" 
-                           aria-label="View <?= htmlspecialchars($trainer->name, ENT_QUOTES, 'UTF-8') ?>'s profile">
-                           
-                            <figure class="trainer-card__figure card--media">
-                                <img src="<?= $photo_src ?>" 
-                                     alt="Photo of <?= htmlspecialchars($trainer->name, ENT_QUOTES, 'UTF-8') ?>" 
-                                     class="trainer-card__img" />
-                                
-                                <span class="badge badge--overlay badge--trainer trainer-card__badge">
-                                    <?= htmlspecialchars($trainer->name, ENT_QUOTES, 'UTF-8') ?>
-                                </span>
-                            </figure>
-                        </a>
+                        <figure class="trainer-card__figure card--media">
+                            <img
+                                src="<?= $photo_src ?>"
+                                alt="Photo of <?= htmlspecialchars($trainer->name, ENT_QUOTES, 'UTF-8') ?>"
+                                class="trainer-card__img"
+                            />
+
+                            <span class="badge badge--overlay badge--trainer trainer-card__badge">
+                                <?= htmlspecialchars($trainer->name, ENT_QUOTES, 'UTF-8') ?>
+                            </span>
+                        </figure>
                     </article>
                 </li>
             <?php } ?>

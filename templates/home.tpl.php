@@ -75,7 +75,7 @@ function drawHero(bool $isLoggedIn)
 
 <?php function drawPlans(array $plans)
 { ?>
-    <section class="plans container">
+    <section class="plans container" id="plans">
         <h2 id="plans-heading" class="section-title">Paid Plans</h2>
 
         <?php
@@ -141,6 +141,5 @@ function drawHero(bool $isLoggedIn)
                 <img src="../assets/img_1.jpg" alt="Our trainers and facilities" />
             </figure>
         </div>
-    </section>
-<?php } ?>
+</section>
 <?php } ?>
