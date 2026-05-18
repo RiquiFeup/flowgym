@@ -20,7 +20,7 @@ declare(strict_types=1);
 
   if ($user) {
     session_regenerate_id(true);
-    $session->setUser($user->id, $user->name, $user->role, $user->photo);
+    $session->setUser($user->id, $user->name, $user->role);
     $session->rotateCsrf();
     
     $session->addMessage('success', 'Welcome back, ' . $user->name . '!');
