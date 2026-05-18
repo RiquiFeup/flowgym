@@ -32,6 +32,11 @@ class Session
         return $_SESSION['name'] ?? '';
     }
 
+    public function getPhoto(): ?string
+    {
+        return $_SESSION['photo'] ?? null;
+    }
+
     public function getRole(): string
     {
         return $_SESSION['role'] ?? '';
@@ -72,16 +77,17 @@ class Session
         $_SESSION['messages'][] = ['type' => $type, 'text' => $text];
     }
 
-    public function setUser(int $id, string $name, string $role): void
+    public function setUser(int $id, string $name, string $role, ?string $photo): void
     {
         $_SESSION['user_id'] = $id;
         $_SESSION['name'] = $name;
         $_SESSION['role'] = $role;
+        $_SESSION['photo'] = $photo;
     }
 
     public function logout(): void
     {
-        unset($_SESSION['user_id'], $_SESSION['name'], $_SESSION['role']);
+        unset($_SESSION['user_id'], $_SESSION['name'], $_SESSION['role'], $_SESSION['photo']);
         $this->rotateCsrf();
     }
 

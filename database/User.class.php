@@ -10,8 +10,9 @@ class User {
     public string $password_hash;
     public string $role;
     public int $is_active;
+    public ?string $photo;
 
-    public function __construct(int $id, string $name, string $username, string $email, string $password_hash, string $role, int $is_active) {
+    public function __construct(int $id, string $name, string $username, string $email, string $password_hash, string $role, int $is_active, ?string $photo = null) {
       $this->id = $id;
       $this->name = $name;
       $this->username = $username;
@@ -19,11 +20,12 @@ class User {
       $this->password_hash = $password_hash;
       $this->role = $role;
       $this->is_active = $is_active;
+      $this->photo = $photo;
     }
 
     static function getUserWithPassword(PDO $db, string $identifier, string $password) : ?User {
       $stmt = $db->prepare('
-        SELECT id, name, username, email, password_hash, role, is_active
+        SELECT id, name, username, email, password_hash, role, is_active, photo
         FROM users
         WHERE (lower(email) = ? OR lower(username) = ?) AND is_active = 1
       ');
@@ -39,7 +41,8 @@ class User {
             $user['email'],
             $user['password_hash'],
             $user['role'],
-            (int)$user['is_active']
+            (int)$user['is_active'],
+            $user['photo']
           );
         }
       }

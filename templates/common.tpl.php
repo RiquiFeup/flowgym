@@ -97,8 +97,10 @@ function drawHeader(Session $session, string $page = '')
 <?php } ?>
 
 <?php function drawUserProfileButton(Session $session)
-{ ?>
-    <a href="../pages/profile.php" class="btn btn--secondary nav-cta">
-        <?= htmlspecialchars($session->getName(), ENT_QUOTES, 'UTF-8') ?>
+{ 
+    $photo = $session->getPhoto() ? '../assets/users/' . $session->getPhoto() : '../assets/profile-avatar.png';
+?>
+    <a href="../pages/profile.php" class="avatar avatar--sm" aria-label="View Profile">
+        <img src="<?= htmlspecialchars($photo, ENT_QUOTES, 'UTF-8') ?>" alt="Profile avatar">
     </a>
 <?php } ?>
