@@ -1,0 +1,49 @@
+/* ── Form card ───────────────────────────────────── */
+.mgmt-form-section { padding-top: var(--space-8); }
+.mgmt-table-section { padding-top: var(--space-4); }
+
+.mgmt-form__fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.form-input--full { grid-column: 1 / -1; }
+
+/* ── Room quantity grid ──────────────────────────── */
+.mgmt-form__rooms {
+  border: var(--border-thin);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.mgmt-form__rooms legend {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  padding-inline: var(--space-2);
+}
+
+.mgmt-rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.mgmt-rooms-grid input[type="number"] { width: 100%; }
+
+/* ── Form actions ────────────────────────────────── */
+.mgmt-form__actions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+/* ── Table actions cell ──────────────────────────── */
+.mgmt-actions {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
