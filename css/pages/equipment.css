@@ -1,0 +1,129 @@
+/* ── Equipment section spacing ──────────────────────── */
+.equipment-section { padding-top: var(--space-8); }
+
+/* ── Equipment card ─────────────────────────────────── */
+.equipment-card {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.equipment-card__visual {
+  height: 9rem;
+  flex-shrink: 0;
+}
+
+.equipment-card__visual--cardio     { background: linear-gradient(135deg, #b03a2e, #e74c3c); }
+.equipment-card__visual--strength   { background: linear-gradient(135deg, var(--color-green-dark), var(--color-green)); }
+.equipment-card__visual--flexibility { background: linear-gradient(135deg, #1a5276, #2980b9); }
+.equipment-card__visual--other      { background: linear-gradient(135deg, #424242, #616161); }
+
+.equipment-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.equipment-card__body {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex: 1;
+}
+
+.equipment-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.equipment-card__name {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-dark);
+  line-height: 1.3;
+}
+
+.equipment-card__desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  flex: 1;
+}
+
+.equipment-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: var(--border-thin);
+  margin-top: auto;
+}
+
+.equipment-card__qty {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+/* ── Type badge tints ───────────────────────────────── */
+.equipment-badge--cardio {
+  background: color-mix(in srgb, #e74c3c 12%, transparent);
+  color: #b03a2e;
+  border: 1px solid color-mix(in srgb, #e74c3c 20%, transparent);
+}
+
+.equipment-badge--strength  { /* reuse badge--tag (green) */ }
+
+.equipment-badge--flexibility {
+  background: color-mix(in srgb, #2980b9 12%, transparent);
+  color: #1a5276;
+  border: 1px solid color-mix(in srgb, #2980b9 20%, transparent);
+}
+
+.equipment-badge--other {
+  background: var(--color-dark-trans-8);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-dark-trans-12);
+}
+
+/* ── Status badges ──────────────────────────────────── */
+.equipment-badge--status--available {
+  background: var(--color-green-trans-12);
+  color: var(--color-green-dark);
+  border: 1px solid var(--color-green-trans-16);
+  padding: 0.2em 0.75em;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--radius-pill);
+}
+
+.equipment-badge--status--maintenance {
+  background: var(--color-error-trans-7);
+  color: var(--color-error);
+  border: 1px solid var(--color-error-trans-18);
+  padding: 0.2em 0.75em;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--radius-pill);
+}
+
+.equipment-badge--status--reserved {
+  background: color-mix(in srgb, #e67e22 10%, transparent);
+  color: #7d4f00;
+  border: 1px solid color-mix(in srgb, #e67e22 18%, transparent);
+  padding: 0.2em 0.75em;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--radius-pill);
+}

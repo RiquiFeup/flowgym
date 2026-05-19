@@ -83,8 +83,9 @@ CREATE TABLE IF NOT EXISTS rooms (
 CREATE TABLE IF NOT EXISTS equipment (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     name        TEXT    NOT NULL,
-    type        TEXT    NOT NULL,
+    type        TEXT    NOT NULL CHECK (type IN ('cardio', 'strength', 'flexibility', 'other')),
     description TEXT    DEFAULT NULL,
+    photo       TEXT    DEFAULT NULL,
     status      TEXT    NOT NULL DEFAULT 'available'
                         CHECK (status IN ('available', 'reserved', 'maintenance'))
 );
