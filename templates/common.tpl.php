@@ -43,7 +43,7 @@ function drawHeader(Session $session, string $page = ''): void
                     <li><a href="../pages/home.php">Home</a></li>
                     <li><a href="../pages/booking.html">Booking</a></li>
                     <li><a href="../pages/trainers.php">Trainers</a></li>
-                    <li><a href="../pages/home.php#plans">Plans</a></li>
+                    <li><a href="../pages/plans.php">Plans</a></li>
                     <li><a href="#contact">Contact</a></li>
                     <?php if ($session->isLoggedIn()) { ?>
                         <li>
@@ -92,7 +92,7 @@ function drawFooter(): void
                     <ul class="footer-nav">
                         <li><a href="../pages/booking.html">Booking</a></li>
                         <li><a href="../pages/trainers.php">Trainers</a></li>
-                        <li><a href="../pages/home.php#plans">Plans</a></li>
+                        <li><a href="../pages/plans.php">Plans</a></li>
                     </ul>
                 </nav>
 

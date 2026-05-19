@@ -1,0 +1,99 @@
+/* ── Plan cards grid ─────────────────────────────────────────── */
+.plans-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+}
+
+.plans-cards-grid .plan-card {
+  border-radius: var(--radius-2xl);
+  min-height: auto;
+  justify-content: flex-start;
+  gap: var(--space-5);
+}
+
+/* ── Plan card sub-elements ──────────────────────────────────── */
+.plan-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.plan-card__pricing { display: flex; flex-direction: column; gap: var(--space-1); }
+
+.plan-card__billed {
+  font-size: var(--text-sm);
+  opacity: 0.55;
+}
+
+.plan-card__desc {
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  opacity: 0.75;
+  flex: 1;
+}
+
+/* ── Comparison table ────────────────────────────────────────── */
+.plans-compare-wrap {
+  background: var(--color-surface);
+  border: var(--border-thin);
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.plans-compare-table .col-featured {
+  background: var(--color-green-trans-8);
+  color: var(--color-green-dark);
+  font-weight: 500;
+}
+
+.plans-compare-table thead .col-featured {
+  background: var(--color-green-trans-12);
+}
+
+.plans-compare-table thead .col-featured .badge--tag {
+  margin-left: var(--space-2);
+  vertical-align: middle;
+}
+
+/* ── FAQ ─────────────────────────────────────────────────────── */
+.faq-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+}
+
+.faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  font-weight: 600;
+  color: var(--color-dark);
+}
+
+.faq-item summary::-webkit-details-marker { display: none; }
+
+.faq-item summary::after {
+  content: "+";
+  flex-shrink: 0;
+  font-size: var(--text-xl);
+  font-weight: 300;
+  color: var(--color-green);
+  transition: transform var(--transition-base);
+}
+
+.faq-item[open] summary::after { transform: rotate(45deg); }
+
+.faq-item p {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: var(--border-thin);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.8;
+}
