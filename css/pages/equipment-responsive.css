@@ -1,0 +1,35 @@
+/* ≤ 1100px — mapa encolhe, lista mantém-se */
+@media (max-width: 1100px) {
+  .equipment-layout {
+    grid-template-columns: 380px 1fr;
+  }
+}
+
+/* ≤ 860px — passa a coluna única: mapa em cima, lista em baixo */
+@media (max-width: 860px) {
+  .equipment-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .equipment-map {
+    position: static;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+}
+
+/* ≤ 480px — padding reduzido nos items */
+@media (max-width: 480px) {
+  .equipment-layout {
+    padding-block: var(--space-10);
+    gap: var(--space-6);
+  }
+
+  .equipment-item__head {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .equipment-item__rooms {
+    padding: var(--space-3) var(--space-4);
+  }
+}
