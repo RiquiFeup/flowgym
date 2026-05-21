@@ -265,6 +265,9 @@
   --form-input-suffixed-padding: 2.8em;
   --form-inline-padding-block: 0.85rem;
   --form-toggle-offset: 0.85em;
+  --mgmt-textarea-height: 88px;
+  --mgmt-textarea-min-height: 60px;
+  --mgmt-room-grid-min-width: 10rem;
 
   --stat-box-gap: 0.35rem;
   --stat-value-text: clamp(2rem, 3.4vw, 3.25rem);
