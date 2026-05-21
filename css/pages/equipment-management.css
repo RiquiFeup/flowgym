@@ -1,6 +1,6 @@
 /* ── Form card ───────────────────────────────────── */
-.mgmt-form-section { padding-top: var(--space-8); }
-.mgmt-table-section { padding-top: var(--space-4); }
+.mgmt-form-section { }
+.mgmt-table-section { }
 
 .mgmt-form__fields {
   display: grid;

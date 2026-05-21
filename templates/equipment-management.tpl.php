@@ -2,20 +2,6 @@
 
 declare(strict_types=1);
 
-function drawManagementHero(): void
-{ ?>
-    <header class="container pt-nav--tight">
-        <section class="page-hero__panel">
-            <hgroup>
-                <p class="eyebrow">Admin</p>
-                <h1 class="display-title" id="mgmt-heading">Equipment Management</h1>
-                <p class="page-hero__copy lead">Add, edit or remove equipment and manage room assignments.</p>
-            </hgroup>
-            <a href="../pages/equipment.php" class="btn outline dark">View Public Page</a>
-        </section>
-    </header>
-<?php }
-
 function drawEquipmentForm(?Equipment $editing, array $rooms, array $assignments, string $csrf): void
 {
     $isEdit    = $editing !== null;
@@ -26,7 +12,7 @@ function drawEquipmentForm(?Equipment $editing, array $rooms, array $assignments
         $assignMap[(int)$row['id']] = (int)$row['quantity'];
     }
 ?>
-    <section class="container mgmt-form-section">
+    <section class="mgmt-form-section">
         <div class="card mgmt-form-card">
             <h2 class="card__title"><?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?></h2>
             <form action="<?= htmlspecialchars($action, ENT_QUOTES, 'UTF-8') ?>"
@@ -109,7 +95,7 @@ function drawEquipmentForm(?Equipment $editing, array $rooms, array $assignments
 
 function drawEquipmentTable(array $items, string $csrf): void
 { ?>
-    <section class="container mgmt-table-section">
+    <section class="mgmt-table-section">
         <h2 class="section-title">All Equipment</h2>
         <div class="card card--flush">
             <table class="table">
