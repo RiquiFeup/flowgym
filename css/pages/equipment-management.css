@@ -1,17 +1,21 @@
-/* ── Form card ───────────────────────────────────── */
-.mgmt-form-section { padding-top: var(--space-8); }
-.mgmt-table-section { padding-top: var(--space-4); }
-
+/* ── Form fields grid ────────────────────────────────── */
 .mgmt-form__fields {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: var(--space-4);
+  gap: var(--space-5);
   margin-bottom: var(--space-6);
 }
 
-.form-input--full { grid-column: 1 / -1; }
+.mgmt-form__full { grid-column: 1 / -1; }
 
-/* ── Room quantity grid ──────────────────────────── */
+/* ── Textarea fixed height ───────────────────────────── */
+.mgmt-textarea {
+  height: 88px;
+  resize: vertical;
+  min-height: 60px;
+}
+
+/* ── Room quantity grid ──────────────────────────────── */
 .mgmt-form__rooms {
   border: var(--border-thin);
   border-radius: var(--radius-lg);
@@ -28,22 +32,28 @@
 
 .mgmt-rooms-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
   gap: var(--space-4);
   margin-top: var(--space-4);
 }
 
-.mgmt-rooms-grid input[type="number"] { width: 100%; }
-
-/* ── Form actions ────────────────────────────────── */
+/* ── Form actions ────────────────────────────────────── */
 .mgmt-form__actions {
   display: flex;
   gap: var(--space-3);
 }
 
-/* ── Table actions cell ──────────────────────────── */
+/* ── Table — all columns centred ─────────────────────── */
+.mgmt-table thead th,
+.mgmt-table td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* ── Actions cell ────────────────────────────────────── */
 .mgmt-actions {
   display: flex;
   gap: var(--space-2);
   align-items: center;
+  justify-content: center;
 }

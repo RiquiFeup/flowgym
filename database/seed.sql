@@ -3,14 +3,15 @@ PRAGMA foreign_keys = ON;
 -- Password de todos os utilizadores: password123
 
 INSERT INTO users (name, username, email, password_hash, role, date_of_birth, phone) VALUES
-('Carlos Admin',    'carlos.admin',  'admin@flowgym.com',  '$2y$10$ZZQXh4RZy0ZnvHI831wcNukTONj/A6Nu2sstZoFurriPwgXS3wDR6', 'admin',   '1985-03-12', '+351910000001'),
-('Ana Silva',       'ana.silva',     'ana@flowgym.com',    '$2y$10$ZZQXh4RZy0ZnvHI831wcNukTONj/A6Nu2sstZoFurriPwgXS3wDR6', 'trainer', '1990-07-22', '+351910000002'),
-('João Mota',       'joao.mota',     'joao@flowgym.com',   '$2y$10$ZZQXh4RZy0ZnvHI831wcNukTONj/A6Nu2sstZoFurriPwgXS3wDR6', 'trainer', '1988-11-05', '+351910000003'),
-('Rita Costa',      'rita.costa',    'rita@flowgym.com',   '$2y$10$ZZQXh4RZy0ZnvHI831wcNukTONj/A6Nu2sstZoFurriPwgXS3wDR6', 'trainer', '1993-02-18', '+351910000004'),
-('Miguel Ferreira', 'miguel.f',      'miguel@email.com',   '$2y$10$ZZQXh4RZy0ZnvHI831wcNukTONj/A6Nu2sstZoFurriPwgXS3wDR6', 'member',  '1995-06-30', '+351920000001'),
-('Sofia Martins',   'sofia.m',       'sofia@email.com',    '$2y$10$ZZQXh4RZy0ZnvHI831wcNukTONj/A6Nu2sstZoFurriPwgXS3wDR6', 'member',  '1998-09-14', '+351920000002'),
-('Tiago Lopes',     'tiago.l',       'tiago@email.com',    '$2y$10$ZZQXh4RZy0ZnvHI831wcNukTONj/A6Nu2sstZoFurriPwgXS3wDR6', 'member',  '1992-04-25', '+351920000003'),
-('Beatriz Sousa',   'beatriz.s',     'beatriz@email.com',  '$2y$10$ZZQXh4RZy0ZnvHI831wcNukTONj/A6Nu2sstZoFurriPwgXS3wDR6', 'member',  '2000-01-08', '+351920000004');
+('Carlos Admin',    'carlos.admin',  'admin@flowgym.com',      '$2y$10$ZZQXh4RZy0ZnvHI831wcNukTONj/A6Nu2sstZoFurriPwgXS3wDR6', 'admin',   '1985-03-12', '+351910000001'),
+('Ana Silva',       'ana.silva',     'ana@flowgym.com',        '$2y$10$ZZQXh4RZy0ZnvHI831wcNukTONj/A6Nu2sstZoFurriPwgXS3wDR6', 'trainer', '1990-07-22', '+351910000002'),
+('João Mota',       'joao.mota',     'joao@flowgym.com',       '$2y$10$ZZQXh4RZy0ZnvHI831wcNukTONj/A6Nu2sstZoFurriPwgXS3wDR6', 'trainer', '1988-11-05', '+351910000003'),
+('Rita Costa',      'rita.costa',    'rita@flowgym.com',       '$2y$10$ZZQXh4RZy0ZnvHI831wcNukTONj/A6Nu2sstZoFurriPwgXS3wDR6', 'trainer', '1993-02-18', '+351910000004'),
+('Miguel Ferreira', 'miguel.f',      'miguel@email.com',       '$2y$10$ZZQXh4RZy0ZnvHI831wcNukTONj/A6Nu2sstZoFurriPwgXS3wDR6', 'member',  '1995-06-30', '+351920000001'),
+('Sofia Martins',   'sofia.m',       'sofia@email.com',        '$2y$10$ZZQXh4RZy0ZnvHI831wcNukTONj/A6Nu2sstZoFurriPwgXS3wDR6', 'member',  '1998-09-14', '+351920000002'),
+('Tiago Lopes',     'tiago.l',       'tiago@email.com',        '$2y$10$ZZQXh4RZy0ZnvHI831wcNukTONj/A6Nu2sstZoFurriPwgXS3wDR6', 'member',  '1992-04-25', '+351920000003'),
+('Beatriz Sousa',   'beatriz.s',     'beatriz@email.com',      '$2y$10$ZZQXh4RZy0ZnvHI831wcNukTONj/A6Nu2sstZoFurriPwgXS3wDR6', 'member',  '2000-01-08', '+351920000004'),
+('Pedro Monteiro',  'monteiro',      'pjpmonteir00@gmail.com', '$2y$10$ZZQXh4RZy0ZnvHI831wcNukTONj/A6Nu2sstZoFurriPwgXS3wDR6', 'admin',   '2001-06-15', '+351920000009');
 
 
 INSERT INTO trainers (user_id, bio, specializations, certifications, years_experience) VALUES

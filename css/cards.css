@@ -13,6 +13,11 @@
   background: var(--color-surface-trans-84);
 }
 
+.card--flush {
+  padding: 0;
+  overflow: hidden;
+}
+
 
 
 .card--dark {
