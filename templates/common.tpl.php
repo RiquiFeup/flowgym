@@ -48,7 +48,7 @@ function drawHeader(Session $session, string $page = ''): void
                     <li><a href="#contact">Contact</a></li>
                     <?php if ($session->isLoggedIn()) { ?>
                         <li>
-                            <a href="../pages/edit-profile.php">
+                            <a href="../pages/profile.php">
                                 <?= htmlspecialchars($session->getName(), ENT_QUOTES, 'UTF-8') ?>
                             </a>
                         </li>
@@ -127,7 +127,7 @@ function drawUserProfileButton(Session $session): void
 ?>
     <form action="../actions/action_logout.php" method="post" class="logout-form">
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($session->getCsrf(), ENT_QUOTES, 'UTF-8') ?>">
-        <a href="../pages/edit-profile.php" class="avatar avatar--sm" aria-label="Edit profile">
+        <a href="../pages/profile.php" class="avatar avatar--sm" aria-label="View profile">
             <img src="<?= htmlspecialchars($photo, ENT_QUOTES, 'UTF-8') ?>" alt="Profile avatar">
         </a>
         <button type="submit" class="btn secondary small">Logout</button>

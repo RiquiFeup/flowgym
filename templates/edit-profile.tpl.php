@@ -2,6 +2,42 @@
 
 declare(strict_types=1);
 
+function getProfileFirstName(UserProfile $profile): string
+{
+    $parts = preg_split('/\s+/', trim($profile->name), 2);
+    return $parts[0] ?? '';
+}
+
+function getProfileLastName(UserProfile $profile): string
+{
+    $parts = preg_split('/\s+/', trim($profile->name), 2);
+    return $parts[1] ?? '';
+}
+
+function formatProfileDate(string $date, string $format): string
+{
+    return (new DateTime($date))->format($format);
+}
+
+function getProfilePlanDisplayName(UserProfile $profile): string
+{
+    return $profile->plan_name ?? 'No active plan';
+}
+
+function getProfilePlanTier(UserProfile $profile): string
+{
+    return $profile->plan_access_level !== null ? ucfirst($profile->plan_access_level) : 'Member';
+}
+
+function getProfileSubscriptionEndDate(UserProfile $profile): string
+{
+    if ($profile->subscription_end_date === null) {
+        return 'No renewal scheduled';
+    }
+
+    return 'Renews ' . formatProfileDate($profile->subscription_end_date, 'j F Y');
+}
+
 function drawEditProfile(UserProfile $profile, Session $session): void
 { ?>
     <div class="profile-page pt-nav--compact">
@@ -58,10 +94,10 @@ function drawProfileHero(UserProfile $profile): void
                 <p class="profile-hero__meta">
                     <span>@<?= htmlspecialchars($profile->username, ENT_QUOTES, 'UTF-8') ?></span>
                     <span class="profile-hero__sep">&middot;</span>
-                    <span>Member since <?= htmlspecialchars($profile->getFormattedCreatedAt(), ENT_QUOTES, 'UTF-8') ?></span>
+                    <span>Member since <?= htmlspecialchars(formatProfileDate($profile->created_at, 'F Y'), ENT_QUOTES, 'UTF-8') ?></span>
                     <span class="profile-hero__sep">&middot;</span>
                     <span class="profile-hero__plan">
-                        <?= htmlspecialchars($profile->getPlanDisplayName(), ENT_QUOTES, 'UTF-8') ?>
+                        <?= htmlspecialchars(getProfilePlanDisplayName($profile), ENT_QUOTES, 'UTF-8') ?>
                     </span>
                 </p>
             </div>
@@ -106,7 +142,7 @@ function drawProfileForm(UserProfile $profile, Session $session): void
                             type="text"
                             id="first-name"
                             name="first_name"
-                            value="<?= htmlspecialchars($profile->getFirstName(), ENT_QUOTES, 'UTF-8') ?>"
+                            value="<?= htmlspecialchars(getProfileFirstName($profile), ENT_QUOTES, 'UTF-8') ?>"
                             autocomplete="given-name"
                             required
                         />
@@ -118,7 +154,7 @@ function drawProfileForm(UserProfile $profile, Session $session): void
                             type="text"
                             id="last-name"
                             name="last_name"
-                            value="<?= htmlspecialchars($profile->getLastName(), ENT_QUOTES, 'UTF-8') ?>"
+                            value="<?= htmlspecialchars(getProfileLastName($profile), ENT_QUOTES, 'UTF-8') ?>"
                             autocomplete="family-name"
                             required
                         />
@@ -168,6 +204,7 @@ function drawProfileForm(UserProfile $profile, Session $session): void
                         autocomplete="tel"
                     />
                 </div>
+
             </fieldset>
 
             <hr class="form-divider" />
@@ -242,10 +279,10 @@ function drawMembershipPanel(UserProfile $profile): void
         <div class="plan-tier">
             <div>
                 <h2 class="plan-tier__name" id="plan-heading">
-                    <?= htmlspecialchars($profile->getPlanTier(), ENT_QUOTES, 'UTF-8') ?>
+                    <?= htmlspecialchars(getProfilePlanTier($profile), ENT_QUOTES, 'UTF-8') ?>
                 </h2>
                 <p class="plan-tier__renewal">
-                    <?= htmlspecialchars($profile->getFormattedSubscriptionEndDate(), ENT_QUOTES, 'UTF-8') ?>
+                    <?= htmlspecialchars(getProfileSubscriptionEndDate($profile), ENT_QUOTES, 'UTF-8') ?>
                 </p>
             </div>
             <span class="plan-tier__badge">
