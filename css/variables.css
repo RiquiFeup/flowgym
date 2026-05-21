@@ -228,16 +228,28 @@
   --nav-toggle-padding: 0.3rem;
   --nav-toggle-bar-height: 2px;
   --nav-toggle-bar-offset: 7px;
+  --nav-toggle-bar-rotation: 45deg;
+  --nav-toggle-transform-duration: 0.28s;
+  --nav-toggle-opacity-duration: 0.2s;
 
   --message-max-width: 350px;
   --message-max-height: 80px;
   --message-slide-distance: 120%;
+  --message-slide-in-duration: 0.3s;
+  --message-slide-out-duration: 0.4s;
+  --message-visible-duration: 4s;
+  --message-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   --page-hero-min-height: 14rem;
   --gradient-page-hero-panel: linear-gradient(90deg, var(--color-surface) 0%, var(--color-surface-hover) 35%, var(--color-green-dark) 100%);
 
   --filter-control-min-width: 10rem;
   --filters-shadow: 0 14px 34px rgba(6, 22, 17, 0.07);
+
+  --auth-card-max-width: 36rem;
+  --auth-visual-min-height: 36rem;
+  --auth-visual-tablet-min-height: 24rem;
+  --auth-visual-mobile-min-height: 20rem;
 
   --plan-card-min-height: 32rem;
   --plan-billed-opacity: 0.55;
