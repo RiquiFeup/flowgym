@@ -37,33 +37,11 @@ function drawEquipmentLayout(array $items): void
 
         <aside class="equipment-map card">
             <h2 class="equipment-map__title eyebrow">Floor Plan</h2>
-            <svg class="gym-map" viewBox="0 0 360 230" xmlns="http://www.w3.org/2000/svg">
-
-                <rect class="gym-map__room" x="4" y="4" width="96" height="130"/>
-                <text class="gym-map__label" x="52" y="58">Studio A</text>
-                <text class="gym-map__sublabel" x="52" y="74">East wing · GF</text>
-                <text class="gym-map__cap" x="52" y="90">cap. 20</text>
-
-                <rect class="gym-map__room gym-map__room--main" x="104" y="4" width="252" height="130"/>
-                <text class="gym-map__label" x="230" y="58">Main Gym Floor</text>
-                <text class="gym-map__sublabel" x="230" y="74">Centre · Ground Floor</text>
-                <text class="gym-map__cap" x="230" y="90">cap. 40</text>
-
-                <rect class="gym-map__room" x="4" y="138" width="96" height="88"/>
-                <text class="gym-map__label" x="52" y="176">Studio B</text>
-                <text class="gym-map__sublabel" x="52" y="192">West wing · GF</text>
-                <text class="gym-map__cap" x="52" y="208">cap. 15</text>
-
-                <rect class="gym-map__room gym-map__room--upper" x="104" y="138" width="134" height="88"/>
-                <text class="gym-map__label" x="171" y="176">Cycling Studio</text>
-                <text class="gym-map__sublabel" x="171" y="192">1st Floor</text>
-                <text class="gym-map__cap" x="171" y="208">cap. 18</text>
-
-                <rect class="gym-map__entry" x="242" y="138" width="114" height="88"/>
-                <text class="gym-map__entry-label" x="299" y="178">Entry /</text>
-                <text class="gym-map__entry-label" x="299" y="196">Reception</text>
-
-            </svg>
+            <object class="gym-map"
+                    data="../assets/map.svg"
+                    type="image/svg+xml"
+                    aria-label="Gym floor plan">
+            </object>
             <p class="equipment-map__note">Cycling Studio is located on the 1st floor.</p>
         </aside>
 

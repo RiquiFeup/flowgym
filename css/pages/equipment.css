@@ -20,42 +20,9 @@
 
 .gym-map {
   width: 100%;
-  height: auto;
+  aspect-ratio: 360 / 230;
   display: block;
 }
-
-/* SVG rooms */
-.gym-map__room {
-  fill: var(--color-green-trans-12);
-  stroke: var(--color-green-dark);
-  stroke-width: 1;
-  transition: fill 0.18s;
-  cursor: default;
-}
-
-.gym-map__room:hover        { fill: var(--color-green-trans-20); }
-.gym-map__room--main        { fill: var(--color-green-trans-20); stroke: var(--color-green-dark); }
-.gym-map__room--main:hover  { fill: var(--color-green-trans-32); }
-.gym-map__room--upper       { fill: color-mix(in srgb, var(--color-gold-accent) 12%, transparent); stroke: color-mix(in srgb, var(--color-gold-accent) 60%, transparent); }
-.gym-map__room--upper:hover { fill: color-mix(in srgb, var(--color-gold-accent) 20%, transparent); }
-
-.gym-map__entry {
-  fill: var(--color-dark-trans-8);
-  stroke: var(--color-border);
-  stroke-width: 1;
-  stroke-dasharray: 4 3;
-}
-
-/* SVG text — all pointer-events disabled so hover hits the rect */
-.gym-map__label,
-.gym-map__sublabel,
-.gym-map__cap,
-.gym-map__entry-label { pointer-events: none; text-anchor: middle; font-family: var(--font-body); }
-
-.gym-map__label     { font-size: 12px; font-weight: 700; fill: var(--color-dark); }
-.gym-map__sublabel  { font-size: 9px;  fill: var(--color-text-muted); }
-.gym-map__cap       { font-size: 9px;  font-weight: 600; fill: var(--color-green-dark); }
-.gym-map__entry-label { font-size: 10px; fill: var(--color-text-muted); }
 
 .equipment-map__note {
   margin-top: var(--space-4);
