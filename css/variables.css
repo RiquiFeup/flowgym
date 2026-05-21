@@ -41,6 +41,9 @@
   --gradient-plan-light:   linear-gradient(180deg, #f7faf7 0%, #e7eee8 100%);
   --gradient-glass:        linear-gradient(145deg, color-mix(in srgb, #f8fbf8 96%, transparent), color-mix(in srgb, #dfe8e1 88%, transparent));
   --gradient-card-overlay: linear-gradient(180deg, color-mix(in srgb, white 6%, transparent), color-mix(in srgb, black 20%, transparent));
+  --gradient-body-bg:      radial-gradient(circle at top left, var(--color-gold-accent-trans-16), transparent 30%),
+                           radial-gradient(circle at 100% 10%, rgba(200, 225, 200, 0.474), transparent 24%),
+                           linear-gradient(180deg, #f8f4ee 0%, #f4f0ea 48%, #f7f4ef 100%);
 
   --color-dark-trans-8:        color-mix(in srgb, var(--color-dark) 8%, transparent);
   --color-dark-trans-12:       color-mix(in srgb, var(--color-dark) 12%, transparent);
@@ -129,11 +132,34 @@
 
   --font-weight-regular:  400;
   --font-weight-semibold: 600;
+  --font-weight-bold:     700;
 
   --letter-spacing-sm: 0.01em;
+  --letter-spacing-tight: -0.01em;
+  --letter-spacing-logo: -0.02em;
+  --letter-spacing-display-sm: -0.03em;
+  --letter-spacing-display-md: -0.04em;
+  --letter-spacing-display-lg: -0.055em;
+  --letter-spacing-eyebrow: 0.16em;
 
   --line-height-none:  1;
   --line-height-tight: 1.2;
+  --line-height-display-xl: 0.95;
+  --line-height-display-lg: 0.98;
+  --line-height-display-sm: 1.02;
+  --line-height-display-title: 0.92;
+  --line-height-lead: 1.75;
+
+  --display-title-min: 3rem;
+  --display-title-fluid: 7vw;
+  --display-title-max: 6.25rem;
+
+  --eyebrow-line-width: 2rem;
+  --eyebrow-line-opacity: 0.35;
+
+  --lead-max-width: 38rem;
+  --grid-2-min-width: 300px;
+  --grid-sidebar-width: 380px;
 
   --motion-raise-sm: -2px;
 
