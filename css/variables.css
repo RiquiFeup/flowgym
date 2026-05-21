@@ -127,6 +127,7 @@
   --radius-xl:   24px;
   --radius-2xl:  36px;
   --radius-pill: 9999px;
+  --radius-circle: 50%;
 
   --border-thin:     1px solid var(--color-border);
   --border-thick:    2px solid var(--color-border-strong);
@@ -146,6 +147,7 @@
   --font-weight-medium:   500;
   --font-weight-semibold: 600;
   --font-weight-bold:     700;
+  --font-weight-extrabold: 800;
 
   --letter-spacing-none: 0;
   --letter-spacing-sm: 0.01em;
@@ -205,6 +207,7 @@
   --size-full: 100%;
   --width-full: var(--size-full);
   --viewport-height-full: 100vh;
+  --viewport-height-small: 100svh;
   --flex-fill: 1;
   --flex-fixed: 0;
 
@@ -242,6 +245,52 @@
 
   --page-hero-min-height: 14rem;
   --gradient-page-hero-panel: linear-gradient(90deg, var(--color-surface) 0%, var(--color-surface-hover) 35%, var(--color-green-dark) 100%);
+
+  --home-hero-copy-track: 0.92fr;
+  --home-hero-visual-track: 1.08fr;
+  --home-hero-glow-top: 9rem;
+  --home-hero-glow-size: min(42vw, 34rem);
+  --home-hero-glow-fade-stop: 64%;
+  --home-hero-secondary-bottom: 4rem;
+  --home-hero-secondary-size: 16rem;
+  --home-hero-secondary-fade-stop: 72%;
+  --home-highlight-shadow: 0 8px 28px var(--color-dark-trans-12);
+  --home-hero-button-min-width: 11rem;
+  --home-hero-visual-min-height: 40rem;
+  --home-hero-visual-tablet-min-height: 34rem;
+  --home-hero-panel-inset: 0 0 1.5rem 3rem;
+  --home-hero-info-padding-block: 1.15rem;
+  --home-hero-info-padding-inline: 1.25rem;
+  --home-hero-info-radius: 1.25rem;
+  --home-hero-athlete-width: min(var(--width-full), 39rem);
+  --home-hero-athlete-height: min(78vh, 46rem);
+  --home-hero-athlete-position-x: 62%;
+  --home-hero-athlete-filter: saturate(0.86) contrast(1.04);
+  --home-about-images-min-height: 42rem;
+  --home-about-images-tablet-min-height: 36rem;
+  --home-about-images-mobile-min-height: 30rem;
+  --home-about-back-width: min(72%, 28rem);
+  --home-about-back-height: 31rem;
+  --home-about-front-bottom: 3rem;
+  --home-about-front-width: min(48%, 19rem);
+  --home-about-front-height: 24rem;
+  --home-about-front-border-width: 0.45rem;
+  --home-about-body-max-width: 46ch;
+  --home-plans-middle-min: 22rem;
+  --home-plans-middle-max: 26rem;
+  --home-plans-min-height: 28rem;
+  --home-classes-copy-track: 1.08fr;
+  --home-classes-media-track: 0.92fr;
+  --home-plan-price-tablet-text: 4rem;
+  --home-stats-tablet-text: clamp(1.8rem, 3vw, 2.6rem);
+  --home-stats-mobile-text: clamp(1.6rem, 5vw, 2.2rem);
+  --home-hero-mobile-top-padding-extra: 6rem;
+  --home-hero-athlete-mobile-height: 31rem;
+  --home-hero-athlete-mobile-padding: 0.75rem;
+  --home-about-back-mobile-width: 74%;
+  --home-about-back-mobile-height: 22rem;
+  --home-about-front-mobile-width: 44%;
+  --home-about-front-mobile-height: 16rem;
 
   --filter-control-min-width: 10rem;
   --filters-shadow: 0 14px 34px rgba(6, 22, 17, 0.07);
