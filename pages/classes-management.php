@@ -7,7 +7,7 @@ require_once(__DIR__ . '/../database/connection.db.php');
 require_once(__DIR__ . '/../database/ClassType.class.php');
 require_once(__DIR__ . '/../database/ClassSession.class.php');
 require_once(__DIR__ . '/../database/room.class.php');
-require_once(__DIR__ . '/../database/Trainer.class.php');
+require_once(__DIR__ . '/../database/trainer.class.php');
 require_once(__DIR__ . '/../templates/admin.tpl.php');
 require_once(__DIR__ . '/../templates/classes-management.tpl.php');
 
