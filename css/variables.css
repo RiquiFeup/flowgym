@@ -166,6 +166,7 @@
   --lead-max-width: 38rem;
   --grid-2-min-width: 300px;
   --grid-sidebar-width: 380px;
+  --grid-fluid-track: 1fr;
   --schedule-grid-min-width: 250px;
 
   --motion-raise-sm: -2px;
@@ -175,7 +176,8 @@
 
   --opacity-muted: 0.74;
 
-  --width-full: 100%;
+  --size-full: 100%;
+  --width-full: var(--size-full);
 
   --z-card-overlay: 1;
 
