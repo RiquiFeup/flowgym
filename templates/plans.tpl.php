@@ -33,12 +33,6 @@ function drawPlansHero(): void
 
 function drawPlanCards(array $plans): void
 {
-    usort($plans, function (Plan $a, Plan $b) {
-        if ($a->access_level !== $b->access_level) {
-            return $a->access_level === 'premium' ? -1 : 1;
-        }
-        return $b->duration_months <=> $a->duration_months;
-    });
 ?>
     <section class="container" id="pricing">
         <h2 class="section-title" id="pricing-heading">Two plans. Full access.</h2>
@@ -83,14 +77,8 @@ function drawPlanCards(array $plans): void
     </section>
 <?php }
 
-function drawCompareTable(array $plans): void
+function drawCompareTable(array $plansByAccessLevel): void
 {
-    $grouped = [];
-    foreach ($plans as $plan) {
-        $billing = $plan->duration_months >= 12 ? 'yearly' : 'monthly';
-        $grouped[$plan->access_level][$billing] = $plan;
-    }
-    krsort($grouped);
 ?>
     <section class="container" id="compare">
         <h2 class="section-title" id="compare-heading">Compare in detail.</h2>
@@ -107,7 +95,7 @@ function drawCompareTable(array $plans): void
                     </tr>
                 </thead>
                 <tbody>
-                    <?php foreach ($grouped as $level => $row):
+                    <?php foreach ($plansByAccessLevel as $level => $row):
                         $monthly = $row['monthly'] ?? null;
                         $yearly  = $row['yearly']  ?? null;
                     ?>
