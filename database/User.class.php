@@ -9,12 +9,14 @@ class UserProfile
     public string $username;
     public string $email;
     public string $role;
+    public ?string $date_of_birth;
     public ?string $photo;
     public ?string $phone;
     public string $created_at;
     public ?float $weight_kg;
     public ?float $height_cm;
     public ?float $body_fat_pct;
+    public ?string $physical_stats_updated_at;
     public ?string $plan_name;
     public ?string $plan_access_level;
     public ?string $subscription_end_date;
@@ -23,68 +25,107 @@ class UserProfile
     public int $active_bookings;
     public int $reviews_left;
 
-    public function __construct(array $row)
-    {
-        $this->id = (int)$row['id'];
-        $this->name = $row['name'];
-        $this->username = $row['username'];
-        $this->email = $row['email'];
-        $this->role = $row['role'];
-        $this->photo = $row['photo'];
-        $this->phone = $row['phone'];
-        $this->created_at = $row['created_at'];
-        $this->weight_kg = $row['weight_kg'] !== null ? (float)$row['weight_kg'] : null;
-        $this->height_cm = $row['height_cm'] !== null ? (float)$row['height_cm'] : null;
-        $this->body_fat_pct = $row['body_fat_pct'] !== null ? (float)$row['body_fat_pct'] : null;
-        $this->plan_name = $row['plan_name'];
-        $this->plan_access_level = $row['plan_access_level'];
-        $this->subscription_end_date = $row['subscription_end_date'];
-        $this->subscription_status = $row['subscription_status'];
-        $this->classes_attended = (int)$row['classes_attended'];
-        $this->active_bookings = (int)$row['active_bookings'];
-        $this->reviews_left = (int)$row['reviews_left'];
+    public function __construct(
+        int $id,
+        string $name,
+        string $username,
+        string $email,
+        string $role,
+        ?string $date_of_birth,
+        ?string $photo,
+        ?string $phone,
+        string $created_at,
+        ?float $weight_kg,
+        ?float $height_cm,
+        ?float $body_fat_pct,
+        ?string $physical_stats_updated_at,
+        ?string $plan_name,
+        ?string $plan_access_level,
+        ?string $subscription_end_date,
+        ?string $subscription_status,
+        int $classes_attended,
+        int $active_bookings,
+        int $reviews_left
+    ) {
+        $this->id = $id;
+        $this->name = $name;
+        $this->username = $username;
+        $this->email = $email;
+        $this->role = $role;
+        $this->date_of_birth = $date_of_birth;
+        $this->photo = $photo;
+        $this->phone = $phone;
+        $this->created_at = $created_at;
+        $this->weight_kg = $weight_kg;
+        $this->height_cm = $height_cm;
+        $this->body_fat_pct = $body_fat_pct;
+        $this->physical_stats_updated_at = $physical_stats_updated_at;
+        $this->plan_name = $plan_name;
+        $this->plan_access_level = $plan_access_level;
+        $this->subscription_end_date = $subscription_end_date;
+        $this->subscription_status = $subscription_status;
+        $this->classes_attended = $classes_attended;
+        $this->active_bookings = $active_bookings;
+        $this->reviews_left = $reviews_left;
     }
 
-    public function getFirstName(): string
-    {
-        $parts = preg_split('/\s+/', trim($this->name), 2);
-        return $parts[0] ?? '';
+}
+
+class UserClassBooking
+{
+    public int $id;
+    public string $class_name;
+    public string $trainer_name;
+    public string $room_name;
+    public string $start_time;
+    public string $end_time;
+    public string $status;
+
+    public function __construct(
+        int $id,
+        string $class_name,
+        string $trainer_name,
+        string $room_name,
+        string $start_time,
+        string $end_time,
+        string $status
+    ) {
+        $this->id = $id;
+        $this->class_name = $class_name;
+        $this->trainer_name = $trainer_name;
+        $this->room_name = $room_name;
+        $this->start_time = $start_time;
+        $this->end_time = $end_time;
+        $this->status = $status;
     }
 
-    public function getLastName(): string
-    {
-        $parts = preg_split('/\s+/', trim($this->name), 2);
-        return $parts[1] ?? '';
+}
+
+class UserTrainingBooking
+{
+    public int $id;
+    public string $trainer_name;
+    public string $start_time;
+    public string $end_time;
+    public string $status;
+    public ?string $notes;
+
+    public function __construct(
+        int $id,
+        string $trainer_name,
+        string $start_time,
+        string $end_time,
+        string $status,
+        ?string $notes
+    ) {
+        $this->id = $id;
+        $this->trainer_name = $trainer_name;
+        $this->start_time = $start_time;
+        $this->end_time = $end_time;
+        $this->status = $status;
+        $this->notes = $notes;
     }
 
-    public function getPlanDisplayName(): string
-    {
-        return $this->plan_name ?? 'No active plan';
-    }
-
-    public function getPlanTier(): string
-    {
-        return $this->plan_access_level !== null ? ucfirst($this->plan_access_level) : 'Member';
-    }
-
-    public function getFormattedCreatedAt(): string
-    {
-        return self::formatDate($this->created_at, 'F Y');
-    }
-
-    public function getFormattedSubscriptionEndDate(): string
-    {
-        if ($this->subscription_end_date === null) {
-            return 'No renewal scheduled';
-        }
-
-        return 'Renews ' . self::formatDate($this->subscription_end_date, 'j F Y');
-    }
-
-    private static function formatDate(string $date, string $format): string
-    {
-        return (new DateTime($date))->format($format);
-    }
 }
 
 class User
@@ -127,7 +168,7 @@ class User
               AND is_active = 1
         ');
         $identifier = strtolower(trim($identifier));
-        $stmt->execute([$identifier, $identifier]);
+        $stmt->execute(array($identifier, $identifier));
 
         $row = $stmt->fetch();
         if (!$row || !password_verify($password, $row['password_hash'])) {
@@ -152,14 +193,14 @@ class User
             INSERT INTO users (name, username, email, password_hash, role, is_active)
             VALUES (?, ?, ?, ?, ?, ?)
         ');
-        $stmt->execute([
+        $stmt->execute(array(
             $name,
             strtolower($username),
             strtolower($email),
-            password_hash($password, PASSWORD_DEFAULT),
+            password_hash($password, PASSWORD_BCRYPT),
             'member',
             1,
-        ]);
+        ));
 
         return (int)$db->lastInsertId();
     }
@@ -167,7 +208,7 @@ class User
     public static function getPasswordHash(PDO $db, int $id): ?string
     {
         $stmt = $db->prepare('SELECT password_hash FROM users WHERE id = ? AND is_active = 1');
-        $stmt->execute([$id]);
+        $stmt->execute(array($id));
 
         $row = $stmt->fetch();
         return $row ? $row['password_hash'] : null;
@@ -183,14 +224,14 @@ class User
         ?string $passwordHash,
         ?string $photo
     ): void {
-        $fields = [
+        $fields = array(
             'name = ?',
             'username = ?',
             'email = ?',
             'phone = ?',
             'updated_at = CURRENT_TIMESTAMP',
-        ];
-        $values = [$name, strtolower($username), strtolower($email), $phone];
+        );
+        $values = array($name, strtolower($username), strtolower($email), $phone);
 
         if ($passwordHash !== null) {
             $fields[] = 'password_hash = ?';
@@ -224,7 +265,7 @@ class User
                 body_fat_pct = excluded.body_fat_pct,
                 updated_at = CURRENT_TIMESTAMP
         ');
-        $stmt->execute([$id, $weightKg, $heightCm, $bodyFatPct]);
+        $stmt->execute(array($id, $weightKg, $heightCm, $bodyFatPct));
     }
 
     public static function getProfile(PDO $db, int $id): ?UserProfile
@@ -236,12 +277,14 @@ class User
                 u.username,
                 u.email,
                 u.role,
+                u.date_of_birth,
                 u.photo,
                 u.phone,
                 u.created_at,
                 ps.weight_kg,
                 ps.height_cm,
                 ps.body_fat_pct,
+                ps.updated_at AS physical_stats_updated_at,
                 mp.name AS plan_name,
                 mp.access_level AS plan_access_level,
                 s.end_date AS subscription_end_date,
@@ -284,9 +327,107 @@ class User
             WHERE u.id = ?
               AND u.is_active = 1
         SQL);
-        $stmt->execute([$id]);
+        $stmt->execute(array($id));
 
         $row = $stmt->fetch();
-        return $row ? new UserProfile($row) : null;
+        if (!$row) {
+            return null;
+        }
+
+        return new UserProfile(
+            (int)$row['id'],
+            $row['name'],
+            $row['username'],
+            $row['email'],
+            $row['role'],
+            $row['date_of_birth'],
+            $row['photo'],
+            $row['phone'],
+            $row['created_at'],
+            $row['weight_kg'] !== null ? (float)$row['weight_kg'] : null,
+            $row['height_cm'] !== null ? (float)$row['height_cm'] : null,
+            $row['body_fat_pct'] !== null ? (float)$row['body_fat_pct'] : null,
+            $row['physical_stats_updated_at'],
+            $row['plan_name'],
+            $row['plan_access_level'],
+            $row['subscription_end_date'],
+            $row['subscription_status'],
+            (int)$row['classes_attended'],
+            (int)$row['active_bookings'],
+            (int)$row['reviews_left']
+        );
+    }
+
+    public static function getUpcomingClassBookings(PDO $db, int $id): array
+    {
+        $stmt = $db->prepare('
+            SELECT
+                ce.id,
+                ct.name AS class_name,
+                trainer.name AS trainer_name,
+                r.name AS room_name,
+                cs.start_time,
+                cs.end_time,
+                ce.status
+            FROM class_enrollments ce
+            JOIN class_sessions cs ON cs.id = ce.class_session_id
+            JOIN class_types ct ON ct.id = cs.class_type_id
+            JOIN users trainer ON trainer.id = cs.trainer_id
+            JOIN rooms r ON r.id = cs.room_id
+            WHERE ce.member_id = ?
+              AND ce.status IN (\'enrolled\', \'waitlist\')
+              AND cs.status IN (\'scheduled\', \'ongoing\')
+            ORDER BY cs.start_time ASC
+            LIMIT 4
+        ');
+        $stmt->execute(array($id));
+
+        $bookings = array();
+        while ($row = $stmt->fetch()) {
+            $bookings[] = new UserClassBooking(
+                (int)$row['id'],
+                $row['class_name'],
+                $row['trainer_name'],
+                $row['room_name'],
+                $row['start_time'],
+                $row['end_time'],
+                $row['status']
+            );
+        }
+
+        return $bookings;
+    }
+
+    public static function getTrainingBookings(PDO $db, int $id): array
+    {
+        $stmt = $db->prepare('
+            SELECT
+                ptb.id,
+                trainer.name AS trainer_name,
+                ptb.start_time,
+                ptb.end_time,
+                ptb.status,
+                ptb.notes
+            FROM personal_training_bookings ptb
+            JOIN users trainer ON trainer.id = ptb.trainer_id
+            WHERE ptb.member_id = ?
+            ORDER BY ptb.start_time DESC
+            LIMIT 3
+        ');
+        $stmt->execute(array($id));
+
+        $bookings = array();
+        while ($row = $stmt->fetch()) {
+            $bookings[] = new UserTrainingBooking(
+                (int)$row['id'],
+                $row['trainer_name'],
+                $row['start_time'],
+                $row['end_time'],
+                $row['status'],
+                $row['notes']
+            );
+        }
+
+        return $bookings;
     }
 }

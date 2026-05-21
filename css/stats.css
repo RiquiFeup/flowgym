@@ -59,4 +59,41 @@
   font-weight: bold;
 }
 
+.profile-stats {
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+}
+
+.profile-stats--center {
+  width: max-content;
+  margin-inline: auto;
+}
+
+.profile-stats .stat-box {
+  align-items: center;
+  flex: 1;
+  min-width: 7rem;
+  padding: var(--space-3) var(--space-5);
+  text-align: center;
+}
+
+.profile-stats .stat-box:not(:last-child) {
+  border-right: var(--border-thin);
+}
+
+.profile-stats .stats-value {
+  margin: 0;
+  font-size: var(--text-3xl);
+  letter-spacing: 0;
+}
+
+.profile-stats .stats-label {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: 0.65rem;
+  letter-spacing: 0;
+}
 
