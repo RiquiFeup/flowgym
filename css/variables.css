@@ -134,6 +134,7 @@
   --shadow-surface: var(--shadow-sm);
 
   --font-weight-regular:  400;
+  --font-weight-light:    300;
   --font-weight-medium:   500;
   --font-weight-semibold: 600;
   --font-weight-bold:     700;
@@ -157,6 +158,7 @@
   --line-height-base: 1.5;
   --line-height-heading: 1.1;
   --line-height-copy: 1.7;
+  --line-height-relaxed: 1.8;
   --line-height-compact: 1.4;
   --line-height-card-subtitle: 1.65;
   --line-height-class-title: 1.1;
@@ -225,10 +227,14 @@
   --filters-shadow: 0 14px 34px rgba(6, 22, 17, 0.07);
 
   --plan-card-min-height: 32rem;
+  --plan-billed-opacity: 0.55;
+  --plan-desc-opacity: 0.75;
+  --plans-compare-min-width: 30rem;
   --plan-card-yearly-bg: radial-gradient(circle at top left, var(--color-primary-trans-20), transparent 36%),
                          var(--gradient-plan-dark);
   --plan-card-monthly-bg: radial-gradient(circle at bottom right, var(--color-primary-trans-12), transparent 28%),
                           var(--gradient-plan-light);
+  --faq-icon-open-rotation: 45deg;
 
   --card-dark-bg: color-mix(in srgb, var(--color-dark) 94%, transparent);
   --class-card-min-height: 5.85rem;
