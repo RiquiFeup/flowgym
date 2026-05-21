@@ -19,7 +19,7 @@ function drawManagementHero(): void
 function drawEquipmentForm(?Equipment $editing, array $rooms, array $assignments, string $csrf): void
 {
     $isEdit    = $editing !== null;
-    $action    = $isEdit ? '../actions/action_save_equipment.php' : '../actions/action_save_equipment.php';
+    $action    = '../actions/action_save_equipment.php';
     $title     = $isEdit ? 'Edit Equipment' : 'Add Equipment';
     $assignMap = [];
     foreach ($assignments as $row) {
@@ -94,14 +94,14 @@ function drawEquipmentForm(?Equipment $editing, array $rooms, array $assignments
                     </fieldset>
                 <?php endif; ?>
 
-                <div class="mgmt-form__actions">
+                <footer class="mgmt-form__actions">
                     <button type="submit" class="btn">
                         <?= $isEdit ? 'Save Changes' : 'Add Equipment' ?>
                     </button>
                     <?php if ($isEdit): ?>
                         <a href="../pages/equipment-management.php" class="btn outline dark">Cancel</a>
                     <?php endif; ?>
-                </div>
+                </footer>
             </form>
         </div>
     </section>
@@ -111,7 +111,7 @@ function drawEquipmentTable(array $items, string $csrf): void
 { ?>
     <section class="container mgmt-table-section">
         <h2 class="section-title">All Equipment</h2>
-        <div class="card" style="padding: 0; overflow: hidden;">
+        <div class="card card--flush">
             <table class="table">
                 <thead>
                     <tr>
