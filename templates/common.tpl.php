@@ -20,9 +20,6 @@ function drawHeader(Session $session, string $page = ''): void
         <?php if ($safePage !== '' && file_exists(__DIR__ . '/../css/pages/' . $safePage . '.css')) { ?>
             <link rel="stylesheet" href="../css/pages/<?= htmlspecialchars($safePage, ENT_QUOTES, 'UTF-8') ?>.css">
         <?php } ?>
-        <?php if ($safePage !== '' && file_exists(__DIR__ . '/../css/pages/' . $safePage . '-responsive.css')) { ?>
-            <link rel="stylesheet" href="../css/pages/<?= htmlspecialchars($safePage, ENT_QUOTES, 'UTF-8') ?>-responsive.css">
-        <?php } ?>
         <?php if (file_exists(__DIR__ . '/../js/main.js')) { ?>
             <script src="../js/main.js" defer></script>
         <?php } ?>
