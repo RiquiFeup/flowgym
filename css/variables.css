@@ -186,6 +186,7 @@
   --motion-raise-xs: -1px;
 
   --scale-pressed: 0.97;
+  --scale-hover-image: 1.04;
 
   --opacity-muted: 0.74;
 
@@ -255,6 +256,7 @@
   --badge-dot-opacity: 0.9;
   --badge-trainer-bg: color-mix(in srgb, var(--color-gold-accent) 12%, transparent);
   --badge-trainer-border: color-mix(in srgb, var(--color-gold-accent) 20%, transparent);
+  --trainer-card-figure-height: 28rem;
   --badge-admin-border: color-mix(in srgb, var(--color-dark) 14%, transparent);
   --badge-dark-text: color-mix(in srgb, var(--color-on-primary) 88%, transparent);
 
