@@ -50,32 +50,32 @@ function drawPlanCards(array $plans): void
                     ? 'Billed €' . number_format($plan->price * 12, 2) . ' per year'
                     : 'Billed monthly · no commitment';
             ?>
-                <article class="plan-card plan-card--<?= $modifier ?>">
+                <article class="plan-card plan-card--<?= e($modifier) ?>">
                     <div class="plan-card__top">
                         <h3 class="plan-card__label">
-                            <?= htmlspecialchars(strtoupper($plan->name), ENT_QUOTES, 'UTF-8') ?>
-                            <span><?= $isYearly ? '(40% off)' : '(Cancel Anytime)' ?></span>
+                            <?= e(strtoupper($plan->name)) ?>
+                            <span><?= e($isYearly ? '(40% off)' : '(Cancel Anytime)') ?></span>
                         </h3>
                         <?php if ($plan->access_level === 'premium'): ?>
-                            <span class="badge badge--tag <?= $isYearly ? 'badge--dark' : '' ?>">Best value</span>
+                            <span class="badge badge--tag <?= e($isYearly ? 'badge--dark' : '') ?>">Best value</span>
                         <?php endif; ?>
                     </div>
 
                     <div class="plan-card__pricing">
                         <p class="plan-card__price">
-                            <strong>€<?= number_format($plan->getPricePerMonth(), 2) ?></strong>
+                            <strong>€<?= e(number_format($plan->getPricePerMonth(), 2)) ?></strong>
                             <span>per / mo</span>
                         </p>
-                        <p class="plan-card__billed"><?= htmlspecialchars($billedNote, ENT_QUOTES, 'UTF-8') ?></p>
+                        <p class="plan-card__billed"><?= e($billedNote) ?></p>
                     </div>
 
                     <?php if ($plan->description): ?>
-                        <p class="plan-card__desc"><?= htmlspecialchars($plan->description, ENT_QUOTES, 'UTF-8') ?></p>
+                        <p class="plan-card__desc"><?= e($plan->description) ?></p>
                     <?php endif; ?>
 
-                    <a href="../pages/register.php?plan=<?= $plan->id ?>"
-                       class="btn <?= $isYearly ? 'outline dark' : 'dark full' ?>">
-                        <?= $isYearly ? 'Start 1 Month Free' : 'Get Started' ?>
+                    <a href="../pages/register.php?plan=<?= e($plan->id) ?>"
+                       class="btn <?= e($isYearly ? 'outline dark' : 'dark full') ?>">
+                        <?= e($isYearly ? 'Start 1 Month Free' : 'Get Started') ?>
                     </a>
                 </article>
             <?php endforeach; ?>
@@ -112,9 +112,9 @@ function drawCompareTable(array $plans): void
                         $yearly  = $row['yearly']  ?? null;
                     ?>
                         <tr>
-                            <th scope="row"><?= htmlspecialchars(ucfirst($level), ENT_QUOTES, 'UTF-8') ?></th>
-                            <td><?= $monthly ? '€' . number_format($monthly->getPricePerMonth(), 2) . ' / mo' : '—' ?></td>
-                            <td class="col-featured"><?= $yearly ? '€' . number_format($yearly->getPricePerMonth(), 2) . ' / mo' : '—' ?></td>
+                            <th scope="row"><?= e(ucfirst($level)) ?></th>
+                            <td><?= e($monthly ? '€' . number_format($monthly->getPricePerMonth(), 2) . ' / mo' : '—') ?></td>
+                            <td class="col-featured"><?= e($yearly ? '€' . number_format($yearly->getPricePerMonth(), 2) . ' / mo' : '—') ?></td>
                         </tr>
                     <?php endforeach; ?>
                     <tr>

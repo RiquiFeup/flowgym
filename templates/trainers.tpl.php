@@ -57,22 +57,22 @@ function drawTrainersList(array $trainers): void
 { ?>
     <section class="container trainers-list-section">
         <ul class="trainers-grid grid-3">
-            <?php foreach ($trainers as $trainer) { 
-                $photo_src = $trainer->photo 
-                    ? htmlspecialchars('../assets/' . $trainer->photo, ENT_QUOTES, 'UTF-8') 
+            <?php foreach ($trainers as $trainer) {
+                $photoSrc = $trainer->photo
+                    ? '../assets/' . $trainer->photo
                     : '../assets/profile-avatar.png';
             ?>
                 <li>
                     <article class="trainer-card card card--bare">
                         <figure class="trainer-card__figure card--media">
                             <img
-                                src="<?= $photo_src ?>"
-                                alt="Photo of <?= htmlspecialchars($trainer->name, ENT_QUOTES, 'UTF-8') ?>"
+                                src="<?= e($photoSrc) ?>"
+                                alt="Photo of <?= e($trainer->name) ?>"
                                 class="trainer-card__img"
                             />
 
                             <span class="badge badge--overlay badge--trainer trainer-card__badge">
-                                <?= htmlspecialchars($trainer->name, ENT_QUOTES, 'UTF-8') ?>
+                                <?= e($trainer->name) ?>
                             </span>
                         </figure>
                     </article>

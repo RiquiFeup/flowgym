@@ -86,9 +86,9 @@ function drawHero(bool $isLoggedIn)
                 <img src="../assets/img_5.png" alt="Athlete training with heavy dumbbells" class="plan-img" />
             <?php } ?>
 
-            <article class="plan-card plan-card--<?= $planType ?>">
+            <article class="plan-card plan-card--<?= e($planType) ?>">
                 <h3 class="plan-card__label">
-                    <?= htmlspecialchars(strtoupper($plan->name), ENT_QUOTES, 'UTF-8') ?>
+                    <?= e(strtoupper($plan->name)) ?>
                     <?php if ($plan->duration_months >= 12) { ?>
                         <span>(40% off)</span>
                     <?php } else { ?>
@@ -96,10 +96,10 @@ function drawHero(bool $isLoggedIn)
                     <?php } ?>
                 </h3>
                 <p class="plan-card__price">
-                    <strong>$<?= number_format($plan->getPricePerMonth(), 2) ?></strong>
+                    <strong>$<?= e(number_format($plan->getPricePerMonth(), 2)) ?></strong>
                     <span>per/mo</span>
                 </p>
-                <a href="../pages/register.php?plan=<?= $plan->id ?>" class="btn small">
+                <a href="../pages/register.php?plan=<?= e($plan->id) ?>" class="btn small">
                     Start 1 Month Free
                 </a>
             </article>
