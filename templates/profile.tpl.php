@@ -64,16 +64,16 @@ function drawUserProfileHero(UserProfile $profile): void
     <section class="container user-profile-hero" aria-label="Profile summary">
         <figure class="user-profile-avatar">
             <img
-                src="<?= htmlspecialchars($photo, ENT_QUOTES, 'UTF-8') ?>"
-                alt="Profile photo of <?= htmlspecialchars($profile->name, ENT_QUOTES, 'UTF-8') ?>"
+                src="<?= e($photo) ?>"
+                alt="Profile photo of <?= e($profile->name) ?>"
             >
         </figure>
 
-        <h1 class="display-title"><?= htmlspecialchars($profile->name, ENT_QUOTES, 'UTF-8') ?></h1>
-        <p class="user-profile-handle">@<?= htmlspecialchars($profile->username, ENT_QUOTES, 'UTF-8') ?></p>
+        <h1 class="display-title"><?= e($profile->name) ?></h1>
+        <p class="user-profile-handle">@<?= e($profile->username) ?></p>
 
         <p class="user-profile-bio">
-            <?= htmlspecialchars(profilePageBio($profile), ENT_QUOTES, 'UTF-8') ?>
+            <?= e(profilePageBio($profile)) ?>
         </p>
 
         <a href="../pages/edit-profile.php" class="btn dark user-profile-edit">Edit profile</a>
@@ -81,15 +81,15 @@ function drawUserProfileHero(UserProfile $profile): void
         <dl class="profile-stats profile-stats--center card card--bare user-profile-stats">
             <div class="stat-box">
                 <dt class="stats-label">Classes</dt>
-                <dd class="stats-value"><?= $profile->classes_attended ?></dd>
+                <dd class="stats-value"><?= e($profile->classes_attended) ?></dd>
             </div>
             <div class="stat-box">
                 <dt class="stats-label">Bookings</dt>
-                <dd class="stats-value"><?= $profile->active_bookings ?></dd>
+                <dd class="stats-value"><?= e($profile->active_bookings) ?></dd>
             </div>
             <div class="stat-box">
                 <dt class="stats-label">Reviews</dt>
-                <dd class="stats-value"><?= $profile->reviews_left ?></dd>
+                <dd class="stats-value"><?= e($profile->reviews_left) ?></dd>
             </div>
         </dl>
     </section>
@@ -101,12 +101,12 @@ function drawUserMembershipSummary(UserProfile $profile): void
         <header class="card__header">
             <h2 class="card__title">Membership</h2>
             <span class="badge badge--tag">
-                <?= htmlspecialchars(ucfirst($profile->subscription_status ?? 'inactive'), ENT_QUOTES, 'UTF-8') ?>
+                <?= e(ucfirst($profile->subscription_status ?? 'inactive')) ?>
             </span>
         </header>
         <div class="user-profile-card__body">
-            <p class="user-profile-plan"><?= htmlspecialchars(profilePagePlanTier($profile), ENT_QUOTES, 'UTF-8') ?></p>
-            <p class="card__subtitle"><?= htmlspecialchars(profilePageSubscriptionRenewal($profile), ENT_QUOTES, 'UTF-8') ?></p>
+            <p class="user-profile-plan"><?= e(profilePagePlanTier($profile)) ?></p>
+            <p class="card__subtitle"><?= e(profilePageSubscriptionRenewal($profile)) ?></p>
             <a href="../pages/plans.php" class="btn ghost full">View plans</a>
         </div>
     </article>
@@ -123,19 +123,19 @@ function drawUserPhysicalStatsSummary(UserProfile $profile): void
             <dl class="profile-stat-grid">
                 <div>
                     <dt>Weight</dt>
-                    <dd><?= htmlspecialchars($profile->weight_kg !== null ? (string)$profile->weight_kg . ' kg' : 'Not set', ENT_QUOTES, 'UTF-8') ?></dd>
+                    <dd><?= e($profile->weight_kg !== null ? (string)$profile->weight_kg . ' kg' : 'Not set') ?></dd>
                 </div>
                 <div>
                     <dt>Height</dt>
-                    <dd><?= htmlspecialchars($profile->height_cm !== null ? (string)$profile->height_cm . ' cm' : 'Not set', ENT_QUOTES, 'UTF-8') ?></dd>
+                    <dd><?= e($profile->height_cm !== null ? (string)$profile->height_cm . ' cm' : 'Not set') ?></dd>
                 </div>
                 <div>
                     <dt>Body fat</dt>
-                    <dd><?= htmlspecialchars($profile->body_fat_pct !== null ? (string)$profile->body_fat_pct . '%' : 'Not set', ENT_QUOTES, 'UTF-8') ?></dd>
+                    <dd><?= e($profile->body_fat_pct !== null ? (string)$profile->body_fat_pct . '%' : 'Not set') ?></dd>
                 </div>
                 <div>
                     <dt>Updated</dt>
-                    <dd><?= htmlspecialchars(profilePageStatsUpdated($profile), ENT_QUOTES, 'UTF-8') ?></dd>
+                    <dd><?= e(profilePageStatsUpdated($profile)) ?></dd>
                 </div>
             </dl>
         </div>
@@ -178,18 +178,18 @@ function drawUserClassBookingsList(array $bookings): void
         <ul class="profile-list">
             <?php foreach ($bookings as $booking) { ?>
                 <li>
-                    <time datetime="<?= htmlspecialchars($booking->start_time, ENT_QUOTES, 'UTF-8') ?>">
-                        <?= htmlspecialchars(profilePageDate($booking->start_time, 'j M'), ENT_QUOTES, 'UTF-8') ?>
+                    <time datetime="<?= e($booking->start_time) ?>">
+                        <?= e(profilePageDate($booking->start_time, 'j M')) ?>
                     </time>
                     <p>
-                        <strong><?= htmlspecialchars($booking->class_name, ENT_QUOTES, 'UTF-8') ?></strong>
+                        <strong><?= e($booking->class_name) ?></strong>
                         <span>
-                            <?= htmlspecialchars(profilePageDate($booking->start_time, 'H:i') . ' - ' . profilePageDate($booking->end_time, 'H:i'), ENT_QUOTES, 'UTF-8') ?>
-                            · <?= htmlspecialchars($booking->trainer_name, ENT_QUOTES, 'UTF-8') ?>
-                            · <?= htmlspecialchars($booking->room_name, ENT_QUOTES, 'UTF-8') ?>
+                            <?= e(profilePageDate($booking->start_time, 'H:i') . ' - ' . profilePageDate($booking->end_time, 'H:i')) ?>
+                            · <?= e($booking->trainer_name) ?>
+                            · <?= e($booking->room_name) ?>
                         </span>
                     </p>
-                    <span class="badge badge--tag"><?= htmlspecialchars(ucfirst($booking->status), ENT_QUOTES, 'UTF-8') ?></span>
+                    <span class="badge badge--tag"><?= e(ucfirst($booking->status)) ?></span>
                 </li>
             <?php } ?>
         </ul>
@@ -204,19 +204,19 @@ function drawUserTrainingBookingsList(array $bookings): void
         <ul class="profile-list">
             <?php foreach ($bookings as $booking) { ?>
                 <li>
-                    <time datetime="<?= htmlspecialchars($booking->start_time, ENT_QUOTES, 'UTF-8') ?>">
-                        <?= htmlspecialchars(profilePageDate($booking->start_time, 'j M'), ENT_QUOTES, 'UTF-8') ?>
+                    <time datetime="<?= e($booking->start_time) ?>">
+                        <?= e(profilePageDate($booking->start_time, 'j M')) ?>
                     </time>
                     <p>
-                        <strong><?= htmlspecialchars($booking->trainer_name, ENT_QUOTES, 'UTF-8') ?></strong>
+                        <strong><?= e($booking->trainer_name) ?></strong>
                         <span>
-                            <?= htmlspecialchars(profilePageDate($booking->start_time, 'H:i') . ' - ' . profilePageDate($booking->end_time, 'H:i'), ENT_QUOTES, 'UTF-8') ?>
+                            <?= e(profilePageDate($booking->start_time, 'H:i') . ' - ' . profilePageDate($booking->end_time, 'H:i')) ?>
                             <?php if ($booking->notes !== null) { ?>
-                                · <?= htmlspecialchars($booking->notes, ENT_QUOTES, 'UTF-8') ?>
+                                · <?= e($booking->notes) ?>
                             <?php } ?>
                         </span>
                     </p>
-                    <span class="badge badge--tag"><?= htmlspecialchars(ucfirst($booking->status), ENT_QUOTES, 'UTF-8') ?></span>
+                    <span class="badge badge--tag"><?= e(ucfirst($booking->status)) ?></span>
                 </li>
             <?php } ?>
         </ul>

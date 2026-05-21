@@ -62,8 +62,8 @@ function drawProfileHero(UserProfile $profile): void
         <div class="profile-hero__inner container">
             <div class="avatar-editor" id="profile-avatar-container">
                 <img
-                    src="<?= htmlspecialchars($photo, ENT_QUOTES, 'UTF-8') ?>"
-                    alt="Profile photo of <?= htmlspecialchars($profile->name, ENT_QUOTES, 'UTF-8') ?>"
+                    src="<?= e($photo) ?>"
+                    alt="Profile photo of <?= e($profile->name) ?>"
                     class="avatar-editor__img"
                     id="profile-avatar-img"
                     width="120"
@@ -85,34 +85,34 @@ function drawProfileHero(UserProfile $profile): void
             <div class="profile-hero__info">
                 <div class="profile-hero__name-row">
                     <h1 class="profile-hero__name" id="profile-name">
-                        <?= htmlspecialchars($profile->name, ENT_QUOTES, 'UTF-8') ?>
+                        <?= e($profile->name) ?>
                     </h1>
                     <span class="badge badge--member">
-                        <?= htmlspecialchars(ucfirst($profile->role), ENT_QUOTES, 'UTF-8') ?>
+                        <?= e(ucfirst($profile->role)) ?>
                     </span>
                 </div>
                 <p class="profile-hero__meta">
-                    <span>@<?= htmlspecialchars($profile->username, ENT_QUOTES, 'UTF-8') ?></span>
+                    <span>@<?= e($profile->username) ?></span>
                     <span class="profile-hero__sep">&middot;</span>
-                    <span>Member since <?= htmlspecialchars(formatProfileDate($profile->created_at, 'F Y'), ENT_QUOTES, 'UTF-8') ?></span>
+                    <span>Member since <?= e(formatProfileDate($profile->created_at, 'F Y')) ?></span>
                     <span class="profile-hero__sep">&middot;</span>
                     <span class="profile-hero__plan">
-                        <?= htmlspecialchars(getProfilePlanDisplayName($profile), ENT_QUOTES, 'UTF-8') ?>
+                        <?= e(getProfilePlanDisplayName($profile)) ?>
                     </span>
                 </p>
             </div>
 
             <ul class="profile-stats card card--bare">
                 <li class="stat-box">
-                    <span class="stats-value"><?= $profile->classes_attended ?></span>
+                    <span class="stats-value"><?= e($profile->classes_attended) ?></span>
                     <span class="stats-label">Classes attended</span>
                 </li>
                 <li class="stat-box">
-                    <span class="stats-value"><?= $profile->active_bookings ?></span>
+                    <span class="stats-value"><?= e($profile->active_bookings) ?></span>
                     <span class="stats-label">Active bookings</span>
                 </li>
                 <li class="stat-box">
-                    <span class="stats-value"><?= $profile->reviews_left ?></span>
+                    <span class="stats-value"><?= e($profile->reviews_left) ?></span>
                     <span class="stats-label">Reviews left</span>
                 </li>
             </ul>
@@ -129,7 +129,7 @@ function drawProfileForm(UserProfile $profile, Session $session): void
         </header>
 
         <form class="form" id="profile-edit-form" action="../actions/action_update_profile.php" method="post" enctype="multipart/form-data" novalidate>
-            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($session->getCsrf(), ENT_QUOTES, 'UTF-8') ?>" />
+            <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>" />
 
             <fieldset class="form-fieldset">
                 <legend class="form-legend">Personal details</legend>
@@ -142,7 +142,7 @@ function drawProfileForm(UserProfile $profile, Session $session): void
                             type="text"
                             id="first-name"
                             name="first_name"
-                            value="<?= htmlspecialchars(getProfileFirstName($profile), ENT_QUOTES, 'UTF-8') ?>"
+                            value="<?= e(getProfileFirstName($profile)) ?>"
                             autocomplete="given-name"
                             required
                         />
@@ -154,7 +154,7 @@ function drawProfileForm(UserProfile $profile, Session $session): void
                             type="text"
                             id="last-name"
                             name="last_name"
-                            value="<?= htmlspecialchars(getProfileLastName($profile), ENT_QUOTES, 'UTF-8') ?>"
+                            value="<?= e(getProfileLastName($profile)) ?>"
                             autocomplete="family-name"
                             required
                         />
@@ -170,7 +170,7 @@ function drawProfileForm(UserProfile $profile, Session $session): void
                             type="text"
                             id="username"
                             name="username"
-                            value="<?= htmlspecialchars($profile->username, ENT_QUOTES, 'UTF-8') ?>"
+                            value="<?= e($profile->username) ?>"
                             autocomplete="username"
                             required
                         />
@@ -184,7 +184,7 @@ function drawProfileForm(UserProfile $profile, Session $session): void
                         type="email"
                         id="email"
                         name="email"
-                        value="<?= htmlspecialchars($profile->email, ENT_QUOTES, 'UTF-8') ?>"
+                        value="<?= e($profile->email) ?>"
                         autocomplete="email"
                         required
                     />
@@ -200,7 +200,7 @@ function drawProfileForm(UserProfile $profile, Session $session): void
                         type="tel"
                         id="phone"
                         name="phone"
-                        value="<?= htmlspecialchars($profile->phone ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                        value="<?= e($profile->phone ?? '') ?>"
                         autocomplete="tel"
                     />
                 </div>
@@ -279,14 +279,14 @@ function drawMembershipPanel(UserProfile $profile): void
         <div class="plan-tier">
             <div>
                 <h2 class="plan-tier__name" id="plan-heading">
-                    <?= htmlspecialchars(getProfilePlanTier($profile), ENT_QUOTES, 'UTF-8') ?>
+                    <?= e(getProfilePlanTier($profile)) ?>
                 </h2>
                 <p class="plan-tier__renewal">
-                    <?= htmlspecialchars(getProfileSubscriptionEndDate($profile), ENT_QUOTES, 'UTF-8') ?>
+                    <?= e(getProfileSubscriptionEndDate($profile)) ?>
                 </p>
             </div>
             <span class="plan-tier__badge">
-                <?= htmlspecialchars(ucfirst($profile->subscription_status ?? 'inactive'), ENT_QUOTES, 'UTF-8') ?>
+                <?= e(ucfirst($profile->subscription_status ?? 'inactive')) ?>
             </span>
         </div>
 
@@ -318,7 +318,7 @@ function drawPhysicalStatsForm(UserProfile $profile, Session $session): void
         </header>
 
         <form class="form" id="physical-stats-form" action="../actions/action_update_physical_stats.php" method="post" novalidate>
-            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($session->getCsrf(), ENT_QUOTES, 'UTF-8') ?>" />
+            <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>" />
 
             <div class="form-row form-row--two">
                 <div class="form-group">
@@ -328,7 +328,7 @@ function drawPhysicalStatsForm(UserProfile $profile, Session $session): void
                         type="number"
                         id="weight"
                         name="weight"
-                        value="<?= htmlspecialchars((string)($profile->weight_kg ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+                        value="<?= e($profile->weight_kg ?? '') ?>"
                         step="0.1"
                     />
                 </div>
@@ -339,7 +339,7 @@ function drawPhysicalStatsForm(UserProfile $profile, Session $session): void
                         type="number"
                         id="height"
                         name="height"
-                        value="<?= htmlspecialchars((string)($profile->height_cm ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+                        value="<?= e($profile->height_cm ?? '') ?>"
                         step="1"
                     />
                 </div>
@@ -355,7 +355,7 @@ function drawPhysicalStatsForm(UserProfile $profile, Session $session): void
                     type="number"
                     id="body-fat"
                     name="body_fat"
-                    value="<?= htmlspecialchars((string)($profile->body_fat_pct ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+                    value="<?= e($profile->body_fat_pct ?? '') ?>"
                     step="0.1"
                 />
             </div>
