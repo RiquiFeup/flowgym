@@ -44,19 +44,12 @@ function drawAdminHeader(Session $session, string $section = '', string $pageTit
                     </a>
                 </li>
                 <li>
-                    <a href="../pages/users-management.php"
-                       class="admin-nav__item <?= e($section === 'users-management' ? 'admin-nav__item--active' : '') ?>">
                     <span class="admin-nav__item admin-nav__item--disabled">
                         <svg class="admin-nav__icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <circle cx="10" cy="7" r="3.5" stroke="currentColor" stroke-width="1.5"/>
                             <path d="M3 17c0-3.314 3.134-6 7-6s7 2.686 7 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                         </svg>
                         Users
-                    </a>
-                </li>
-                <li>
-                    <a href="../pages/plans-management.php"
-                       class="admin-nav__item <?= e($section === 'plans-management' ? 'admin-nav__item--active' : '') ?>">
                         <span class="admin-nav__soon">soon</span>
                     </span>
                 </li>
@@ -67,16 +60,12 @@ function drawAdminHeader(Session $session, string $section = '', string $pageTit
                             <path d="M7 7h6M7 10h6M7 13h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                         </svg>
                         Plans
-                    </a>
-                </li>
-                <li>
-                    <a href="../pages/classes-management.php"
-                       class="admin-nav__item <?= e($section === 'classes-management' ? 'admin-nav__item--active' : '') ?>">
                         <span class="admin-nav__soon">soon</span>
                     </span>
                 </li>
                 <li>
-                    <span class="admin-nav__item admin-nav__item--disabled">
+                    <a href="../pages/classes-management.php"
+                       class="admin-nav__item <?= e($section === 'classes-management' ? 'admin-nav__item--active' : '') ?>">
                         <svg class="admin-nav__icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <rect x="2" y="3" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/>
                             <path d="M6 3v2M14 3v2M2 9h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
@@ -85,18 +74,11 @@ function drawAdminHeader(Session $session, string $section = '', string $pageTit
                     </a>
                 </li>
                 <li>
-                    <a href="../pages/reports.php"
-                       class="admin-nav__item <?= e($section === 'reports' ? 'admin-nav__item--active' : '') ?>">
-                        <span class="admin-nav__soon">soon</span>
-                    </span>
-                </li>
-                <li>
                     <span class="admin-nav__item admin-nav__item--disabled">
                         <svg class="admin-nav__icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M3 17V9M7 17V5M11 17V11M15 17V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                         </svg>
                         Reports
-                    </a>
                         <span class="admin-nav__soon">soon</span>
                     </span>
                 </li>
