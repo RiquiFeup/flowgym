@@ -313,3 +313,9 @@
   --transition-fast: 150ms ease;
   --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
+
+@media (max-width: 480px) {
+  :root {
+    --container-pad: var(--space-4);
+  }
+}
