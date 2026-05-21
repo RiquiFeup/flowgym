@@ -18,17 +18,17 @@
 }
 
 .form-legend {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--letter-spacing-form-legend);
   margin-bottom: var(--space-2);
-  width: 100%;
+  width: var(--width-full);
 }
 
 .form-row--two {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: var(--grid-fluid-track) var(--grid-fluid-track);
   gap: var(--space-8);
 }
 
@@ -45,7 +45,7 @@
 
 /* ── Labels ─────────────────────────────────────────────────── */
 .form-label {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text);
 
   &.form-label--highlight {
@@ -56,17 +56,17 @@
   }
 
   &__optional {
-    font-weight: 400;
+    font-weight: var(--font-weight-regular);
     color: var(--color-text-muted);
   }
 }
 
 /* ── Inputs ─────────────────────────────────────────────────── */
 .form-input {
-  width: 100%;
-  padding: 0.75em 1em;
+  width: var(--width-full);
+  padding: var(--form-input-padding-block) var(--form-input-padding-inline);
   background: var(--color-white-trans-98);
-  border: 1.5px solid var(--color-border-strong);
+  border: var(--border-width-md) solid var(--color-border-strong);
   border-radius: var(--radius-md);
   color: var(--color-text);
   outline: none;
@@ -74,7 +74,7 @@
 
   &:focus {
     border-color: var(--color-green);
-    box-shadow: 0 0 0 3px var(--color-green-trans-8);
+    box-shadow: var(--form-input-focus-shadow);
   }
 
   &:invalid:not(:placeholder-shown) {
@@ -82,11 +82,11 @@
   }
 
   &.form-input--prefixed {
-    padding-left: 1.9em;
+    padding-left: var(--form-input-prefixed-padding);
   }
 
   &.form-input--suffixed {
-    padding-right: 2.8em;
+    padding-right: var(--form-input-suffixed-padding);
   }
 }
 
@@ -95,11 +95,11 @@ label.form-input--inline {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  min-height: 3rem;
-  padding: 0.85rem 1rem;
+  min-height: var(--space-12);
+  padding: var(--form-inline-padding-block) var(--space-4);
   width: auto;
   background: var(--color-white-trans-72);
-  border: 1px solid var(--color-border);
+  border: var(--border-width-sm) solid var(--color-border);
   border-radius: var(--radius-pill);
   color: var(--color-text-muted);
 
@@ -108,7 +108,7 @@ label.form-input--inline {
     border: none;
     outline: none;
     background: transparent;
-    width: 100%;
+    width: var(--width-full);
     box-shadow: none;
   }
 }
@@ -122,7 +122,7 @@ label.form-input--inline {
 
 .form-input-prefix {
   position: absolute;
-  left: 1em;
+  left: var(--form-input-padding-inline);
   color: var(--color-text-muted);
   pointer-events: none;
   user-select: none;
@@ -130,7 +130,7 @@ label.form-input--inline {
 
 .form-input-toggle {
   position: absolute;
-  right: 0.85em;
+  right: var(--form-toggle-offset);
   display: flex;
   align-items: center;
   font-size: var(--text-xs);
@@ -143,10 +143,10 @@ label.form-input--inline {
 
 /* ── Feedback ───────────────────────────────────────────────── */
 .form-feedback {
-  min-height: 0;
+  min-height: var(--space-0);
   border-radius: var(--radius-md);
   transition: all var(--transition-base);
-  border: 1px solid transparent;
+  border: var(--border-width-sm) solid transparent;
 
   &:not(:empty) {
     padding: var(--space-4) var(--space-5);
