@@ -17,7 +17,7 @@ if ($session->getRole() !== 'admin') {
 }
 
 require_once __DIR__ . '/../database/connection.db.php';
-require_once __DIR__ . '/../database/Equipment.class.php';
+require_once __DIR__ . '/../database/equipment.class.php';
 
 $id          = (int)($_POST['id'] ?? 0);
 $name        = trim((string)($_POST['name'] ?? ''));
