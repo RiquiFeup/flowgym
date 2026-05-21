@@ -35,7 +35,7 @@ function drawEquipmentForm(?Equipment $editing, array $rooms, array $assignments
                         <label class="form-label" for="type">Type</label>
                         <select class="form-input" id="type" name="type" required>
                             <?php foreach (['cardio', 'strength', 'flexibility', 'other'] as $t): ?>
-                                <option value="<?= e($t) ?>" <?= ($isEdit && $editing->type === $t) ? 'selected' : '' ?>>
+                                <option value="<?= e($t) ?>" <?= e(($isEdit && $editing->type === $t) ? 'selected' : '') ?>>
                                     <?= e(ucfirst($t)) ?>
                                 </option>
                             <?php endforeach; ?>
@@ -46,7 +46,7 @@ function drawEquipmentForm(?Equipment $editing, array $rooms, array $assignments
                         <label class="form-label" for="status">Status</label>
                         <select class="form-input" id="status" name="status" required>
                             <?php foreach (['available', 'reserved', 'maintenance'] as $s): ?>
-                                <option value="<?= e($s) ?>" <?= ($isEdit && $editing->status === $s) ? 'selected' : '' ?>>
+                                <option value="<?= e($s) ?>" <?= e(($isEdit && $editing->status === $s) ? 'selected' : '') ?>>
                                     <?= e(ucfirst($s)) ?>
                                 </option>
                             <?php endforeach; ?>

@@ -34,7 +34,7 @@ function drawClassTypeForm(?ClassType $editing, string $csrf): void
                         <label class="form-label" for="ct_difficulty">Difficulty</label>
                         <select class="form-input" id="ct_difficulty" name="difficulty_level" required>
                             <?php foreach (['beginner', 'intermediate', 'advanced'] as $diff): ?>
-                                <option value="<?= e($diff) ?>" <?= ($isEdit && $editing->difficulty_level === $diff) ? 'selected' : '' ?>>
+                                <option value="<?= e($diff) ?>" <?= e(($isEdit && $editing->difficulty_level === $diff) ? 'selected' : '') ?>>
                                     <?= e(ucfirst($diff)) ?>
                                 </option>
                             <?php endforeach; ?>
@@ -132,7 +132,7 @@ function drawClassSessionForm(?ClassSession $editing, array $types, array $train
                         <select class="form-input" id="cs_type" name="class_type_id" required>
                             <option value="">-- Select Class --</option>
                             <?php foreach ($types as $t): ?>
-                                <option value="<?= e($t->id) ?>" <?= ($isEdit && $editing->class_type_id === $t->id) ? 'selected' : '' ?>>
+                                <option value="<?= e($t->id) ?>" <?= e(($isEdit && $editing->class_type_id === $t->id) ? 'selected' : '') ?>>
                                     <?= e($t->name) ?>
                                 </option>
                             <?php endforeach; ?>
@@ -144,7 +144,7 @@ function drawClassSessionForm(?ClassSession $editing, array $types, array $train
                         <select class="form-input" id="cs_trainer" name="trainer_id" required>
                             <option value="">-- Select Trainer --</option>
                             <?php foreach ($trainers as $tr): ?>
-                                <option value="<?= e($tr->id) ?>" <?= ($isEdit && $editing->trainer_id === $tr->id) ? 'selected' : '' ?>>
+                                <option value="<?= e($tr->id) ?>" <?= e(($isEdit && $editing->trainer_id === $tr->id) ? 'selected' : '') ?>>
                                     <?= e($tr->name) ?>
                                 </option>
                             <?php endforeach; ?>
@@ -156,7 +156,7 @@ function drawClassSessionForm(?ClassSession $editing, array $types, array $train
                         <select class="form-input" id="cs_room" name="room_id" required>
                             <option value="">-- Select Room --</option>
                             <?php foreach ($rooms as $r): ?>
-                                <option value="<?= e($r->id) ?>" <?= ($isEdit && $editing->room_id === $r->id) ? 'selected' : '' ?>>
+                                <option value="<?= e($r->id) ?>" <?= e(($isEdit && $editing->room_id === $r->id) ? 'selected' : '') ?>>
                                     <?= e($r->name) ?> (Cap: <?= e($r->capacity) ?>)
                                 </option>
                             <?php endforeach; ?>
@@ -185,7 +185,7 @@ function drawClassSessionForm(?ClassSession $editing, array $types, array $train
                         <label class="form-label" for="cs_status">Status</label>
                         <select class="form-input" id="cs_status" name="status" required>
                             <?php foreach (['scheduled', 'ongoing', 'completed', 'cancelled'] as $st): ?>
-                                <option value="<?= e($st) ?>" <?= ($isEdit && $editing->status === $st) ? 'selected' : '' ?>>
+                                <option value="<?= e($st) ?>" <?= e(($isEdit && $editing->status === $st) ? 'selected' : '') ?>>
                                     <?= e(ucfirst($st)) ?>
                                 </option>
                             <?php endforeach; ?>
