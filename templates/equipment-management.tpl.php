@@ -25,43 +25,45 @@ function drawEquipmentForm(?Equipment $editing, array $rooms, array $assignments
                 <?php endif; ?>
 
                 <div class="mgmt-form__fields">
-                    <label class="form-input" for="name">
-                        <span>Name</span>
-                        <input id="name" type="text" name="name" required
+                    <div class="form-group">
+                        <label class="form-label" for="name">Name</label>
+                        <input class="form-input" id="name" type="text" name="name" required
                                value="<?= $isEdit ? htmlspecialchars($editing->name, ENT_QUOTES, 'UTF-8') : '' ?>">
-                    </label>
+                    </div>
 
-                    <label class="form-input" for="type">
-                        <span>Type</span>
-                        <select id="type" name="type" required>
+                    <div class="form-group">
+                        <label class="form-label" for="type">Type</label>
+                        <select class="form-input" id="type" name="type" required>
                             <?php foreach (['cardio', 'strength', 'flexibility', 'other'] as $t): ?>
                                 <option value="<?= $t ?>" <?= ($isEdit && $editing->type === $t) ? 'selected' : '' ?>>
                                     <?= ucfirst($t) ?>
                                 </option>
                             <?php endforeach; ?>
                         </select>
-                    </label>
+                    </div>
 
-                    <label class="form-input" for="status">
-                        <span>Status</span>
-                        <select id="status" name="status" required>
+                    <div class="form-group">
+                        <label class="form-label" for="status">Status</label>
+                        <select class="form-input" id="status" name="status" required>
                             <?php foreach (['available', 'reserved', 'maintenance'] as $s): ?>
                                 <option value="<?= $s ?>" <?= ($isEdit && $editing->status === $s) ? 'selected' : '' ?>>
                                     <?= ucfirst($s) ?>
                                 </option>
                             <?php endforeach; ?>
                         </select>
-                    </label>
+                    </div>
 
-                    <label class="form-input form-input--full" for="description">
-                        <span>Description</span>
-                        <textarea id="description" name="description" rows="2"><?= $isEdit ? htmlspecialchars($editing->description ?? '', ENT_QUOTES, 'UTF-8') : '' ?></textarea>
-                    </label>
+                    <div class="form-group mgmt-form__full">
+                        <label class="form-label" for="description">Description</label>
+                        <textarea class="form-input mgmt-textarea" id="description" name="description"><?= $isEdit ? htmlspecialchars($editing->description ?? '', ENT_QUOTES, 'UTF-8') : '' ?></textarea>
+                    </div>
 
-                    <label class="form-input form-input--full" for="photo">
-                        <span>Photo <?= ($isEdit && $editing->photo) ? '(leave blank to keep current)' : '(optional)' ?></span>
-                        <input id="photo" type="file" name="photo" accept="image/jpeg,image/png,image/webp">
-                    </label>
+                    <div class="form-group mgmt-form__full">
+                        <label class="form-label" for="photo">
+                            Photo <?= ($isEdit && $editing->photo) ? '(leave blank to keep current)' : '(optional)' ?>
+                        </label>
+                        <input class="form-input" id="photo" type="file" name="photo" accept="image/jpeg,image/png,image/webp">
+                    </div>
                 </div>
 
                 <?php if (!empty($rooms)): ?>
@@ -69,12 +71,14 @@ function drawEquipmentForm(?Equipment $editing, array $rooms, array $assignments
                         <legend>Units per Room</legend>
                         <div class="mgmt-rooms-grid">
                             <?php foreach ($rooms as $room): ?>
-                                <label class="form-input form-input--inline" for="qty_<?= $room->id ?>">
-                                    <span><?= htmlspecialchars($room->name, ENT_QUOTES, 'UTF-8') ?></span>
-                                    <input id="qty_<?= $room->id ?>"
+                                <div class="form-group mgmt-room-item">
+                                    <label class="form-label" for="qty_<?= $room->id ?>">
+                                        <?= htmlspecialchars($room->name, ENT_QUOTES, 'UTF-8') ?>
+                                    </label>
+                                    <input class="form-input" id="qty_<?= $room->id ?>"
                                            type="number" name="quantities[<?= $room->id ?>]"
                                            min="0" value="<?= $assignMap[$room->id] ?? 0 ?>">
-                                </label>
+                                </div>
                             <?php endforeach; ?>
                         </div>
                     </fieldset>
@@ -98,7 +102,7 @@ function drawEquipmentTable(array $items, string $csrf): void
     <section class="mgmt-table-section">
         <h2 class="section-title">All Equipment</h2>
         <div class="card card--flush">
-            <table class="table">
+            <table class="table mgmt-table">
                 <thead>
                     <tr>
                         <th scope="col">Name</th>
