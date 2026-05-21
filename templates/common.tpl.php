@@ -18,7 +18,7 @@ function drawHeader(Session $session, string $page = ''): void
         <title>FlowGym</title>
         <link rel="stylesheet" href="../css/style.css">
         <?php if ($safePage !== '' && file_exists(__DIR__ . '/../css/pages/' . $safePage . '.css')) { ?>
-            <link rel="stylesheet" href="../css/pages/<?= htmlspecialchars($safePage, ENT_QUOTES, 'UTF-8') ?>.css">
+            <link rel="stylesheet" href="../css/pages/<?= e($safePage) ?>.css">
         <?php } ?>
         <?php if (file_exists(__DIR__ . '/../js/main.js')) { ?>
             <script src="../js/main.js" defer></script>
@@ -57,8 +57,8 @@ function drawHeader(Session $session, string $page = ''): void
 
         <section id="messages">
             <?php foreach ($session->getMessages() as $message) { ?>
-                <article class="message message--<?= htmlspecialchars((string)$message['type'], ENT_QUOTES, 'UTF-8') ?>">
-                    <?= htmlspecialchars((string)$message['text'], ENT_QUOTES, 'UTF-8') ?>
+                <article class="message message--<?= e($message['type']) ?>">
+                    <?= e($message['text']) ?>
                 </article>
             <?php } ?>
         </section>
@@ -116,12 +116,12 @@ function drawUserProfileButton(Session $session): void
         : '../assets/profile-avatar.png';
 ?>
     <a href="../pages/edit-profile.php" class="avatar avatar--sm">
-        <img src="<?= htmlspecialchars($photo, ENT_QUOTES, 'UTF-8') ?>" alt="Profile avatar">
+        <img src="<?= e($photo) ?>" alt="Profile avatar">
     </a>
     <form action="../actions/action_logout.php" method="post" class="logout-form">
-        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($session->getCsrf(), ENT_QUOTES, 'UTF-8') ?>">
+        <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>">
         <a href="../pages/profile.php" class="avatar avatar--sm" aria-label="View profile">
-            <img src="<?= htmlspecialchars($photo, ENT_QUOTES, 'UTF-8') ?>" alt="Profile avatar">
+            <img src="<?= e($photo) ?>" alt="Profile avatar">
         </a>
         <button type="submit" class="btn secondary small">Logout</button>
     </form>

@@ -12,7 +12,7 @@ function drawLoginForm(Session $session): void
             </header>
 
             <form class="form" action="../actions/action_login.php" method="post">
-                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($session->getCsrf(), ENT_QUOTES, 'UTF-8') ?>">
+                <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>">
 
                 <fieldset class="form-fieldset">
                     <legend class="form-legend">Account credentials</legend>
@@ -70,7 +70,7 @@ function drawLoginForm(Session $session): void
             </header>
 
             <form class="form" action="../actions/action_register.php" method="post">
-                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($session->getCsrf(), ENT_QUOTES, 'UTF-8') ?>">
+                <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>">
 
                 <fieldset class="form-fieldset">
                     <legend class="form-legend">Profile details</legend>

@@ -14,11 +14,11 @@ function drawAdminHeader(Session $session, string $section = '', string $pageTit
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="FlowGym Admin Panel">
-    <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?> · FlowGym Admin</title>
+    <title><?= e($pageTitle) ?> · FlowGym Admin</title>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/admin.css">
     <?php if ($safeSection !== '' && file_exists(__DIR__ . '/../css/pages/' . $safeSection . '.css')): ?>
-        <link rel="stylesheet" href="../css/pages/<?= htmlspecialchars($safeSection, ENT_QUOTES, 'UTF-8') ?>.css">
+        <link rel="stylesheet" href="../css/pages/<?= e($safeSection) ?>.css">
     <?php endif; ?>
 </head>
 <body class="admin-body">
@@ -110,13 +110,13 @@ function drawAdminHeader(Session $session, string $section = '', string $pageTit
                 : '../assets/profile-avatar.png';
             ?>
             <a href="../pages/edit-profile.php" class="admin-sidebar__user">
-                <img src="<?= htmlspecialchars($photo, ENT_QUOTES, 'UTF-8') ?>"
+                <img src="<?= e($photo) ?>"
                      alt="Profile"
                      class="admin-sidebar__avatar">
-                <span class="admin-sidebar__username"><?= htmlspecialchars($session->getName(), ENT_QUOTES, 'UTF-8') ?></span>
+                <span class="admin-sidebar__username"><?= e($session->getName()) ?></span>
             </a>
             <form action="../actions/action_logout.php" method="post">
-                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($session->getCsrf(), ENT_QUOTES, 'UTF-8') ?>">
+                <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>">
                 <button type="submit" class="admin-sidebar__logout">Log out</button>
             </form>
         </footer>
@@ -124,14 +124,14 @@ function drawAdminHeader(Session $session, string $section = '', string $pageTit
 
     <div class="admin-main">
         <header class="admin-topbar">
-            <h1 class="admin-topbar__title"><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></h1>
+            <h1 class="admin-topbar__title"><?= e($pageTitle) ?></h1>
             <a href="../pages/home.php" class="btn small outline dark">← Back to site</a>
         </header>
 
         <?php foreach ($session->getMessages() as $message): ?>
             <div class="admin-messages">
-                <article class="message message--<?= htmlspecialchars((string)$message['type'], ENT_QUOTES, 'UTF-8') ?>">
-                    <?= htmlspecialchars((string)$message['text'], ENT_QUOTES, 'UTF-8') ?>
+                <article class="message message--<?= e($message['type']) ?>">
+                    <?= e($message['text']) ?>
                 </article>
             </div>
         <?php endforeach; ?>
