@@ -1,12 +1,15 @@
 main.booking-page { overflow: clip; }
 
-.booking-page .container { max-width: 1500px; }
+.booking-page .container { max-width: var(--booking-container-max-width); }
 
 
 /* ── Selection strip ──────────────────────────────────────── */
 .selection-strip {
   display: grid;
-  grid-template-columns: minmax(18rem, 1.1fr) minmax(18rem, 1.25fr) minmax(22rem, 1.4fr);
+  grid-template-columns:
+    minmax(var(--booking-selection-min-width), var(--booking-selection-class-track))
+    minmax(var(--booking-selection-min-width), var(--booking-selection-meta-track))
+    minmax(var(--booking-selection-coach-min-width), var(--booking-selection-coach-track));
   overflow: hidden;
   border-radius: var(--radius-2xl);
 }
@@ -29,17 +32,17 @@ main.booking-page { overflow: clip; }
 
 .selection-strip__class h2,
 .selection-strip__class h3 {
-  font-size: clamp(1.75rem, 2.5vw, 2.75rem);
-  line-height: 0.95;
-  letter-spacing: -0.04em;
+  font-size: var(--booking-selection-title-text);
+  line-height: var(--line-height-display-xl);
+  letter-spacing: var(--letter-spacing-display-md);
   color: var(--color-on-primary);
 }
 
 .selection-strip__class p {
-  max-width: 21rem;
-  margin: var(--space-6) 0 0;
+  max-width: var(--booking-selection-copy-max-width);
+  margin: var(--space-6) var(--space-0) var(--space-0);
   color: var(--color-white-trans-68);
-  line-height: 1.7;
+  line-height: var(--line-height-copy);
 }
 
 .selection-strip__meta {
@@ -70,16 +73,16 @@ main.booking-page { overflow: clip; }
 /* ── Coach panel ─────────────────────────────────────────────── */
 .coach-panel {
   display: grid;
-  grid-template-columns: 6.8rem 1fr;
+  grid-template-columns: var(--booking-coach-image-size) var(--grid-fluid-track);
   gap: var(--space-6);
   align-items: center;
 }
 
 .coach-panel__image {
-  width: 6.8rem;
-  height: 6.8rem;
+  width: var(--booking-coach-image-size);
+  height: var(--booking-coach-image-size);
   object-fit: cover;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: var(--border-thick);
 }
 
@@ -92,8 +95,8 @@ main.booking-page { overflow: clip; }
 }
 
 .coach-panel__header h4 {
-  font-size: clamp(1.7rem, 2vw, 2.5rem);
-  line-height: 1;
+  font-size: var(--booking-coach-title-text);
+  line-height: var(--line-height-none);
   color: var(--color-dark);
 }
 
@@ -105,10 +108,10 @@ main.booking-page { overflow: clip; }
 }
 
 .coach-panel p {
-  max-width: 28rem;
-  margin: 0;
+  max-width: var(--booking-coach-copy-max-width);
+  margin: var(--space-0);
   color: var(--color-text-muted);
-  line-height: 1.7;
+  line-height: var(--line-height-copy);
 }
 
 /* ── Large tablet / smaller desktop ─────────────── */
@@ -126,9 +129,9 @@ main.booking-page { overflow: clip; }
   .booking-filter--search { grid-column: 1 / -1; }
 
   .schedule-shell { overflow-x: auto; }
-  .schedule-table { min-width: 82rem; }
+  .schedule-table { min-width: var(--booking-schedule-table-min-width); }
 
-  .selection-strip { grid-template-columns: 1fr; }
+  .selection-strip { grid-template-columns: var(--grid-fluid-track); }
 
   .selection-strip__meta,
   .selection-strip__coach {
@@ -147,10 +150,10 @@ main.booking-page { overflow: clip; }
   .booking-hero__stats {
     flex-direction: column;
     align-items: stretch;
-    width: 100%;
+    width: var(--width-full);
   }
 
-  .filters-bar { grid-template-columns: 1fr; }
+  .filters-bar { grid-template-columns: var(--grid-fluid-track); }
 
   .selection-strip__meta {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -162,7 +165,7 @@ main.booking-page { overflow: clip; }
     padding: var(--space-6);
   }
 
-  .coach-panel { grid-template-columns: 1fr; }
+  .coach-panel { grid-template-columns: var(--grid-fluid-track); }
 }
 
 /* ── Small phone ──────────────────────────────────── */
@@ -174,7 +177,7 @@ main.booking-page { overflow: clip; }
   }
 
   .selection-strip__meta {
-    grid-template-columns: 1fr;
+    grid-template-columns: var(--grid-fluid-track);
   }
 
   .filters-bar {
@@ -182,4 +185,3 @@ main.booking-page { overflow: clip; }
     border-radius: var(--radius-lg);
   }
 }
-
