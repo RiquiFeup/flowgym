@@ -256,25 +256,17 @@ function drawClassSessionTable(array $sessions, string $csrf): void
 <?php
 }
 
-function drawClassSchedule(array $sessions): void
+function drawClassSchedule(array $groupedSessions): void
 {
-    // A simplified visual representation of the schedule.
-    // Instead of a complex matrix, we group sessions by Date.
-    $grouped = [];
-    foreach ($sessions as $s) {
-        $date = date('Y-m-d', strtotime($s->start_time));
-        $grouped[$date][] = $s;
-    }
-    ksort($grouped);
 ?>
     <section class="mgmt-table-section mt-12">
         <h2 class="section-title">Schedule Overview</h2>
         
-        <?php if (empty($grouped)): ?>
+        <?php if (empty($groupedSessions)): ?>
             <p class="text-muted">No upcoming sessions.</p>
         <?php else: ?>
             <div class="schedule-overview">
-                <?php foreach ($grouped as $date => $daySessions): ?>
+                <?php foreach ($groupedSessions as $date => $daySessions): ?>
                     <section class="card schedule-day-card">
                         <header class="card__header schedule-day-header">
                             <h3 class="schedule-day-title"><?= e(date('l, F jS', strtotime($date))) ?></h3>
