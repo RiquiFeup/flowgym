@@ -35,6 +35,14 @@
 
   --color-equipment-flexibility:      #2e8b8b;
   --color-equipment-flexibility-text: #1a5252;
+  --color-equipment-cardio-bg: color-mix(in srgb, var(--color-gold-accent) 14%, transparent);
+  --color-equipment-cardio-text: color-mix(in srgb, var(--color-gold-accent) 85%, var(--color-dark));
+  --color-equipment-cardio-border: color-mix(in srgb, var(--color-gold-accent) 28%, transparent);
+  --color-equipment-flexibility-bg: color-mix(in srgb, var(--color-equipment-flexibility) 12%, transparent);
+  --color-equipment-flexibility-border: color-mix(in srgb, var(--color-equipment-flexibility) 22%, transparent);
+  --color-equipment-reserved-bg: color-mix(in srgb, var(--color-gold-accent) 10%, transparent);
+  --color-equipment-reserved-text: color-mix(in srgb, var(--color-gold-accent) 80%, var(--color-dark));
+  --color-equipment-reserved-border: color-mix(in srgb, var(--color-gold-accent) 22%, transparent);
 
   --gradient-footer:       linear-gradient(180deg, #101814, #09100d 72%);
   --gradient-plan-dark:    linear-gradient(180deg, #16211b 0%, #0d1511 100%);
@@ -281,6 +289,15 @@
   --mgmt-textarea-height: 88px;
   --mgmt-textarea-min-height: 60px;
   --mgmt-room-grid-min-width: 10rem;
+  --equipment-layout-map-width: 460px;
+  --equipment-layout-map-tablet-width: 380px;
+  --equipment-map-max-width: 480px;
+  --equipment-map-aspect-ratio: 360 / 230;
+  --equipment-toggle-size: 1.5rem;
+  --equipment-toggle-transition: 0.2s;
+  --equipment-toggle-rotation: 45deg;
+  --equipment-badge-padding-block: 0.15em;
+  --equipment-badge-padding-inline: 0.6em;
 
   --stat-box-gap: 0.35rem;
   --stat-value-text: clamp(2rem, 3.4vw, 3.25rem);
