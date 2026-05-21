@@ -121,7 +121,9 @@
 
   --border-thin:     1px solid var(--color-border);
   --border-thick:    2px solid var(--color-border-strong);
+  --border-light:    1px solid var(--color-white-trans-8);
   --border-width-md: 1.5px;
+  --border-width-sm: 1px;
 
   --shadow-sm:      0 8px 24px color-mix(in srgb, var(--color-dark) 6%, transparent);
   --shadow-md:      0 18px 40px color-mix(in srgb, var(--color-dark) 10%, transparent);
@@ -162,6 +164,7 @@
   --grid-sidebar-width: 380px;
 
   --motion-raise-sm: -2px;
+  --motion-raise-xs: -1px;
 
   --scale-pressed: 0.97;
 
@@ -169,9 +172,34 @@
 
   --width-full: 100%;
 
+  --navbar-max-width: 78rem;
+  --blur-glass: 12px;
+
+  --avatar-sm-size: 2.8rem;
+  --avatar-lg-size: 120px;
+  --avatar-lg-ring-width: 4px;
+
+  --nav-toggle-gap: 5px;
+  --nav-toggle-size: 2.4rem;
+  --nav-toggle-padding: 0.3rem;
+  --nav-toggle-bar-height: 2px;
+  --nav-toggle-bar-offset: 7px;
+
+  --message-max-width: 350px;
+  --message-max-height: 80px;
+  --message-slide-distance: 120%;
+
+  --page-hero-min-height: 14rem;
+  --gradient-page-hero-panel: linear-gradient(90deg, var(--color-surface) 0%, var(--color-surface-hover) 35%, var(--color-green-dark) 100%);
+
+  --filter-control-min-width: 10rem;
+  --filters-shadow: 0 14px 34px rgba(6, 22, 17, 0.07);
+
   --nav-height:      72px;
   --container-width: 1280px;
   --container-pad:   var(--space-8);
+
+  --breakpoint-nav: 960px;
 
   --transition-fast: 150ms ease;
   --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
