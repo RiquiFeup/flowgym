@@ -5,7 +5,7 @@ declare(strict_types=1);
 require_once(__DIR__ . '/../utils/session.php');
 require_once(__DIR__ . '/../database/connection.db.php');
 require_once(__DIR__ . '/../database/classtype.class.php');
-require_once(__DIR__ . '/../database/ClassSession.class.php');
+require_once(__DIR__ . '/../database/classsession.class.php');
 require_once(__DIR__ . '/../database/room.class.php');
 require_once(__DIR__ . '/../database/trainer.class.php');
 require_once(__DIR__ . '/../templates/admin.tpl.php');
