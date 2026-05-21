@@ -4,6 +4,11 @@ declare(strict_types=1);
 require_once(__DIR__ . '/../utils/session.php');
 $session = new Session();
 
+require_once __DIR__ . '/../database/connection.db.php';
+require_once __DIR__ . '/../database/Equipment.class.php';
+require_once __DIR__ . '/../database/Room.class.php';
+require_once __DIR__ . '/../templates/admin.tpl.php';
+require_once __DIR__ . '/../templates/equipment-management.tpl.php';
 if ($session->getRole() !== 'admin') {
     $session->addMessage('error', 'Access denied.');
     header('Location: ../pages/home.php');

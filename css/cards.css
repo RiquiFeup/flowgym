@@ -150,3 +150,64 @@
   line-height: 1.3;
   color: var(--color-text-muted);
 }
+
+/* ── Schedule Overview Cards ──────────────────────────────── */
+.schedule-day-card {
+  margin-bottom: var(--space-6);
+  padding: 0;
+  overflow: hidden;
+}
+
+.schedule-day-header {
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--color-gray-800);
+  background: var(--color-gray-900);
+  margin-bottom: 0;
+}
+
+.schedule-day-title {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.schedule-day-body {
+  padding: var(--space-4) var(--space-6);
+}
+
+.schedule-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+
+.schedule-item {
+  background: var(--color-gray-800);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-gray-700);
+}
+
+.schedule-item__time {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--color-primary);
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+}
+
+.schedule-item__name {
+  display: block;
+  font-size: var(--text-md);
+  margin-bottom: var(--space-1);
+}
+
+.schedule-item__details {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: var(--color-gray-400);
+  font-size: var(--text-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}

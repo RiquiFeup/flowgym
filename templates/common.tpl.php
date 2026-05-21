@@ -121,5 +121,12 @@ function drawUserProfileButton(Session $session): void
     <a href="../pages/edit-profile.php" class="avatar avatar--sm">
         <img src="<?= htmlspecialchars($photo, ENT_QUOTES, 'UTF-8') ?>" alt="Profile avatar">
     </a>
+    <form action="../actions/action_logout.php" method="post" class="logout-form">
+        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($session->getCsrf(), ENT_QUOTES, 'UTF-8') ?>">
+        <a href="../pages/profile.php" class="avatar avatar--sm" aria-label="View profile">
+            <img src="<?= htmlspecialchars($photo, ENT_QUOTES, 'UTF-8') ?>" alt="Profile avatar">
+        </a>
+        <button type="submit" class="btn secondary small">Logout</button>
+    </form>
 <?php
 }

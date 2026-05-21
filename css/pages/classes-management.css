@@ -1,0 +1,72 @@
+/* ── Classes Management Specifics ────────────────────────────── */
+
+.mgmt-form-section--spaced,
+.mgmt-table-section--spaced {
+  margin-top: var(--space-12);
+}
+
+.schedule-overview {
+  display: flex;
+  flex-direction: column;
+}
+
+.schedule-day-card {
+  margin-bottom: var(--space-6);
+}
+
+.schedule-day-card__header {
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--color-gray-800);
+  background: var(--color-gray-900);
+}
+
+.schedule-day-card__title {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.schedule-day-card__body {
+  padding: var(--space-4) var(--space-6);
+}
+
+.schedule-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+
+.class-card--schedule {
+  background: var(--color-gray-800);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-gray-700);
+  display: flex;
+  flex-direction: column;
+}
+
+.class-card__time {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--color-primary);
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+}
+
+.class-card__title {
+  display: block;
+  font-size: var(--text-md);
+  margin-bottom: var(--space-1);
+}
+
+.class-card__details {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: var(--color-gray-400);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
+
+.class-card__details li {
+  display: block;
+}

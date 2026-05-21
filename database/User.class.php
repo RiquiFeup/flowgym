@@ -21,7 +21,7 @@ class UserProfile
     public ?string $plan_access_level;
     public ?string $subscription_end_date;
     public ?string $subscription_status;
-    public int $classes_attended;
+    public int $classes_attended; 
     public int $active_bookings;
     public int $reviews_left;
 
