@@ -12,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !$session->isLoggedIn()) {
     exit;
 }
 
-if (!hash_equals($session->getCsrf(), $_POST['csrf_token'] ?? '')) {
+if (!$session->validateCsrf($_POST['csrf_token'] ?? '')) {
     $session->addMessage('error', 'Invalid request. Please try again.');
     header('Location: ../pages/edit-profile.php');
     exit;
@@ -63,7 +63,7 @@ if ($newPassword !== '' || $confirmPassword !== '') {
         exit;
     }
 
-    $passwordHash = password_hash($newPassword, PASSWORD_DEFAULT);
+    $passwordHash = password_hash($newPassword, PASSWORD_BCRYPT);
 }
 
 $photo = saveProfilePhoto($userId);
