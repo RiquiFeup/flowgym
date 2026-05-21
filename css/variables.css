@@ -134,6 +134,7 @@
   --shadow-surface: var(--shadow-sm);
 
   --font-weight-regular:  400;
+  --font-weight-medium:   500;
   --font-weight-semibold: 600;
   --font-weight-bold:     700;
 
@@ -190,9 +191,14 @@
 
   --size-full: 100%;
   --width-full: var(--size-full);
+  --viewport-height-full: 100vh;
+  --flex-fill: 1;
+  --flex-fixed: 0;
 
   --z-card-overlay: 1;
   --z-badge-overlay: 2;
+  --z-admin-sidebar: 100;
+  --z-admin-topbar: 50;
 
   --navbar-max-width: 78rem;
   --blur-glass: 12px;
@@ -279,6 +285,24 @@
     color-mix(in srgb, var(--color-surface-hover) 78%, transparent),
     color-mix(in srgb, var(--color-surface) 45%, transparent)
   );
+
+  --admin-sidebar-width: 240px;
+  --admin-sidebar-border: var(--border-width-sm) solid color-mix(in srgb, white 10%, transparent);
+  --admin-brand-hover-opacity: 0.85;
+  --admin-role-letter-spacing: 0.1em;
+  --admin-nav-gap: 2px;
+  --admin-nav-border-width: 3px;
+  --admin-nav-hover-bg: color-mix(in srgb, white 8%, transparent);
+  --admin-nav-active-bg: color-mix(in srgb, var(--color-gold-accent) 15%, transparent);
+  --admin-disabled-opacity: 0.45;
+  --admin-nav-icon-size: 18px;
+  --admin-soon-text: 0.65rem;
+  --admin-soon-letter-spacing: 0.07em;
+  --admin-soon-padding-block: 0.15em;
+  --admin-soon-padding-inline: 0.6em;
+  --admin-user-hover-bg: color-mix(in srgb, white 6%, transparent);
+  --admin-avatar-size: 32px;
+  --admin-avatar-border: 2px solid color-mix(in srgb, white 18%, transparent);
 
   --nav-height:      72px;
   --container-width: 1280px;
