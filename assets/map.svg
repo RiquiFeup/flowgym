@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 360 230" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .room {
+      fill: rgba(31, 77, 58, 0.12);
+      stroke: #173729;
+      stroke-width: 1;
+      cursor: default;
+      transition: fill 0.18s;
+    }
+    .room:hover         { fill: rgba(31, 77, 58, 0.20); }
+    .room--main         { fill: rgba(31, 77, 58, 0.20); }
+    .room--main:hover   { fill: rgba(31, 77, 58, 0.32); }
+    .room--upper        { fill: rgba(182, 138, 57, 0.12); stroke: rgba(182, 138, 57, 0.60); }
+    .room--upper:hover  { fill: rgba(182, 138, 57, 0.20); }
+
+    .entry {
+      fill: rgba(12, 21, 17, 0.08);
+      stroke: rgba(18, 32, 25, 0.09);
+      stroke-width: 1;
+      stroke-dasharray: 4 3;
+    }
+
+    .label, .sublabel, .cap, .entry-label {
+      pointer-events: none;
+      text-anchor: middle;
+      font-family: 'Inter', sans-serif;
+    }
+    .label       { font-size: 12px; font-weight: 700; fill: #0c1511; }
+    .sublabel    { font-size: 9px;  fill: #56665d; }
+    .cap         { font-size: 9px;  font-weight: 600; fill: #173729; }
+    .entry-label { font-size: 10px; fill: #56665d; }
+  </style>
+
+  <rect class="room" x="4" y="4" width="96" height="130"/>
+  <text class="label"   x="52" y="58">Studio A</text>
+  <text class="sublabel" x="52" y="74">East wing · GF</text>
+  <text class="cap"     x="52" y="90">cap. 20</text>
+
+  <rect class="room room--main" x="104" y="4" width="252" height="130"/>
+  <text class="label"   x="230" y="58">Main Gym Floor</text>
+  <text class="sublabel" x="230" y="74">Centre · Ground Floor</text>
+  <text class="cap"     x="230" y="90">cap. 40</text>
+
+  <rect class="room" x="4" y="138" width="96" height="88"/>
+  <text class="label"   x="52" y="176">Studio B</text>
+  <text class="sublabel" x="52" y="192">West wing · GF</text>
+  <text class="cap"     x="52" y="208">cap. 15</text>
+
+  <rect class="room room--upper" x="104" y="138" width="134" height="88"/>
+  <text class="label"   x="171" y="176">Cycling Studio</text>
+  <text class="sublabel" x="171" y="192">1st Floor</text>
+  <text class="cap"     x="171" y="208">cap. 18</text>
+
+  <rect class="entry" x="242" y="138" width="114" height="88"/>
+  <text class="entry-label" x="299" y="178">Entry /</text>
+  <text class="entry-label" x="299" y="196">Reception</text>
+</svg>

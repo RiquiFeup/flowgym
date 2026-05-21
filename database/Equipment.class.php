@@ -30,6 +30,56 @@ class Equipment
         $this->total_quantity = $total_quantity;
     }
 
+    public static function getAllWithRooms(PDO $db): array
+    {
+        $stmt = $db->prepare('
+            SELECT e.id, e.name, e.type, e.description, e.photo, e.status,
+                   COALESCE(SUM(re.quantity), 0) AS total_quantity
+            FROM equipment e
+            LEFT JOIN room_equipment re ON re.equipment_id = e.id
+            GROUP BY e.id
+            ORDER BY e.type, e.name
+        ');
+        $stmt->execute();
+
+        $entries = [];
+        while ($row = $stmt->fetch()) {
+            $entries[(int)$row['id']] = [
+                'item'  => new Equipment(
+                    (int)$row['id'],
+                    $row['name'],
+                    $row['type'],
+                    $row['description'],
+                    $row['photo'],
+                    $row['status'],
+                    (int)$row['total_quantity']
+                ),
+                'rooms' => [],
+            ];
+        }
+
+        $stmt2 = $db->prepare('
+            SELECT re.equipment_id, r.name AS room_name, re.quantity
+            FROM room_equipment re
+            JOIN rooms r ON r.id = re.room_id
+            WHERE re.quantity > 0
+            ORDER BY re.equipment_id, r.name
+        ');
+        $stmt2->execute();
+
+        while ($row = $stmt2->fetch()) {
+            $id = (int)$row['equipment_id'];
+            if (isset($entries[$id])) {
+                $entries[$id]['rooms'][] = [
+                    'name'     => $row['room_name'],
+                    'quantity' => (int)$row['quantity'],
+                ];
+            }
+        }
+
+        return array_values($entries);
+    }
+
     public static function getAll(PDO $db): array
     {
         $stmt = $db->prepare('

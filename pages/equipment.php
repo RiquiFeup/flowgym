@@ -10,9 +10,9 @@ require_once(__DIR__ . '/../templates/common.tpl.php');
 require_once(__DIR__ . '/../templates/equipment.tpl.php');
 
 $db    = getDatabaseConnection();
-$items = Equipment::getAll($db);
+$items = Equipment::getAllWithRooms($db);
 
 drawHeader($session, 'equipment');
 drawEquipmentHero();
-drawEquipmentGrid($items);
+drawEquipmentLayout($items);
 drawFooter();

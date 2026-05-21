@@ -46,13 +46,6 @@ function drawHeader(Session $session, string $page = ''): void
                     <li><a href="../pages/trainers.php">Trainers</a></li>
                     <li><a href="../pages/plans.php">Plans</a></li>
                     <li><a href="#contact">Contact</a></li>
-                    <?php if ($session->isLoggedIn()) { ?>
-                        <li>
-                            <a href="../pages/profile.php">
-                                <?= htmlspecialchars($session->getName(), ENT_QUOTES, 'UTF-8') ?>
-                            </a>
-                        </li>
-                    <?php } ?>
                 </ul>
 
                 <?php
