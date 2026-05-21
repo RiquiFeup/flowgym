@@ -191,6 +191,8 @@
   --scale-hover-image: 1.04;
 
   --opacity-muted: 0.74;
+  --opacity-hidden: 0;
+  --opacity-visible: 1;
 
   --size-full: 100%;
   --width-full: var(--size-full);
@@ -207,8 +209,11 @@
   --blur-glass: 12px;
 
   --avatar-sm-size: 2.8rem;
+  --avatar-md-size: 96px;
   --avatar-lg-size: 120px;
   --avatar-lg-ring-width: 4px;
+  --avatar-hover-opacity: 0.7;
+  --avatar-editor-overlay-bg: color-mix(in srgb, var(--color-dark) 50%, transparent);
 
   --nav-toggle-gap: 5px;
   --nav-toggle-size: 2.4rem;
@@ -295,6 +300,7 @@
   --profile-bio-max-width: 32rem;
   --profile-bio-line-height: 1.55;
   --profile-bio-opacity: 0.82;
+  --profile-separator-opacity: 0.4;
   --profile-stat-min-width: 7rem;
   --profile-stat-label-text: 0.65rem;
 
