@@ -76,7 +76,7 @@ class Plan
     public static function getPlan(PDO $db, int $id): ?Plan
     {
         $stmt = $db->prepare('SELECT id, name, description, price, access_level, duration_months FROM membership_plans WHERE id = ?');
-        $stmt->execute([$id]);
+        $stmt->execute(array($id));
 
         $plan = $stmt->fetch();
         if (!$plan) {
