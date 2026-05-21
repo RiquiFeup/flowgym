@@ -285,6 +285,16 @@
   --stat-dark-min-height: 5.25rem;
   --stat-dark-blur: 10px;
   --stat-flex-fill: 1;
+  --profile-hero-avatar-size: 10rem;
+  --profile-hero-avatar-tablet-size: 8rem;
+  --profile-hero-avatar-mobile-size: 6rem;
+  --profile-hero-aside-width: 22rem;
+  --profile-hero-max-width: 76rem;
+  --profile-hero-tablet-max-width: 64rem;
+  --profile-title-max-width: 30rem;
+  --profile-bio-max-width: 32rem;
+  --profile-bio-line-height: 1.55;
+  --profile-bio-opacity: 0.82;
   --profile-stat-min-width: 7rem;
   --profile-stat-label-text: 0.65rem;
 
