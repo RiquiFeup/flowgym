@@ -12,23 +12,23 @@
 
 .plan-tier__name {
   font-size: var(--text-xl);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   color: var(--color-dark);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
 }
 
 .plan-tier__renewal {
   font-size: var(--text-sm);
   color: var(--color-text-muted);
   margin-top: var(--space-1);
-  line-height: 1.4;
+  line-height: var(--line-height-compact);
 }
 
 .plan-perks {
   display: flex;
   flex-direction: column;
-  margin: 0 var(--space-6) var(--space-6);
+  margin: var(--space-0) var(--space-6) var(--space-6);
   list-style: none;
 }
 
@@ -38,16 +38,16 @@
   justify-content: space-between;
   font-size: var(--text-sm);
   color: var(--color-text);
-  padding: var(--space-3) 0;
+  padding: var(--space-3) var(--space-0);
   border-bottom: var(--border-thin);
 }
 
-.plan-perk:first-child { padding-top: 0; }
-.plan-perk:last-child  { padding-bottom: 0; border-bottom: none; }
+.plan-perk:first-child { padding-top: var(--space-0); }
+.plan-perk:last-child  { padding-bottom: var(--space-0); border-bottom: none; }
 
 .plan-perk__yes {
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   color: var(--color-green-dark);
 }
 
@@ -59,20 +59,18 @@
   justify-content: flex-end;
   padding: var(--space-12) var(--space-10);
   gap: var(--space-6);
-  min-height: 32rem;
+  min-height: var(--plan-card-min-height);
 }
 
 .plan-card::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: var(--space-0);
   pointer-events: none;
 }
 
 .plan-card--yearly {
-  background:
-    radial-gradient(circle at top left, var(--color-primary-trans-20), transparent 36%),
-    var(--gradient-plan-dark);
+  background: var(--plan-card-yearly-bg);
   color: var(--color-on-primary);
   border-top-left-radius: var(--radius-2xl);
   border-bottom-left-radius: var(--radius-2xl);
@@ -81,9 +79,7 @@
 .plan-card--yearly::before { background: var(--color-white-trans-4); }
 
 .plan-card--monthly {
-  background:
-    radial-gradient(circle at bottom right, var(--color-primary-trans-12), transparent 28%),
-    var(--gradient-plan-light);
+  background: var(--plan-card-monthly-bg);
   color: var(--color-dark);
   border-top-right-radius: var(--radius-2xl);
   border-bottom-right-radius: var(--radius-2xl);
@@ -93,18 +89,18 @@
 
 .plan-card__label {
   font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-badge);
   text-transform: uppercase;
-  line-height: 1.5;
+  line-height: var(--line-height-base);
   color: inherit;
 }
 
 .plan-card__label span {
   display: block;
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   font-size: var(--text-xs);
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-plan-meta);
 }
 
 .plan-card__price {
@@ -117,8 +113,8 @@
 .plan-card__price strong {
   font-family: var(--font-display);
   font-size: var(--text-price);
-  font-weight: 700;
-  line-height: 1;
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-none);
   color: inherit;
 }
 
