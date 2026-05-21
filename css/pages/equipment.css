@@ -1,83 +1,214 @@
-/* ── Equipment section spacing ──────────────────────── */
-.equipment-section { padding-top: var(--space-8); }
+/* ── Page layout: map + list ─────────────────────────────── */
+.equipment-layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: var(--space-10);
+  align-items: start;
+  padding-block: var(--space-16);
+}
 
-/* ── Equipment card ─────────────────────────────────── */
-.equipment-card {
+/* ── Map panel ───────────────────────────────────────────── */
+.equipment-map {
+  position: sticky;
+  top: calc(var(--nav-height) + var(--space-6));
+  padding: var(--space-8);
+}
+
+.equipment-map__title {
+  margin-bottom: var(--space-6);
+}
+
+.gym-map {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* SVG room shapes */
+.gym-map__room {
+  fill: var(--color-green-trans-12);
+  stroke: var(--color-green-dark);
+  stroke-width: 1.5;
+  transition: fill 0.18s;
+  cursor: default;
+}
+
+.gym-map__room:hover          { fill: var(--color-green-light); }
+.gym-map__room--main          { fill: color-mix(in srgb, var(--color-green) 18%, transparent); }
+.gym-map__room--main:hover    { fill: color-mix(in srgb, var(--color-green) 32%, transparent); }
+.gym-map__room--upper         { fill: color-mix(in srgb, #2980b9 10%, transparent); stroke: #1a5276; }
+.gym-map__room--upper:hover   { fill: color-mix(in srgb, #2980b9 22%, transparent); }
+
+.gym-map__entry {
+  fill: var(--color-dark-trans-8);
+  stroke: var(--color-border);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
+/* SVG text */
+.gym-map__label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--color-dark);
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.gym-map__sublabel {
+  font-family: var(--font-body);
+  font-size: 10px;
+  fill: var(--color-text-muted);
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.gym-map__cap {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  fill: var(--color-green-dark);
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.gym-map__entry-label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  fill: var(--color-text-muted);
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.equipment-map__note {
+  margin-top: var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* ── Equipment list ──────────────────────────────────────── */
+.equipment-list__title {
+  margin-bottom: var(--space-6);
+}
+
+/* ── Accordion item (details/summary) ────────────────────── */
+.equipment-item {
   padding: 0;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
+  margin-bottom: var(--space-3);
 }
 
-.equipment-card__visual {
-  height: 9rem;
-  flex-shrink: 0;
-}
-
-.equipment-card__visual--cardio     { background: linear-gradient(135deg, #b03a2e, #e74c3c); }
-.equipment-card__visual--strength   { background: linear-gradient(135deg, var(--color-green-dark), var(--color-green)); }
-.equipment-card__visual--flexibility { background: linear-gradient(135deg, #1a5276, #2980b9); }
-.equipment-card__visual--other      { background: linear-gradient(135deg, #424242, #616161); }
-
-.equipment-card__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.equipment-card__body {
-  padding: var(--space-6);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  flex: 1;
-}
-
-.equipment-card__header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
-.equipment-card__name {
-  font-size: var(--text-lg);
-  font-weight: 700;
-  color: var(--color-dark);
-  line-height: 1.3;
-}
-
-.equipment-card__desc {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  line-height: 1.65;
-  flex: 1;
-}
-
-.equipment-card__footer {
+.equipment-item__head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.equipment-item__head::-webkit-details-marker { display: none; }
+
+.equipment-item__info {
+  display: flex;
+  align-items: center;
   gap: var(--space-3);
-  padding-top: var(--space-3);
-  border-top: var(--border-thin);
-  margin-top: auto;
+  flex: 1;
+  min-width: 0;
 }
 
-.equipment-card__qty {
-  font-size: var(--text-sm);
+.equipment-item__name {
+  font-size: var(--text-base);
   font-weight: 600;
-  color: var(--color-text-muted);
+  color: var(--color-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* ── Type badge tints ───────────────────────────────── */
+.equipment-item__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.equipment-item__qty {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.equipment-item__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: var(--text-lg);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--color-text-muted);
+  border: var(--border-thin);
+  border-radius: var(--radius-pill);
+  transition: transform 0.2s, color 0.2s;
+  flex-shrink: 0;
+}
+
+details[open] .equipment-item__toggle {
+  transform: rotate(45deg);
+  color: var(--color-green-dark);
+}
+
+/* ── Expanded room list ───────────────────────────────────── */
+.equipment-item__rooms {
+  border-top: var(--border-thin);
+  padding: var(--space-3) var(--space-6) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.equipment-item__room {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-dark-trans-8);
+}
+
+.equipment-item__room-name {
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.equipment-item__room-qty {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-green-dark);
+}
+
+.equipment-item__no-rooms {
+  padding: var(--space-3) var(--space-6) var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  border-top: var(--border-thin);
+}
+
+/* ── Type badge tints ────────────────────────────────────── */
 .equipment-badge--cardio {
   background: color-mix(in srgb, #e74c3c 12%, transparent);
   color: #b03a2e;
   border: 1px solid color-mix(in srgb, #e74c3c 20%, transparent);
 }
-
-.equipment-badge--strength  { /* reuse badge--tag (green) */ }
 
 .equipment-badge--flexibility {
   background: color-mix(in srgb, #2980b9 12%, transparent);
@@ -91,7 +222,7 @@
   border: 1px solid var(--color-dark-trans-12);
 }
 
-/* ── Status badges ──────────────────────────────────── */
+/* ── Status badges ────────────────────────────────────────── */
 .equipment-badge--status--available {
   background: var(--color-green-trans-12);
   color: var(--color-green-dark);
