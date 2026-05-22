@@ -55,13 +55,13 @@ function drawHeader(Session $session, string $page = ''): void
             </nav>
         </header>
 
-        <section id="messages">
+        <aside id="messages" aria-live="polite">
             <?php foreach ($session->getMessages() as $message) { ?>
                 <article class="message message--<?= e($message['type']) ?>">
                     <?= e($message['text']) ?>
                 </article>
             <?php } ?>
-        </section>
+        </aside>
 
         <main id="main-content">
         <?php
@@ -74,10 +74,10 @@ function drawFooter(): void
 
         <footer class="footer" id="contact">
             <div class="footer-inner">
-                <div class="footer-brand">
+                <section class="footer-brand">
                     <a href="../pages/home.php" class="logo logo--light">FlowGym</a>
                     <p class="footer-tagline">Move Better. Live Better.</p>
-                </div>
+                </section>
 
                 <nav>
                     <ul class="footer-nav">

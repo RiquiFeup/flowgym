@@ -45,7 +45,7 @@ function profilePageBio(UserProfile $profile): string
 
 function drawUserProfile(UserProfile $profile, array $classBookings, array $trainingBookings): void
 { ?>
-    <div class="user-profile-page pt-nav--compact">
+    <section class="user-profile-page pt-nav--compact">
         <?php drawUserProfileHero($profile); ?>
 
         <section class="container user-profile-grid" aria-label="Gym activity">
@@ -54,7 +54,7 @@ function drawUserProfile(UserProfile $profile, array $classBookings, array $trai
             <?php drawUserMembershipSummary($profile); ?>
             <?php drawUserPhysicalStatsSummary($profile); ?>
         </section>
-    </div>
+    </section>
 <?php }
 
 function drawUserProfileHero(UserProfile $profile): void

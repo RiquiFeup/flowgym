@@ -53,9 +53,9 @@ class ClassSession
      */
     public static function getAllClassSessions(PDO $db): array
     {
-        $stmt = $db->query('
-            SELECT 
-                cs.id, cs.class_type_id, cs.trainer_id, cs.room_id, 
+        $stmt = $db->prepare('
+            SELECT
+                cs.id, cs.class_type_id, cs.trainer_id, cs.room_id,
                 cs.start_time, cs.end_time, cs.capacity, cs.status,
                 ct.name AS class_name, ct.category,
                 u.name AS trainer_name,
@@ -66,6 +66,7 @@ class ClassSession
             JOIN rooms r ON cs.room_id = r.id
             ORDER BY cs.start_time ASC
         ');
+        $stmt->execute(array());
 
         $sessions = [];
         while ($row = $stmt->fetch()) {
@@ -102,7 +103,7 @@ class ClassSession
             JOIN rooms r ON cs.room_id = r.id
             WHERE cs.id = ?
         ');
-        $stmt->execute([$id]);
+        $stmt->execute(array($id));
 
         $row = $stmt->fetch();
         if (!$row) return null;

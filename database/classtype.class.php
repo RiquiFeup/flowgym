@@ -32,11 +32,12 @@ class ClassType
      */
     public static function getAllClassTypes(PDO $db): array
     {
-        $stmt = $db->query('
+        $stmt = $db->prepare('
             SELECT id, name, description, category, difficulty_level, default_duration_minutes
             FROM class_types
             ORDER BY name ASC
         ');
+        $stmt->execute(array());
 
         $types = [];
         while ($row = $stmt->fetch()) {
@@ -59,7 +60,7 @@ class ClassType
             FROM class_types
             WHERE id = ?
         ');
-        $stmt->execute([$id]);
+        $stmt->execute(array($id));
 
         $row = $stmt->fetch();
         if (!$row) return null;

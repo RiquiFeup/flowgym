@@ -40,18 +40,18 @@ function getProfileSubscriptionEndDate(UserProfile $profile): string
 
 function drawEditProfile(UserProfile $profile, Session $session): void
 { ?>
-    <div class="profile-page pt-nav--compact">
+    <section class="profile-page pt-nav--compact">
         <?php drawProfileHero($profile); ?>
 
-        <div class="container grid-sidebar">
+        <section class="container grid-sidebar">
             <?php drawProfileForm($profile, $session); ?>
 
             <aside class="profile-sidebar">
                 <?php drawMembershipPanel($profile); ?>
                 <?php drawPhysicalStatsForm($profile, $session); ?>
             </aside>
-        </div>
-    </div>
+        </section>
+    </section>
 <?php }
 
 function drawProfileHero(UserProfile $profile): void
@@ -59,8 +59,8 @@ function drawProfileHero(UserProfile $profile): void
     $photo = $profile->photo !== null ? '../assets/' . $profile->photo : '../assets/profile-avatar.png';
 ?>
     <section class="profile-hero">
-        <div class="profile-hero__inner container">
-            <div class="avatar-editor" id="profile-avatar-container">
+        <header class="profile-hero__inner container">
+            <figure class="avatar-editor" id="profile-avatar-container">
                 <img
                     src="<?= e($photo) ?>"
                     alt="Profile photo of <?= e($profile->name) ?>"
@@ -80,7 +80,7 @@ function drawProfileHero(UserProfile $profile): void
                     class="avatar-editor__input"
                     form="profile-edit-form"
                 />
-            </div>
+            </figure>
 
             <div class="profile-hero__info">
                 <div class="profile-hero__name-row">
@@ -116,7 +116,7 @@ function drawProfileHero(UserProfile $profile): void
                     <span class="stats-label">Reviews left</span>
                 </li>
             </ul>
-        </div>
+        </header>
     </section>
 <?php }
 

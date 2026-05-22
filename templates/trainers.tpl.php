@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 function drawTrainersHero(): void
 { ?>
-    <header class="container pt-nav--tight">
-        <section class="page-hero__panel">
+    <section class="container pt-nav--tight">
+        <header class="page-hero__panel">
             <hgroup>
                 <p class="eyebrow">The Best Team</p>
                 <h1 class="display-title" id="trainers-heading">Our Trainers</h1>
@@ -27,8 +27,8 @@ function drawTrainersHero(): void
                     <dd>20+ Active</dd>
                 </div>
             </dl>
-        </section>
-    </header>
+        </header>
+    </section>
 <?php }
 
 function drawTrainersFilters(): void

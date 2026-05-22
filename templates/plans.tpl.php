@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 function drawPlansHero(): void
 { ?>
-    <header class="container pt-nav--tight">
-        <section class="page-hero__panel">
+    <section class="container pt-nav--tight">
+        <header class="page-hero__panel">
             <hgroup>
                 <p class="eyebrow">Membership</p>
                 <h1 class="display-title" id="plans-heading">Find your plan.</h1>
@@ -27,8 +27,8 @@ function drawPlansHero(): void
                     <dd>17 h</dd>
                 </div>
             </dl>
-        </section>
-    </header>
+        </header>
+    </section>
 <?php }
 
 function drawPlanCards(array $plans): void
