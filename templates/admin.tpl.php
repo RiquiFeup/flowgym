@@ -50,7 +50,6 @@ function drawAdminHeader(Session $session, string $section = '', string $pageTit
                             <path d="M3 17c0-3.314 3.134-6 7-6s7 2.686 7 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                         </svg>
                         Users
-                        <span class="admin-nav__soon">soon</span>
                     </span>
                 </li>
                 <li>
@@ -60,7 +59,6 @@ function drawAdminHeader(Session $session, string $section = '', string $pageTit
                             <path d="M7 7h6M7 10h6M7 13h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                         </svg>
                         Plans
-                        <span class="admin-nav__soon">soon</span>
                     </span>
                 </li>
                 <li>
@@ -79,7 +77,6 @@ function drawAdminHeader(Session $session, string $section = '', string $pageTit
                             <path d="M3 17V9M7 17V5M11 17V11M15 17V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                         </svg>
                         Reports
-                        <span class="admin-nav__soon">soon</span>
                     </span>
                 </li>
             </ul>
