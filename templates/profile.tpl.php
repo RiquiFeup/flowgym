@@ -48,7 +48,7 @@ function drawUserProfile(UserProfile $profile, array $classBookings, array $trai
     <section class="user-profile-page pt-nav--compact">
         <?php drawUserProfileHero($profile, $csrf); ?>
 
-        <section class="container user-profile-grid" aria-label="Gym activity">
+        <section class="container user-profile-grid">
             <?php drawUserClassBookings($classBookings); ?>
             <?php drawUserTrainingOverview($trainingBookings); ?>
             <?php drawUserMembershipSummary($profile); ?>
@@ -61,7 +61,7 @@ function drawUserProfileHero(UserProfile $profile, string $csrf): void
 {
     $photo = $profile->photo !== null ? '../assets/' . $profile->photo : '../assets/profile-avatar.png';
 ?>
-    <section class="container user-profile-hero" aria-label="Profile summary">
+    <section class="container user-profile-hero">
         <figure class="user-profile-avatar">
             <img
                 src="<?= e($photo) ?>"

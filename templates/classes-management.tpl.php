@@ -96,7 +96,7 @@ function drawClassTypeTable(array $types, string $csrf): void
                             <td><?= e($t->default_duration_minutes) ?> mins</td>
                             <td class="mgmt-actions">
                                 <a href="../pages/classes-management.php?edit_type=<?= e($t->id) ?>" class="btn small outline dark">Edit</a>
-                                <form action="../actions/action_delete_class_type.php" method="post" onsubmit="return confirm('Delete <?= e(addslashes($t->name)) ?>?')">
+                                <form action="../actions/action_delete_class_type.php" method="post">
                                     <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
                                     <input type="hidden" name="id" value="<?= e($t->id) ?>">
                                     <button type="submit" class="btn small dark">Delete</button>
@@ -241,7 +241,7 @@ function drawClassSessionTable(array $sessions, string $csrf): void
                             </td>
                             <td class="mgmt-actions">
                                 <a href="../pages/classes-management.php?edit_session=<?= e($s->id) ?>" class="btn small outline dark">Edit</a>
-                                <form action="../actions/action_delete_class_session.php" method="post" onsubmit="return confirm('Delete this session?')">
+                                <form action="../actions/action_delete_class_session.php" method="post">
                                     <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
                                     <input type="hidden" name="id" value="<?= e($s->id) ?>">
                                     <button type="submit" class="btn small dark">Delete</button>

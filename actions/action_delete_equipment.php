@@ -10,11 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !$session->validateCsrf($_POST['csr
     exit;
 }
 
-if ($session->getRole() !== 'admin') {
-    $session->addMessage('error', 'Access denied.');
-    header('Location: ../pages/home.php');
-    exit;
-}
+$session->requireAdmin();
 
 $id = (int)($_POST['id'] ?? 0);
 if ($id <= 0) {

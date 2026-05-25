@@ -48,4 +48,4 @@ drawClassSessionForm($editingSession, $types, $trainers, $rooms, $csrf);
 drawClassSessionTable($sessions, $csrf);
 
 
-drawAdminFooter();
+closeAdminPage();

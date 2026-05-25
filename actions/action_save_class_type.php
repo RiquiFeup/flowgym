@@ -8,11 +8,7 @@ require_once(__DIR__ . '/../database/classtype.class.php');
 
 $session = new Session();
 
-if (!$session->isLoggedIn() || $session->getRole() !== 'admin') {
-    $session->addMessage('error', 'You do not have permission to perform this action.');
-    header('Location: ../pages/login.php');
-    exit;
-}
+$session->requireAdmin();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !$session->validateCsrf($_POST['csrf_token'] ?? '')) {
     $session->addMessage('error', 'Invalid request.');

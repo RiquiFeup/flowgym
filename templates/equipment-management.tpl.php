@@ -131,7 +131,7 @@ function drawEquipmentTable(array $items, string $csrf): void
                                 <a href="../pages/equipment-management.php?edit=<?= e($item->id) ?>"
                                    class="btn small outline dark">Edit</a>
                                 <form action="../actions/action_delete_equipment.php" method="post"
-                                      onsubmit="return confirm('Delete <?= e(addslashes($item->name)) ?>?')">
+                                      >
                                     <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
                                     <input type="hidden" name="id" value="<?= e($item->id) ?>">
                                     <button type="submit" class="btn small dark">Delete</button>

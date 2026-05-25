@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 function drawLoginForm(Session $session): void
 { ?>
-    <section class="auth-shell container pt-nav--compact" aria-labelledby="login-title">
+    <section class="auth-shell container pt-nav--compact">
         <article class="card auth-card">
             <header class="card__header auth-card__header">
                 <h1 class="card__title" id="login-title">Welcome back</h1>
@@ -51,7 +51,7 @@ function drawLoginForm(Session $session): void
             </p>
         </article>
 
-        <aside class="auth-visual" aria-label="FlowGym training image">
+        <aside class="auth-visual">
             <figure class="card--media auth-visual__media">
                 <img src="../assets/login.png" alt="Athlete training at FlowGym">
                 <figcaption class="badge badge--overlay">Move Better. Live Better.</figcaption>
@@ -62,7 +62,7 @@ function drawLoginForm(Session $session): void
 
 <?php function drawRegisterForm(Session $session): void
 { ?>
-    <section class="auth-shell container pt-nav--compact" aria-labelledby="register-title">
+    <section class="auth-shell container pt-nav--compact">
         <article class="card auth-card">
             <header class="card__header auth-card__header">
                 <h1 class="card__title" id="register-title">Create your account</h1>
@@ -152,7 +152,7 @@ function drawLoginForm(Session $session): void
             </p>
         </article>
 
-        <aside class="auth-visual" aria-label="FlowGym training image">
+        <aside class="auth-visual">
             <figure class="card--media auth-visual__media">
                 <img src="../assets/login.png" alt="Athlete training at FlowGym">
                 <figcaption class="badge badge--overlay">Move Better. Live Better.</figcaption>
