@@ -20,9 +20,22 @@ class ClassSession
     public ?string $room_name;
 
     // Booking-specific fields (set after construction)
-    public ?string $difficulty_level        = null;
-    public ?int    $enrolled_count          = null;
-    public ?string $user_enrollment_status  = null;
+    public ?string $difficulty_level         = null;
+    public ?int    $enrolled_count           = null;
+    public ?string $user_enrollment_status   = null;
+    public ?int    $default_duration_minutes = null;
+
+    // Full trainer details (populated only by getByIdFull)
+    public ?string $type_description        = null;
+    public ?string $trainer_bio             = null;
+    public ?string $trainer_specializations = null;
+    public ?int    $trainer_years_exp       = null;
+    public ?string $trainer_photo           = null;
+
+    public function getSpotsLeft(): int
+    {
+        return $this->capacity - ($this->enrolled_count ?? 0);
+    }
 
     public function __construct(
         int $id,
@@ -152,6 +165,186 @@ class ClassSession
     {
         $stmt = $db->prepare('DELETE FROM class_sessions WHERE id = ?');
         $stmt->execute(array($id));
+    }
+
+    public static function getByIdFull(PDO $db, int $id): ?ClassSession
+    {
+        $stmt = $db->prepare('
+            SELECT cs.id, cs.class_type_id, cs.trainer_id, cs.room_id,
+                   cs.start_time, cs.end_time, cs.capacity, cs.status,
+                   ct.name AS class_name, ct.description AS type_description,
+                   ct.category, ct.difficulty_level, ct.default_duration_minutes,
+                   u.name AS trainer_name, u.photo AS trainer_photo,
+                   t.bio AS trainer_bio, t.specializations AS trainer_specializations,
+                   t.years_experience AS trainer_years_exp,
+                   r.name AS room_name,
+                   (SELECT COUNT(*) FROM class_enrollments
+                    WHERE class_session_id = cs.id AND status = \'enrolled\') AS enrolled_count
+            FROM class_sessions cs
+            JOIN class_types ct ON cs.class_type_id = ct.id
+            JOIN users u ON cs.trainer_id = u.id
+            LEFT JOIN trainers t ON t.user_id = u.id
+            JOIN rooms r ON cs.room_id = r.id
+            WHERE cs.id = ?
+        ');
+        $stmt->execute(array($id));
+        $row = $stmt->fetch();
+        if (!$row) return null;
+
+        $s = new ClassSession(
+            (int)$row['id'],
+            (int)$row['class_type_id'],
+            (int)$row['trainer_id'],
+            (int)$row['room_id'],
+            $row['start_time'],
+            $row['end_time'],
+            (int)$row['capacity'],
+            $row['status'],
+            $row['class_name'],
+            $row['category'],
+            $row['trainer_name'],
+            $row['room_name']
+        );
+        $s->type_description        = $row['type_description'];
+        $s->difficulty_level        = $row['difficulty_level'];
+        $s->default_duration_minutes = (int)$row['default_duration_minutes'];
+        $s->enrolled_count          = (int)$row['enrolled_count'];
+        $s->trainer_bio             = $row['trainer_bio'];
+        $s->trainer_specializations = $row['trainer_specializations'];
+        $s->trainer_years_exp       = $row['trainer_years_exp'] !== null ? (int)$row['trainer_years_exp'] : null;
+        $s->trainer_photo           = $row['trainer_photo'];
+        return $s;
+    }
+
+    /**
+     * @return ClassSession[]
+     */
+    public static function getWeekSessions(PDO $db, string $mondayDate): array
+    {
+        $sundayDate = date('Y-m-d', strtotime($mondayDate . ' +6 days'));
+        $stmt = $db->prepare('
+            SELECT cs.id, cs.class_type_id, cs.trainer_id, cs.room_id,
+                   cs.start_time, cs.end_time, cs.capacity, cs.status,
+                   ct.name AS class_name, ct.category, ct.difficulty_level,
+                   ct.default_duration_minutes,
+                   u.name AS trainer_name,
+                   r.name AS room_name,
+                   (SELECT COUNT(*) FROM class_enrollments
+                    WHERE class_session_id = cs.id AND status = \'enrolled\') AS enrolled_count
+            FROM class_sessions cs
+            JOIN class_types ct ON cs.class_type_id = ct.id
+            JOIN users u ON cs.trainer_id = u.id
+            JOIN rooms r ON cs.room_id = r.id
+            WHERE cs.start_time >= ? AND cs.start_time <= ?
+              AND cs.status != \'cancelled\'
+            ORDER BY cs.start_time ASC
+        ');
+        $stmt->execute(array($mondayDate . ' 00:00:00', $sundayDate . ' 23:59:59'));
+
+        $sessions = array();
+        while ($row = $stmt->fetch()) {
+            $s = new ClassSession(
+                (int)$row['id'],
+                (int)$row['class_type_id'],
+                (int)$row['trainer_id'],
+                (int)$row['room_id'],
+                $row['start_time'],
+                $row['end_time'],
+                (int)$row['capacity'],
+                $row['status'],
+                $row['class_name'],
+                $row['category'],
+                $row['trainer_name'],
+                $row['room_name']
+            );
+            $s->difficulty_level         = $row['difficulty_level'];
+            $s->default_duration_minutes = (int)$row['default_duration_minutes'];
+            $s->enrolled_count           = (int)$row['enrolled_count'];
+            $sessions[] = $s;
+        }
+        return $sessions;
+    }
+
+    public static function getWeekStats(PDO $db, string $mondayDate): array
+    {
+        $sundayDate = date('Y-m-d', strtotime($mondayDate . ' +6 days'));
+        $range = array($mondayDate . ' 00:00:00', $sundayDate . ' 23:59:59');
+
+        $stmt = $db->prepare('SELECT COUNT(*) FROM class_sessions WHERE start_time >= ? AND start_time <= ? AND status != \'cancelled\'');
+        $stmt->execute($range);
+        $total = (int)$stmt->fetchColumn();
+
+        $stmt = $db->prepare('
+            SELECT strftime(\'%H\', start_time) AS hour, COUNT(*) AS cnt
+            FROM class_sessions
+            WHERE start_time >= ? AND start_time <= ? AND status != \'cancelled\'
+            GROUP BY hour ORDER BY cnt DESC LIMIT 1
+        ');
+        $stmt->execute($range);
+        $peakRow  = $stmt->fetch();
+        $peakTime = '—';
+        if ($peakRow) {
+            $h = (int)$peakRow['hour'];
+            $peakTime = sprintf('%02d:00 - %02d:00', $h, $h + 2);
+        }
+
+        $stmt = $db->prepare('
+            SELECT DISTINCT ct.category
+            FROM class_sessions cs
+            JOIN class_types ct ON cs.class_type_id = ct.id
+            WHERE cs.start_time >= ? AND cs.start_time <= ? AND cs.status != \'cancelled\'
+        ');
+        $stmt->execute($range);
+        $categories = array();
+        while ($row = $stmt->fetch()) {
+            $categories[] = ucfirst($row['category']);
+        }
+
+        return array('total' => $total, 'peakTime' => $peakTime, 'categories' => $categories);
+    }
+
+    public static function getFilterOptions(PDO $db, string $mondayDate): array
+    {
+        $sundayDate = date('Y-m-d', strtotime($mondayDate . ' +6 days'));
+        $range = array($mondayDate . ' 00:00:00', $sundayDate . ' 23:59:59');
+
+        $stmt = $db->prepare('
+            SELECT DISTINCT u.id, u.name
+            FROM class_sessions cs JOIN users u ON cs.trainer_id = u.id
+            WHERE cs.start_time >= ? AND cs.start_time <= ? AND cs.status != \'cancelled\'
+            ORDER BY u.name
+        ');
+        $stmt->execute($range);
+        $trainers = array();
+        while ($row = $stmt->fetch()) {
+            $trainers[] = array('id' => (int)$row['id'], 'name' => $row['name']);
+        }
+
+        $stmt = $db->prepare('
+            SELECT DISTINCT ct.category
+            FROM class_sessions cs JOIN class_types ct ON cs.class_type_id = ct.id
+            WHERE cs.start_time >= ? AND cs.start_time <= ? AND cs.status != \'cancelled\'
+            ORDER BY ct.category
+        ');
+        $stmt->execute($range);
+        $categories = array();
+        while ($row = $stmt->fetch()) {
+            $categories[] = $row['category'];
+        }
+
+        $stmt = $db->prepare('
+            SELECT DISTINCT ct.difficulty_level
+            FROM class_sessions cs JOIN class_types ct ON cs.class_type_id = ct.id
+            WHERE cs.start_time >= ? AND cs.start_time <= ? AND cs.status != \'cancelled\'
+            ORDER BY ct.difficulty_level
+        ');
+        $stmt->execute($range);
+        $levels = array();
+        while ($row = $stmt->fetch()) {
+            $levels[] = $row['difficulty_level'];
+        }
+
+        return array('trainers' => $trainers, 'categories' => $categories, 'levels' => $levels);
     }
 
     /**
