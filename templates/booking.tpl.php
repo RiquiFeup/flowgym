@@ -4,34 +4,32 @@ declare(strict_types=1);
 
 function drawBookingHero(array $stats): void
 { ?>
-    <section class="booking-hero pt-nav--tight">
-        <div class="container">
-            <div class="booking-hero__panel">
-                <header>
-                    <p class="eyebrow">Booking</p>
-                    <h1 class="display-title" id="booking-heading">
-                        Reserve your <br class="desktop-only">next class.
-                    </h1>
-                    <p class="booking-hero__copy lead">
-                        Explore the weekly schedule and book your spot in seconds.
-                    </p>
-                </header>
-                <dl class="booking-hero__stats">
-                    <div class="stat-box stat-box--dark">
-                        <dt>This week</dt>
-                        <dd><?= e($stats['total']) ?> sessions</dd>
-                    </div>
-                    <div class="stat-box stat-box--dark">
-                        <dt>Peak time</dt>
-                        <dd><?= e($stats['peakTime']) ?></dd>
-                    </div>
-                    <div class="stat-box stat-box--dark">
-                        <dt>Focus</dt>
-                        <dd><?= e(!empty($stats['categories']) ? implode(' · ', $stats['categories']) : '—') ?></dd>
-                    </div>
-                </dl>
-            </div>
-        </div>
+    <section class="container pt-nav--tight">
+        <header class="page-hero__panel">
+            <hgroup>
+                <p class="eyebrow">Booking</p>
+                <h1 class="display-title" id="booking-heading">
+                    Reserve your <br class="desktop-only">next class.
+                </h1>
+                <p class="page-hero__copy lead">
+                    Explore the weekly schedule and book your spot in seconds.
+                </p>
+            </hgroup>
+            <dl class="page-hero__stats">
+                <div class="stat-box stat-box--dark">
+                    <dt>This week</dt>
+                    <dd><?= e($stats['total']) ?> sessions</dd>
+                </div>
+                <div class="stat-box stat-box--dark">
+                    <dt>Peak time</dt>
+                    <dd><?= e($stats['peakTime']) ?></dd>
+                </div>
+                <div class="stat-box stat-box--dark">
+                    <dt>Focus</dt>
+                    <dd><?= e(!empty($stats['categories']) ? implode(' · ', $stats['categories']) : '—') ?></dd>
+                </div>
+            </dl>
+        </header>
     </section>
 <?php }
 

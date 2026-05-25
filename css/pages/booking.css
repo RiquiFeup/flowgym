@@ -1,26 +1,3 @@
-/* ── Hero ─────────────────────────────────────────────────── */
-.booking-hero { background: var(--gradient-glass); }
-
-.booking-hero .container { max-width: var(--booking-container-max-width); }
-
-.booking-hero__panel {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-10);
-  padding: var(--space-12) var(--space-0);
-}
-
-.booking-hero__copy {
-  max-width: 36ch;
-  margin-top: var(--space-4);
-}
-
-.booking-hero__stats {
-  display: flex;
-  gap: var(--space-4);
-}
-
 /* ── Schedule container ───────────────────────────────────── */
 #schedule .container { max-width: var(--booking-container-max-width); }
 
