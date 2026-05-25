@@ -3,6 +3,7 @@
 
 /* ── Filters ──────────────────────────────────────────────── */
 .booking-filter--search { grid-column: 1 / -1; }
+.booking-filter--submit { grid-column: span 2; height: 100%; }
 
 /* ── Week navigation ──────────────────────────────────────── */
 .week-nav {
@@ -134,6 +135,7 @@
   .booking-hero__stats { flex-wrap: wrap; }
   .filters-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .booking-filter--search { grid-column: 1 / -1; }
+  .booking-filter--submit { grid-column: 1 / -1; }
   .schedule-shell { overflow-x: auto; }
   .schedule-table { min-width: var(--booking-schedule-table-min-width); }
   .selection-strip { grid-template-columns: var(--grid-fluid-track); }

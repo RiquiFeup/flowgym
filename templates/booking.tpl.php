@@ -73,8 +73,8 @@ function drawBookingSchedule(
                 <label class="form-input form-input--inline booking-filter--search" for="filter-search">
                     <span>Search</span>
                     <input id="filter-search" name="search" type="search"
-                           placeholder="Search class or coach"
-                           value="<?= e($filterSearch) ?>">
+                        placeholder="Search class or coach"
+                        value="<?= e($filterSearch) ?>">
                 </label>
                 <label class="form-input form-input--inline" for="filter-coach">
                     <span>Coach</span>
@@ -109,17 +109,17 @@ function drawBookingSchedule(
                         <?php endforeach; ?>
                     </select>
                 </label>
-                <button type="submit" class="btn dark">Filter</button>
+                <button type="submit" class="btn booking-filter--submit">Filter</button>
             </form>
 
-            <nav class="week-nav" aria-label="Week navigation">
+            <nav class="week-nav">
                 <a href="<?= e(_bookingWeekUrl($prevWeek, $filterCoach, $filterLevel, $filterCategory, $filterSearch)) ?>"
-                   class="btn outline">&larr; Previous</a>
+                    class="btn outline">&larr; Previous</a>
                 <span class="week-nav__label">
                     <?= e(date('M j', strtotime($days[0]))) ?> &ndash; <?= e(date('M j, Y', strtotime($days[6]))) ?>
                 </span>
                 <a href="<?= e(_bookingWeekUrl($nextWeek, $filterCoach, $filterLevel, $filterCategory, $filterSearch)) ?>"
-                   class="btn outline">Next &rarr;</a>
+                    class="btn outline">Next &rarr;</a>
             </nav>
 
             <div class="schedule-shell card card--bare">
@@ -140,68 +140,68 @@ function drawBookingSchedule(
                             $slotMinutes = GRID_BASE_HOUR * 60 + $slot * 15;
                             $slotTime    = sprintf('%02d:%02d', intdiv($slotMinutes, 60), $slotMinutes % 60);
                         ?>
-                        <tr>
-                            <?php if ($slot % 4 === 0): ?>
-                                <th class="schedule-times" scope="row" rowspan="4">
-                                    <time datetime="<?= e($slotTime) ?>"><?= e($slotTime) ?></time>
-                                </th>
-                            <?php endif; ?>
+                            <tr>
+                                <?php if ($slot % 4 === 0): ?>
+                                    <th class="schedule-times" scope="row" rowspan="4">
+                                        <time datetime="<?= e($slotTime) ?>"><?= e($slotTime) ?></time>
+                                    </th>
+                                <?php endif; ?>
 
-                            <?php for ($d = 0; $d < 7; $d++):
-                                $cell     = $grid[$d][$slot];
-                                $todayCls = $d === $todayColIdx ? ' is-today' : '';
+                                <?php for ($d = 0; $d < 7; $d++):
+                                    $cell     = $grid[$d][$slot];
+                                    $todayCls = $d === $todayColIdx ? ' is-today' : '';
 
-                                if ($cell === 'skip') continue;
+                                    if ($cell === 'skip') continue;
 
-                                if ($cell === null): ?>
-                                    <td class="schedule-cell<?= $todayCls ?>"></td>
-                                <?php else:
-                                    $s          = $cell['session'];
-                                    $rowspan    = $cell['rowspan'];
-                                    $isSelected = isset($_GET['session_id']) && (int)$_GET['session_id'] === $s->id;
-                                    $isLive     = $s->status === 'ongoing';
-                                    $isEnrolled = isset($enrollments[$s->id]);
-                                    $spotsLeft  = $s->getSpotsLeft();
+                                    if ($cell === null): ?>
+                                        <td class="schedule-cell<?= $todayCls ?>"></td>
+                                    <?php else:
+                                        $s          = $cell['session'];
+                                        $rowspan    = $cell['rowspan'];
+                                        $isSelected = isset($_GET['session_id']) && (int)$_GET['session_id'] === $s->id;
+                                        $isLive     = $s->status === 'ongoing';
+                                        $isEnrolled = isset($enrollments[$s->id]);
+                                        $spotsLeft  = $s->getSpotsLeft();
 
-                                    $cardClass = 'class-card';
-                                    if ($s->category === 'strength')    $cardClass .= ' class-card--strength';
-                                    if ($s->category === 'combat')      $cardClass .= ' class-card--combat';
-                                    if ($isSelected)                    $cardClass .= ' class-card--selected';
-                                    if ($isLive)                        $cardClass .= ' is-live';
+                                        $cardClass = 'class-card';
+                                        if ($s->category === 'strength')    $cardClass .= ' class-card--strength';
+                                        if ($s->category === 'combat')      $cardClass .= ' class-card--combat';
+                                        if ($isSelected)                    $cardClass .= ' class-card--selected';
+                                        if ($isLive)                        $cardClass .= ' is-live';
 
-                                    $cardParams = array_filter(array(
-                                        'session_id' => $s->id,
-                                        'week'       => $weekStart,
-                                        'coach'      => $filterCoach ?: null,
-                                        'level'      => $filterLevel ?: null,
-                                        'category'   => $filterCategory ?: null,
-                                        'search'     => $filterSearch ?: null,
-                                    ), fn($v) => $v !== null && $v !== '');
-                                    $cardUrl = 'booking.php?' . http_build_query($cardParams);
-                                ?>
-                                    <td rowspan="<?= e($rowspan) ?>" class="schedule-cell<?= $todayCls ?>">
-                                        <a href="<?= e($cardUrl) ?>" class="<?= e($cardClass) ?>">
-                                            <time class="class-card__time" datetime="<?= e(substr($s->start_time, 11, 5)) ?>">
-                                                <?= e(date('H:i', strtotime($s->start_time))) ?>
-                                            </time>
-                                            <strong><?= e($s->class_name) ?></strong>
-                                            <small>
-                                                <?= e($s->trainer_name) ?>
-                                                &middot;
-                                                <?php if ($spotsLeft > 0): ?>
-                                                    <?= e($spotsLeft) ?> spot<?= $spotsLeft !== 1 ? 's' : '' ?>
-                                                <?php else: ?>
-                                                    Full
-                                                <?php endif; ?>
-                                                <?php if ($isEnrolled): ?>
-                                                    &middot; <em>Booked</em>
-                                                <?php endif; ?>
-                                            </small>
-                                        </a>
-                                    </td>
+                                        $cardParams = array_filter(array(
+                                            'session_id' => $s->id,
+                                            'week'       => $weekStart,
+                                            'coach'      => $filterCoach ?: null,
+                                            'level'      => $filterLevel ?: null,
+                                            'category'   => $filterCategory ?: null,
+                                            'search'     => $filterSearch ?: null,
+                                        ), fn($v) => $v !== null && $v !== '');
+                                        $cardUrl = 'booking.php?' . http_build_query($cardParams);
+                                    ?>
+                                        <td rowspan="<?= e($rowspan) ?>" class="schedule-cell<?= $todayCls ?>">
+                                            <a href="<?= e($cardUrl) ?>" class="<?= e($cardClass) ?>">
+                                                <time class="class-card__time" datetime="<?= e(substr($s->start_time, 11, 5)) ?>">
+                                                    <?= e(date('H:i', strtotime($s->start_time))) ?>
+                                                </time>
+                                                <strong><?= e($s->class_name) ?></strong>
+                                                <small>
+                                                    <?= e($s->trainer_name) ?>
+                                                    &middot;
+                                                    <?php if ($spotsLeft > 0): ?>
+                                                        <?= e($spotsLeft) ?> spot<?= $spotsLeft !== 1 ? 's' : '' ?>
+                                                    <?php else: ?>
+                                                        Full
+                                                    <?php endif; ?>
+                                                    <?php if ($isEnrolled): ?>
+                                                        &middot; <em>Booked</em>
+                                                    <?php endif; ?>
+                                                </small>
+                                            </a>
+                                        </td>
                                 <?php endif;
-                            endfor; ?>
-                        </tr>
+                                endfor; ?>
+                            </tr>
                         <?php endfor; ?>
                     </tbody>
                 </table>
@@ -210,115 +210,115 @@ function drawBookingSchedule(
             <?php if ($selectedSession !== null):
                 $s         = $selectedSession;
                 $startDt   = new DateTime($s->start_time);
-                $dayLabel  = array('Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday')[(int)$startDt->format('N') - 1];
+                $dayLabel  = array('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday')[(int)$startDt->format('N') - 1];
                 $spotsLeft = $s->getSpotsLeft();
             ?>
-            <section class="selection-strip card card--bare" aria-label="Selected class details">
+                <section class="selection-strip card card--bare">
 
-                <div class="selection-strip__class">
-                    <p class="eyebrow">Selected class</p>
-                    <h2><?= e($s->class_name) ?></h2>
-                    <?php if ($s->type_description !== null): ?>
-                        <p><?= e($s->type_description) ?></p>
-                    <?php endif; ?>
-                </div>
-
-                <div class="selection-strip__meta">
-                    <dl class="stat-box stat-box--inline">
-                        <dt>When</dt>
-                        <dd>
-                            <strong><?= e($dayLabel) ?></strong>
-                            <small><?= e($startDt->format('M j H:i')) ?></small>
-                        </dd>
-                    </dl>
-                    <dl class="stat-box stat-box--inline">
-                        <dt>Duration</dt>
-                        <dd><strong><?= e($s->default_duration_minutes) ?> min</strong></dd>
-                    </dl>
-                    <dl class="stat-box stat-box--inline">
-                        <dt>Level</dt>
-                        <dd><strong><?= e(ucfirst($s->difficulty_level ?? '—')) ?></strong></dd>
-                    </dl>
-                    <dl class="stat-box stat-box--inline">
-                        <dt>Spots left</dt>
-                        <dd><strong><?= $spotsLeft > 0 ? e($spotsLeft) . ' spot' . ($spotsLeft !== 1 ? 's' : '') : 'Full' ?></strong></dd>
-                    </dl>
-
-                    <div class="selection-strip__actions">
-                        <?php if (!$isLoggedIn): ?>
-                            <a href="../pages/login.php" class="btn outline">Sign in to book</a>
-
-                        <?php elseif ($enrollmentStatus === 'enrolled'): ?>
-                            <p class="enrollment-badge enrollment-badge--enrolled">&#10003; You&rsquo;re booked in</p>
-                            <form action="../actions/action_cancel_enrollment.php" method="post">
-                                <input type="hidden" name="csrf_token"  value="<?= e($csrf) ?>">
-                                <input type="hidden" name="session_id"  value="<?= e($s->id) ?>">
-                                <input type="hidden" name="week"        value="<?= e($weekStart) ?>">
-                                <button type="submit" class="btn outline">Cancel booking</button>
-                            </form>
-
-                        <?php elseif ($enrollmentStatus === 'waitlist'): ?>
-                            <p class="enrollment-badge">On waitlist</p>
-                            <form action="../actions/action_cancel_enrollment.php" method="post">
-                                <input type="hidden" name="csrf_token"  value="<?= e($csrf) ?>">
-                                <input type="hidden" name="session_id"  value="<?= e($s->id) ?>">
-                                <input type="hidden" name="week"        value="<?= e($weekStart) ?>">
-                                <button type="submit" class="btn outline">Leave waitlist</button>
-                            </form>
-
-                        <?php elseif ($canBook && $spotsLeft > 0): ?>
-                            <form action="../actions/action_enroll_class.php" method="post">
-                                <input type="hidden" name="csrf_token"  value="<?= e($csrf) ?>">
-                                <input type="hidden" name="session_id"  value="<?= e($s->id) ?>">
-                                <input type="hidden" name="week"        value="<?= e($weekStart) ?>">
-                                <button type="submit" class="btn dark">Book this class</button>
-                            </form>
-
-                        <?php elseif ($canBook): ?>
-                            <form action="../actions/action_enroll_class.php" method="post">
-                                <input type="hidden" name="csrf_token"  value="<?= e($csrf) ?>">
-                                <input type="hidden" name="session_id"  value="<?= e($s->id) ?>">
-                                <input type="hidden" name="week"        value="<?= e($weekStart) ?>">
-                                <button type="submit" class="btn outline">Join waitlist</button>
-                            </form>
+                    <div class="selection-strip__class">
+                        <p class="eyebrow">Selected class</p>
+                        <h2><?= e($s->class_name) ?></h2>
+                        <?php if ($s->type_description !== null): ?>
+                            <p><?= e($s->type_description) ?></p>
                         <?php endif; ?>
                     </div>
-                </div>
 
-                <div class="selection-strip__coach">
-                    <p class="eyebrow coach-eyebrow">Coach</p>
-                    <div class="coach-panel">
-                        <?php
-                        $photo = $s->trainer_photo !== null
-                            ? '../assets/' . $s->trainer_photo
-                            : '../assets/profile-avatar.png';
-                        ?>
-                        <img src="<?= e($photo) ?>"
-                             alt="<?= e($s->trainer_name) ?>"
-                             class="coach-panel__image"
-                             width="108" height="108">
-                        <div class="coach-panel__content">
-                            <header class="coach-panel__header">
-                                <h3><?= e($s->trainer_name) ?></h3>
-                                <?php if ($s->trainer_specializations !== null): ?>
-                                    <span class="badge badge--tag">
-                                        <?= e(str_replace(',', ' / ', $s->trainer_specializations)) ?>
-                                    </span>
-                                <?php endif; ?>
-                            </header>
-                            <?php if ($s->trainer_years_exp !== null): ?>
-                                <ul class="coach-panel__pills">
-                                    <li class="badge badge--tag"><?= e($s->trainer_years_exp) ?> years coaching</li>
-                                </ul>
-                            <?php endif; ?>
-                            <?php if ($s->trainer_bio !== null): ?>
-                                <p><?= e($s->trainer_bio) ?></p>
+                    <div class="selection-strip__meta">
+                        <dl class="stat-box stat-box--inline">
+                            <dt>When</dt>
+                            <dd>
+                                <strong><?= e($dayLabel) ?></strong>
+                                <small><?= e($startDt->format('M j H:i')) ?></small>
+                            </dd>
+                        </dl>
+                        <dl class="stat-box stat-box--inline">
+                            <dt>Duration</dt>
+                            <dd><strong><?= e($s->default_duration_minutes) ?> min</strong></dd>
+                        </dl>
+                        <dl class="stat-box stat-box--inline">
+                            <dt>Level</dt>
+                            <dd><strong><?= e(ucfirst($s->difficulty_level ?? '—')) ?></strong></dd>
+                        </dl>
+                        <dl class="stat-box stat-box--inline">
+                            <dt>Spots left</dt>
+                            <dd><strong><?= $spotsLeft > 0 ? e($spotsLeft) . ' spot' . ($spotsLeft !== 1 ? 's' : '') : 'Full' ?></strong></dd>
+                        </dl>
+
+                        <div class="selection-strip__actions">
+                            <?php if (!$isLoggedIn): ?>
+                                <a href="../pages/login.php" class="btn outline">Sign in to book</a>
+
+                            <?php elseif ($enrollmentStatus === 'enrolled'): ?>
+                                <p class="enrollment-badge enrollment-badge--enrolled">&#10003; You&rsquo;re booked in</p>
+                                <form action="../actions/action_cancel_enrollment.php" method="post">
+                                    <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
+                                    <input type="hidden" name="session_id" value="<?= e($s->id) ?>">
+                                    <input type="hidden" name="week" value="<?= e($weekStart) ?>">
+                                    <button type="submit" class="btn outline">Cancel booking</button>
+                                </form>
+
+                            <?php elseif ($enrollmentStatus === 'waitlist'): ?>
+                                <p class="enrollment-badge">On waitlist</p>
+                                <form action="../actions/action_cancel_enrollment.php" method="post">
+                                    <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
+                                    <input type="hidden" name="session_id" value="<?= e($s->id) ?>">
+                                    <input type="hidden" name="week" value="<?= e($weekStart) ?>">
+                                    <button type="submit" class="btn outline">Leave waitlist</button>
+                                </form>
+
+                            <?php elseif ($canBook && $spotsLeft > 0): ?>
+                                <form action="../actions/action_enroll_class.php" method="post">
+                                    <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
+                                    <input type="hidden" name="session_id" value="<?= e($s->id) ?>">
+                                    <input type="hidden" name="week" value="<?= e($weekStart) ?>">
+                                    <button type="submit" class="btn dark">Book this class</button>
+                                </form>
+
+                            <?php elseif ($canBook): ?>
+                                <form action="../actions/action_enroll_class.php" method="post">
+                                    <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
+                                    <input type="hidden" name="session_id" value="<?= e($s->id) ?>">
+                                    <input type="hidden" name="week" value="<?= e($weekStart) ?>">
+                                    <button type="submit" class="btn outline">Join waitlist</button>
+                                </form>
                             <?php endif; ?>
                         </div>
                     </div>
-                </div>
 
-            </section>
+                    <div class="selection-strip__coach">
+                        <p class="eyebrow coach-eyebrow">Coach</p>
+                        <div class="coach-panel">
+                            <?php
+                            $photo = $s->trainer_photo !== null
+                                ? '../assets/' . $s->trainer_photo
+                                : '../assets/profile-avatar.png';
+                            ?>
+                            <img src="<?= e($photo) ?>"
+                                alt="<?= e($s->trainer_name) ?>"
+                                class="coach-panel__image"
+                                width="108" height="108">
+                            <div class="coach-panel__content">
+                                <header class="coach-panel__header">
+                                    <h3><?= e($s->trainer_name) ?></h3>
+                                    <?php if ($s->trainer_specializations !== null): ?>
+                                        <span class="badge badge--tag">
+                                            <?= e(str_replace(',', ' / ', $s->trainer_specializations)) ?>
+                                        </span>
+                                    <?php endif; ?>
+                                </header>
+                                <?php if ($s->trainer_years_exp !== null): ?>
+                                    <ul class="coach-panel__pills">
+                                        <li class="badge badge--tag"><?= e($s->trainer_years_exp) ?> years coaching</li>
+                                    </ul>
+                                <?php endif; ?>
+                                <?php if ($s->trainer_bio !== null): ?>
+                                    <p><?= e($s->trainer_bio) ?></p>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
             <?php endif; ?>
 
         </div>

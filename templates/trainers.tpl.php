@@ -31,24 +31,28 @@ function drawTrainersHero(): void
     </section>
 <?php }
 
-function drawTrainersFilters(): void
+function drawTrainersFilters(array $specialties, string $filterSearch, string $filterSpecialty): void
 { ?>
     <search class="container">
-        <form class="filters-bar trainers-filters">
+        <form class="filters-bar trainers-filters" method="get" action="trainers.php">
             <label class="form-input form-input--inline" for="filter-search">
                 <span>Search</span>
-                <input id="filter-search" type="search" placeholder="Search coach name">
+                <input id="filter-search" name="search" type="search" placeholder="Search coach name" value="<?= e($filterSearch) ?>">
             </label>
             <label class="form-input form-input--inline" for="filter-specialty">
                 <span>Specialty</span>
-                <select id="filter-specialty">
-                    <option value="" disabled selected hidden>E.g. Yoga, HIIT, Strength...</option>
-                    <option value="all">All specialties</option>
-                    <option value="yoga">Yoga</option>
-                    <option value="hiit">HIIT</option>
-                    <option value="strength">Strength</option>
+                <select id="filter-specialty" name="specialty">
+                    <option value="all" <?= ($filterSpecialty === '' || $filterSpecialty === 'all') ? 'selected' : '' ?>>
+                        All specialties
+                    </option>
+                    <?php foreach ($specialties as $spec) { ?>
+                        <option value="<?= e($spec) ?>" <?= $filterSpecialty === $spec ? 'selected' : '' ?>>
+                            <?= e(ucfirst($spec)) ?>
+                        </option>
+                    <?php } ?>
                 </select>
             </label>
+            <button type="submit" class="btn">Filter</button>
         </form>
     </search>
 <?php }
@@ -64,17 +68,18 @@ function drawTrainersList(array $trainers): void
             ?>
                 <li>
                     <article class="trainer-card card card--bare">
-                        <figure class="trainer-card__figure card--media">
-                            <img
-                                src="<?= e($photoSrc) ?>"
-                                alt="Photo of <?= e($trainer->name) ?>"
-                                class="trainer-card__img"
-                            />
+                        <a href="trainer_profile.php?id=<?= e($trainer->id) ?>">
+                            <figure class="trainer-card__figure card--media">
+                                <img
+                                    src="<?= e($photoSrc) ?>"
+                                    alt="Photo of <?= e($trainer->name) ?>"
+                                    class="trainer-card__img" />
 
-                            <span class="badge badge--overlay badge--trainer trainer-card__badge">
-                                <?= e($trainer->name) ?>
-                            </span>
-                        </figure>
+                                <span class="badge badge--overlay badge--trainer trainer-card__badge">
+                                    <?= e($trainer->name) ?>
+                                </span>
+                            </figure>
+                        </a>
                     </article>
                 </li>
             <?php } ?>
