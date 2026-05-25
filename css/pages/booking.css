@@ -1,12 +1,29 @@
-main.booking-page { overflow: clip; }
+/* ── Schedule container ───────────────────────────────────── */
+#schedule .container { max-width: var(--booking-container-max-width); }
 
-.booking-page .container { max-width: 1500px; }
+/* ── Filters ──────────────────────────────────────────────── */
+.booking-filter--search { grid-column: 1 / -1; }
 
+/* ── Week navigation ──────────────────────────────────────── */
+.week-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.week-nav__label {
+  flex: 1;
+  text-align: center;
+  font-weight: var(--font-weight-semibold);
+}
 
 /* ── Selection strip ──────────────────────────────────────── */
 .selection-strip {
   display: grid;
-  grid-template-columns: minmax(18rem, 1.1fr) minmax(18rem, 1.25fr) minmax(22rem, 1.4fr);
+  grid-template-columns:
+    minmax(var(--booking-selection-min-width), var(--booking-selection-class-track))
+    minmax(var(--booking-selection-min-width), var(--booking-selection-meta-track))
+    minmax(var(--booking-selection-coach-min-width), var(--booking-selection-coach-track));
   overflow: hidden;
   border-radius: var(--radius-2xl);
 }
@@ -27,19 +44,18 @@ main.booking-page { overflow: clip; }
 
 .selection-strip__class .eyebrow::before { background: currentColor; }
 
-.selection-strip__class h2,
-.selection-strip__class h3 {
-  font-size: clamp(1.75rem, 2.5vw, 2.75rem);
-  line-height: 0.95;
-  letter-spacing: -0.04em;
+.selection-strip__class h2 {
+  font-size: var(--booking-selection-title-text);
+  line-height: var(--line-height-display-xl);
+  letter-spacing: var(--letter-spacing-display-md);
   color: var(--color-on-primary);
 }
 
 .selection-strip__class p {
-  max-width: 21rem;
-  margin: var(--space-6) 0 0;
+  max-width: var(--booking-selection-copy-max-width);
+  margin: var(--space-6) var(--space-0) var(--space-0);
   color: var(--color-white-trans-68);
-  line-height: 1.7;
+  line-height: var(--line-height-copy);
 }
 
 .selection-strip__meta {
@@ -67,19 +83,18 @@ main.booking-page { overflow: clip; }
 
 .coach-eyebrow { margin-bottom: var(--space-5); }
 
-/* ── Coach panel ─────────────────────────────────────────────── */
 .coach-panel {
   display: grid;
-  grid-template-columns: 6.8rem 1fr;
+  grid-template-columns: var(--booking-coach-image-size) var(--grid-fluid-track);
   gap: var(--space-6);
   align-items: center;
 }
 
 .coach-panel__image {
-  width: 6.8rem;
-  height: 6.8rem;
+  width: var(--booking-coach-image-size);
+  height: var(--booking-coach-image-size);
   object-fit: cover;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: var(--border-thick);
 }
 
@@ -91,12 +106,6 @@ main.booking-page { overflow: clip; }
   margin-bottom: var(--space-3);
 }
 
-.coach-panel__header h4 {
-  font-size: clamp(1.7rem, 2vw, 2.5rem);
-  line-height: 1;
-  color: var(--color-dark);
-}
-
 .coach-panel__pills {
   display: flex;
   flex-wrap: wrap;
@@ -105,11 +114,41 @@ main.booking-page { overflow: clip; }
 }
 
 .coach-panel p {
-  max-width: 28rem;
-  margin: 0;
+  max-width: var(--booking-coach-copy-max-width);
+  margin: var(--space-0);
   color: var(--color-text-muted);
-  line-height: 1.7;
+  line-height: var(--line-height-copy);
 }
 
+/* ── Enrollment badge ─────────────────────────────────────── */
+.enrollment-badge {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+}
 
+.enrollment-badge--enrolled { color: var(--color-green); }
 
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 1320px) {
+  .booking-hero__panel { flex-direction: column; align-items: flex-start; }
+  .booking-hero__stats { flex-wrap: wrap; }
+  .filters-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .booking-filter--search { grid-column: 1 / -1; }
+  .schedule-shell { overflow-x: auto; }
+  .schedule-table { min-width: var(--booking-schedule-table-min-width); }
+  .selection-strip { grid-template-columns: var(--grid-fluid-track); }
+  .selection-strip__meta,
+  .selection-strip__coach { border-left: none; border-top: var(--border-thin); }
+}
+
+@media (max-width: 860px) {
+  .booking-hero__panel { padding: var(--space-6); gap: var(--space-6); }
+  .booking-hero__stats { flex-direction: column; align-items: stretch; }
+  .filters-bar { grid-template-columns: var(--grid-fluid-track); }
+  .week-nav { flex-wrap: wrap; justify-content: center; }
+  .coach-panel { grid-template-columns: var(--grid-fluid-track); }
+}
+
+@media (max-width: 480px) {
+  .selection-strip__meta { grid-template-columns: var(--grid-fluid-track); }
+}

@@ -12,13 +12,13 @@ function drawHero(bool $isLoggedIn)
                 <span class="text-highlight">built for people</span>
             </h1>
             <?php if ($isLoggedIn) { ?>
-                <a href="../pages/booking.html" class="btn outline dark">Book a Class</a>
+                <a href="../pages/booking.php" class="btn outline dark">Book a Class</a>
             <?php } else { ?>
                 <a href="../pages/register.php" class="btn outline dark">Join Now</a>
             <?php } ?>
         </header>
 
-        <div class="hero-visuals">
+        <aside class="hero-visuals">
             <ul class="card card--dark hero-info-card">
                 <li><time datetime="06:00">6AM</time>-<time datetime="23:00">11PM</time></li>
                 <li>Functional zones</li>
@@ -28,7 +28,7 @@ function drawHero(bool $isLoggedIn)
             <figure class="hero-athlete">
                 <img src="../assets/img_2.png" alt="Female athlete training with dumbbells" />
             </figure>
-        </div>
+        </aside>
     </section>
 <?php } ?>
 
@@ -40,7 +40,7 @@ function drawHero(bool $isLoggedIn)
             <img class="about-img about-img--front" src="../assets/img_3.jpg" alt="Athlete performing rows" />
         </figure>
 
-        <div class="about-content">
+        <article class="about-content">
             <h2 id="about-heading" class="about-title text-display-lg">
                 WE BELIEVE<br />IN <em>Training</em>
             </h2>
@@ -68,8 +68,8 @@ function drawHero(bool $isLoggedIn)
                 </li>
             </ul>
 
-            <a href="../pages/booking.html" class="btn">View Our Services</a>
-        </div>
+            <a href="../pages/booking.php" class="btn">View Our Services</a>
+        </article>
     </section>
 <?php } ?>
 
@@ -86,9 +86,9 @@ function drawHero(bool $isLoggedIn)
                 <img src="../assets/img_5.png" alt="Athlete training with heavy dumbbells" class="plan-img" />
             <?php } ?>
 
-            <article class="plan-card plan-card--<?= $planType ?>">
+            <article class="plan-card plan-card--<?= e($planType) ?>">
                 <h3 class="plan-card__label">
-                    <?= htmlspecialchars(strtoupper($plan->name), ENT_QUOTES, 'UTF-8') ?>
+                    <?= e(strtoupper($plan->name)) ?>
                     <?php if ($plan->duration_months >= 12) { ?>
                         <span>(40% off)</span>
                     <?php } else { ?>
@@ -96,10 +96,10 @@ function drawHero(bool $isLoggedIn)
                     <?php } ?>
                 </h3>
                 <p class="plan-card__price">
-                    <strong>$<?= number_format($plan->getPricePerMonth(), 2) ?></strong>
+                    <strong>$<?= e(number_format($plan->getPricePerMonth(), 2)) ?></strong>
                     <span>per/mo</span>
                 </p>
-                <a href="../pages/register.php?plan=<?= $plan->id ?>" class="btn small">
+                <a href="../pages/register.php?plan=<?= e($plan->id) ?>" class="btn small">
                     Start 1 Month Free
                 </a>
             </article>
@@ -112,7 +112,7 @@ function drawHero(bool $isLoggedIn)
     <section class="classes container">
         <h2 id="classes-heading" class="section-title">Classes &amp; Trainers</h2>
 
-        <div class="classes-row">
+        <article class="classes-row">
             <figure class="card--media">
                 <span class="badge badge--overlay">Book / Train / Progress</span>
                 <img src="../assets/img_4.avif" alt="Gym internal classes" />
@@ -125,11 +125,11 @@ function drawHero(bool $isLoggedIn)
                     <strong>functional strength</strong> and
                     <strong>recovery</strong>.
                 </p>
-                <a href="../pages/booking.html" class="btn">Book Your Spot</a>
+                <a href="../pages/booking.php" class="btn">Book Your Spot</a>
             </div>
-        </div>
+        </article>
 
-        <div class="classes-row classes-row--reverse">
+        <article class="classes-row classes-row--reverse">
             <div class="classes-body">
                 <p class="classes-heading text-display-sm">
                     Our <strong>dedicated coaches</strong> are athletes themselves,
@@ -140,6 +140,6 @@ function drawHero(bool $isLoggedIn)
             <figure class="card--media">
                 <img src="../assets/img_1.jpg" alt="Our trainers and facilities" />
             </figure>
-        </div>
+        </article>
 </section>
 <?php } ?>

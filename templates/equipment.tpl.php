@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 function drawEquipmentHero(): void
 { ?>
-    <header class="container pt-nav--tight">
-        <section class="page-hero__panel">
+    <section class="container pt-nav--tight">
+        <header class="page-hero__panel">
             <hgroup>
                 <p class="eyebrow">Facilities</p>
                 <h1 class="display-title" id="equipment-heading">Our Equipment</h1>
@@ -27,8 +27,8 @@ function drawEquipmentHero(): void
                     <dd>1 type</dd>
                 </div>
             </dl>
-        </section>
-    </header>
+        </header>
+    </section>
 <?php }
 
 function drawEquipmentLayout(array $items): void
@@ -55,18 +55,18 @@ function drawEquipmentLayout(array $items): void
                 <details class="equipment-item card">
                     <summary class="equipment-item__head">
                         <span class="equipment-item__name">
-                            <?= htmlspecialchars($item->name, ENT_QUOTES, 'UTF-8') ?>
+                            <?= e($item->name) ?>
                         </span>
                         <span class="equipment-item__toggle">+</span>
                         <span class="equipment-item__badges">
-                            <span class="badge badge--tag equipment-badge--<?= htmlspecialchars($item->type, ENT_QUOTES, 'UTF-8') ?>">
-                                <?= htmlspecialchars(ucfirst($item->type), ENT_QUOTES, 'UTF-8') ?>
+                            <span class="badge badge--tag equipment-badge--<?= e($item->type) ?>">
+                                <?= e(ucfirst($item->type)) ?>
                             </span>
-                            <span class="badge equipment-badge--status--<?= htmlspecialchars($item->status, ENT_QUOTES, 'UTF-8') ?>">
-                                <?= htmlspecialchars(ucfirst($item->status), ENT_QUOTES, 'UTF-8') ?>
+                            <span class="badge equipment-badge--status--<?= e($item->status) ?>">
+                                <?= e(ucfirst($item->status)) ?>
                             </span>
                             <strong class="equipment-item__qty">
-                                <?= $item->total_quantity ?> units
+                                <?= e($item->total_quantity) ?> units
                             </strong>
                         </span>
                     </summary>
@@ -76,10 +76,10 @@ function drawEquipmentLayout(array $items): void
                             <?php foreach ($rooms as $room): ?>
                                 <li class="equipment-item__room">
                                     <span class="equipment-item__room-name">
-                                        <?= htmlspecialchars($room['name'], ENT_QUOTES, 'UTF-8') ?>
+                                        <?= e($room['name']) ?>
                                     </span>
                                     <span class="equipment-item__room-qty">
-                                        <?= $room['quantity'] ?> units
+                                        <?= e($room['quantity']) ?> units
                                     </span>
                                 </li>
                             <?php endforeach; ?>

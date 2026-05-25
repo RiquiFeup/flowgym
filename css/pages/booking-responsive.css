@@ -1,22 +1,21 @@
 /* ── Large tablet / smaller desktop ─────────────── */
 @media (max-width: 1320px) {
-
-  .booking-hero__panel {
+  .page-hero__panel {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  .booking-hero__copy { max-width: none; }
+  .page-hero__copy { max-width: none; }
 
-  .booking-hero__stats { flex-wrap: wrap; }
+  .page-hero__stats { flex-wrap: wrap; }
 
   .filters-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .booking-filter--search { grid-column: 1 / -1; }
 
   .schedule-shell { overflow-x: auto; }
-  .schedule-table { min-width: 82rem; }
+  .schedule-table { min-width: var(--booking-schedule-table-min-width); }
 
-  .selection-strip { grid-template-columns: 1fr; }
+  .selection-strip { grid-template-columns: var(--grid-fluid-track); }
 
   .selection-strip__meta,
   .selection-strip__coach {
@@ -27,18 +26,20 @@
 
 /* ── Tablet / large phone ────────────────────────── */
 @media (max-width: 860px) {
-  .booking-hero__panel {
+  .page-hero__panel {
     padding: var(--space-6);
     gap: var(--space-6);
   }
 
-  .booking-hero__stats {
+  .page-hero__stats {
     flex-direction: column;
     align-items: stretch;
-    width: 100%;
+    width: var(--width-full);
   }
 
-  .filters-bar { grid-template-columns: 1fr; }
+  .filters-bar { grid-template-columns: var(--grid-fluid-track); }
+
+  .week-nav { flex-wrap: wrap; justify-content: center; }
 
   .selection-strip__meta {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -46,23 +47,21 @@
 
   .selection-strip__class,
   .selection-strip__meta,
-  .selection-strip__coach {
-    padding: var(--space-6);
-  }
+  .selection-strip__coach { padding: var(--space-6); }
 
-  .coach-panel { grid-template-columns: 1fr; }
+  .coach-panel { grid-template-columns: var(--grid-fluid-track); }
 }
 
 /* ── Small phone ──────────────────────────────────── */
 @media (max-width: 480px) {
-  .booking-hero__panel {
+  .page-hero__panel {
     padding: var(--space-4) var(--space-5);
     border-radius: var(--radius-lg);
     border-left: var(--border-thin);
   }
 
   .selection-strip__meta {
-    grid-template-columns: 1fr;
+    grid-template-columns: var(--grid-fluid-track);
   }
 
   .filters-bar {

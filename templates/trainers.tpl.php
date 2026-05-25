@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 function drawTrainersHero(): void
 { ?>
-    <header class="container pt-nav--tight">
-        <section class="page-hero__panel">
+    <section class="container pt-nav--tight">
+        <header class="page-hero__panel">
             <hgroup>
                 <p class="eyebrow">The Best Team</p>
                 <h1 class="display-title" id="trainers-heading">Our Trainers</h1>
@@ -27,8 +27,8 @@ function drawTrainersHero(): void
                     <dd>20+ Active</dd>
                 </div>
             </dl>
-        </section>
-    </header>
+        </header>
+    </section>
 <?php }
 
 function drawTrainersFilters(): void
@@ -57,22 +57,22 @@ function drawTrainersList(array $trainers): void
 { ?>
     <section class="container trainers-list-section">
         <ul class="trainers-grid grid-3">
-            <?php foreach ($trainers as $trainer) { 
-                $photo_src = $trainer->photo 
-                    ? htmlspecialchars('../assets/' . $trainer->photo, ENT_QUOTES, 'UTF-8') 
+            <?php foreach ($trainers as $trainer) {
+                $photoSrc = $trainer->photo
+                    ? '../assets/' . $trainer->photo
                     : '../assets/profile-avatar.png';
             ?>
                 <li>
                     <article class="trainer-card card card--bare">
                         <figure class="trainer-card__figure card--media">
                             <img
-                                src="<?= $photo_src ?>"
-                                alt="Photo of <?= htmlspecialchars($trainer->name, ENT_QUOTES, 'UTF-8') ?>"
+                                src="<?= e($photoSrc) ?>"
+                                alt="Photo of <?= e($trainer->name) ?>"
                                 class="trainer-card__img"
                             />
 
                             <span class="badge badge--overlay badge--trainer trainer-card__badge">
-                                <?= htmlspecialchars($trainer->name, ENT_QUOTES, 'UTF-8') ?>
+                                <?= e($trainer->name) ?>
                             </span>
                         </figure>
                     </article>

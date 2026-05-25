@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 require_once(__DIR__ . '/../utils/session.php');
 
-function drawHeader(Session $session, string $page = ''): void
+function drawHeader(Session $session, string $page = '', array $extraCss = array(), string $mainClass = ''): void
 {
-    $safePage = preg_match('/^[a-z0-9_-]+$/', $page) ? $page : '';
+    $safePage    = preg_match('/^[a-z0-9_-]+$/', $page)      ? $page      : '';
+    $safeMain    = preg_match('/^[a-z0-9_-]+$/', $mainClass) ? $mainClass : '';
+    $safeExtraCss = array_filter($extraCss, fn($c) => preg_match('/^[a-z0-9_-]+$/', $c));
 ?>
     <!DOCTYPE html>
     <html lang="en">
@@ -18,11 +20,12 @@ function drawHeader(Session $session, string $page = ''): void
         <title>FlowGym</title>
         <link rel="stylesheet" href="../css/style.css">
         <?php if ($safePage !== '' && file_exists(__DIR__ . '/../css/pages/' . $safePage . '.css')) { ?>
-            <link rel="stylesheet" href="../css/pages/<?= htmlspecialchars($safePage, ENT_QUOTES, 'UTF-8') ?>.css">
+            <link rel="stylesheet" href="../css/pages/<?= e($safePage) ?>.css">
         <?php } ?>
-        <?php if ($safePage !== '' && file_exists(__DIR__ . '/../css/pages/' . $safePage . '-responsive.css')) { ?>
-            <link rel="stylesheet" href="../css/pages/<?= htmlspecialchars($safePage, ENT_QUOTES, 'UTF-8') ?>-responsive.css">
-        <?php } ?>
+        <?php foreach ($safeExtraCss as $extra) {
+            if (file_exists(__DIR__ . '/../css/pages/' . $extra . '.css')) { ?>
+                <link rel="stylesheet" href="../css/pages/<?= e($extra) ?>.css">
+        <?php } } ?>
         <?php if (file_exists(__DIR__ . '/../js/main.js')) { ?>
             <script src="../js/main.js" defer></script>
         <?php } ?>
@@ -41,7 +44,7 @@ function drawHeader(Session $session, string $page = ''): void
 
                 <ul class="nav-list">
                     <li><a href="../pages/home.php">Home</a></li>
-                    <li><a href="../pages/booking.html">Booking</a></li>
+                    <li><a href="../pages/booking.php">Booking</a></li>
                     <li><a href="../pages/equipment.php">Equipment</a></li>
                     <li><a href="../pages/trainers.php">Trainers</a></li>
                     <li><a href="../pages/plans.php">Plans</a></li>
@@ -58,15 +61,15 @@ function drawHeader(Session $session, string $page = ''): void
             </nav>
         </header>
 
-        <section id="messages">
+        <aside id="messages" aria-live="polite">
             <?php foreach ($session->getMessages() as $message) { ?>
-                <article class="message message--<?= htmlspecialchars((string)$message['type'], ENT_QUOTES, 'UTF-8') ?>">
-                    <?= htmlspecialchars((string)$message['text'], ENT_QUOTES, 'UTF-8') ?>
+                <article class="message message--<?= e($message['type']) ?>">
+                    <?= e($message['text']) ?>
                 </article>
             <?php } ?>
-        </section>
+        </aside>
 
-        <main id="main-content">
+        <main id="main-content"<?= $safeMain !== '' ? ' class="' . e($safeMain) . '"' : '' ?>>
         <?php
 }
 
@@ -77,14 +80,14 @@ function drawFooter(): void
 
         <footer class="footer" id="contact">
             <div class="footer-inner">
-                <div class="footer-brand">
+                <section class="footer-brand">
                     <a href="../pages/home.php" class="logo logo--light">FlowGym</a>
                     <p class="footer-tagline">Move Better. Live Better.</p>
-                </div>
+                </section>
 
                 <nav>
                     <ul class="footer-nav">
-                        <li><a href="../pages/booking.html">Booking</a></li>
+                        <li><a href="../pages/booking.php">Booking</a></li>
                         <li><a href="../pages/trainers.php">Trainers</a></li>
                         <li><a href="../pages/plans.php">Plans</a></li>
                     </ul>
@@ -118,15 +121,8 @@ function drawUserProfileButton(Session $session): void
         ? '../assets/' . $session->getPhoto()
         : '../assets/profile-avatar.png';
 ?>
-    <a href="../pages/edit-profile.php" class="avatar avatar--sm">
-        <img src="<?= htmlspecialchars($photo, ENT_QUOTES, 'UTF-8') ?>" alt="Profile avatar">
+    <a href="../pages/profile.php" class="avatar avatar--sm" aria-label="View profile">
+        <img src="<?= e($photo) ?>" alt="Profile">
     </a>
-    <form action="../actions/action_logout.php" method="post" class="logout-form">
-        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($session->getCsrf(), ENT_QUOTES, 'UTF-8') ?>">
-        <a href="../pages/profile.php" class="avatar avatar--sm" aria-label="View profile">
-            <img src="<?= htmlspecialchars($photo, ENT_QUOTES, 'UTF-8') ?>" alt="Profile avatar">
-        </a>
-        <button type="submit" class="btn secondary small">Logout</button>
-    </form>
 <?php
 }

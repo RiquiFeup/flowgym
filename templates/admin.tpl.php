@@ -14,11 +14,11 @@ function drawAdminHeader(Session $session, string $section = '', string $pageTit
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="FlowGym Admin Panel">
-    <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?> · FlowGym Admin</title>
+    <title><?= e($pageTitle) ?> · FlowGym Admin</title>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/admin.css">
     <?php if ($safeSection !== '' && file_exists(__DIR__ . '/../css/pages/' . $safeSection . '.css')): ?>
-        <link rel="stylesheet" href="../css/pages/<?= htmlspecialchars($safeSection, ENT_QUOTES, 'UTF-8') ?>.css">
+        <link rel="stylesheet" href="../css/pages/<?= e($safeSection) ?>.css">
     <?php endif; ?>
 </head>
 <body class="admin-body">
@@ -34,7 +34,7 @@ function drawAdminHeader(Session $session, string $section = '', string $pageTit
             <ul class="admin-nav__list">
                 <li>
                     <a href="../pages/equipment-management.php"
-                       class="admin-nav__item <?= $section === 'equipment-management' ? 'admin-nav__item--active' : '' ?>">
+                       class="admin-nav__item <?= e($section === 'equipment-management' ? 'admin-nav__item--active' : '') ?>">
                         <svg class="admin-nav__icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <rect x="2" y="4" width="16" height="2.5" rx="1.25" fill="currentColor"/>
                             <rect x="2" y="8.75" width="16" height="2.5" rx="1.25" fill="currentColor"/>
@@ -44,19 +44,12 @@ function drawAdminHeader(Session $session, string $section = '', string $pageTit
                     </a>
                 </li>
                 <li>
-                    <a href="../pages/users-management.php"
-                       class="admin-nav__item <?= $section === 'users-management' ? 'admin-nav__item--active' : '' ?>">
                     <span class="admin-nav__item admin-nav__item--disabled">
                         <svg class="admin-nav__icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <circle cx="10" cy="7" r="3.5" stroke="currentColor" stroke-width="1.5"/>
                             <path d="M3 17c0-3.314 3.134-6 7-6s7 2.686 7 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                         </svg>
                         Users
-                    </a>
-                </li>
-                <li>
-                    <a href="../pages/plans-management.php"
-                       class="admin-nav__item <?= $section === 'plans-management' ? 'admin-nav__item--active' : '' ?>">
                         <span class="admin-nav__soon">soon</span>
                     </span>
                 </li>
@@ -67,16 +60,12 @@ function drawAdminHeader(Session $session, string $section = '', string $pageTit
                             <path d="M7 7h6M7 10h6M7 13h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                         </svg>
                         Plans
-                    </a>
-                </li>
-                <li>
-                    <a href="../pages/classes-management.php"
-                       class="admin-nav__item <?= $section === 'classes-management' ? 'admin-nav__item--active' : '' ?>">
                         <span class="admin-nav__soon">soon</span>
                     </span>
                 </li>
                 <li>
-                    <span class="admin-nav__item admin-nav__item--disabled">
+                    <a href="../pages/classes-management.php"
+                       class="admin-nav__item <?= e($section === 'classes-management' ? 'admin-nav__item--active' : '') ?>">
                         <svg class="admin-nav__icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <rect x="2" y="3" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/>
                             <path d="M6 3v2M14 3v2M2 9h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
@@ -85,18 +74,11 @@ function drawAdminHeader(Session $session, string $section = '', string $pageTit
                     </a>
                 </li>
                 <li>
-                    <a href="../pages/reports.php"
-                       class="admin-nav__item <?= $section === 'reports' ? 'admin-nav__item--active' : '' ?>">
-                        <span class="admin-nav__soon">soon</span>
-                    </span>
-                </li>
-                <li>
                     <span class="admin-nav__item admin-nav__item--disabled">
                         <svg class="admin-nav__icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M3 17V9M7 17V5M11 17V11M15 17V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                         </svg>
                         Reports
-                    </a>
                         <span class="admin-nav__soon">soon</span>
                     </span>
                 </li>
@@ -110,13 +92,13 @@ function drawAdminHeader(Session $session, string $section = '', string $pageTit
                 : '../assets/profile-avatar.png';
             ?>
             <a href="../pages/edit-profile.php" class="admin-sidebar__user">
-                <img src="<?= htmlspecialchars($photo, ENT_QUOTES, 'UTF-8') ?>"
+                <img src="<?= e($photo) ?>"
                      alt="Profile"
                      class="admin-sidebar__avatar">
-                <span class="admin-sidebar__username"><?= htmlspecialchars($session->getName(), ENT_QUOTES, 'UTF-8') ?></span>
+                <span class="admin-sidebar__username"><?= e($session->getName()) ?></span>
             </a>
             <form action="../actions/action_logout.php" method="post">
-                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($session->getCsrf(), ENT_QUOTES, 'UTF-8') ?>">
+                <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>">
                 <button type="submit" class="admin-sidebar__logout">Log out</button>
             </form>
         </footer>
@@ -124,14 +106,14 @@ function drawAdminHeader(Session $session, string $section = '', string $pageTit
 
     <div class="admin-main">
         <header class="admin-topbar">
-            <h1 class="admin-topbar__title"><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></h1>
+            <h1 class="admin-topbar__title"><?= e($pageTitle) ?></h1>
             <a href="../pages/home.php" class="btn small outline dark">← Back to site</a>
         </header>
 
         <?php foreach ($session->getMessages() as $message): ?>
             <div class="admin-messages">
-                <article class="message message--<?= htmlspecialchars((string)$message['type'], ENT_QUOTES, 'UTF-8') ?>">
-                    <?= htmlspecialchars((string)$message['text'], ENT_QUOTES, 'UTF-8') ?>
+                <article class="message message--<?= e($message['type']) ?>">
+                    <?= e($message['text']) ?>
                 </article>
             </div>
         <?php endforeach; ?>

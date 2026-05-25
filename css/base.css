@@ -1,14 +1,14 @@
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
   color: var(--color-dark);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-logo);
 }
 
 p, li {
   font-family: var(--font-body);
   color: var(--color-text-muted);
-  line-height: 1.7;
+  line-height: var(--line-height-copy);
 }
 
 a {

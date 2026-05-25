@@ -14,29 +14,29 @@ function drawEquipmentForm(?Equipment $editing, array $rooms, array $assignments
 ?>
     <section class="mgmt-form-section">
         <div class="card mgmt-form-card">
-            <h2 class="card__title"><?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?></h2>
-            <form action="<?= htmlspecialchars($action, ENT_QUOTES, 'UTF-8') ?>"
+            <h2 class="card__title"><?= e($title) ?></h2>
+            <form action="<?= e($action) ?>"
                   method="post"
                   enctype="multipart/form-data"
                   class="mgmt-form">
-                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8') ?>">
+                <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
                 <?php if ($isEdit): ?>
-                    <input type="hidden" name="id" value="<?= $editing->id ?>">
+                    <input type="hidden" name="id" value="<?= e($editing->id) ?>">
                 <?php endif; ?>
 
                 <div class="mgmt-form__fields">
                     <div class="form-group">
                         <label class="form-label" for="name">Name</label>
                         <input class="form-input" id="name" type="text" name="name" required
-                               value="<?= $isEdit ? htmlspecialchars($editing->name, ENT_QUOTES, 'UTF-8') : '' ?>">
+                               value="<?= e($isEdit ? $editing->name : '') ?>">
                     </div>
 
                     <div class="form-group">
                         <label class="form-label" for="type">Type</label>
                         <select class="form-input" id="type" name="type" required>
                             <?php foreach (['cardio', 'strength', 'flexibility', 'other'] as $t): ?>
-                                <option value="<?= $t ?>" <?= ($isEdit && $editing->type === $t) ? 'selected' : '' ?>>
-                                    <?= ucfirst($t) ?>
+                                <option value="<?= e($t) ?>" <?= e(($isEdit && $editing->type === $t) ? 'selected' : '') ?>>
+                                    <?= e(ucfirst($t)) ?>
                                 </option>
                             <?php endforeach; ?>
                         </select>
@@ -46,8 +46,8 @@ function drawEquipmentForm(?Equipment $editing, array $rooms, array $assignments
                         <label class="form-label" for="status">Status</label>
                         <select class="form-input" id="status" name="status" required>
                             <?php foreach (['available', 'reserved', 'maintenance'] as $s): ?>
-                                <option value="<?= $s ?>" <?= ($isEdit && $editing->status === $s) ? 'selected' : '' ?>>
-                                    <?= ucfirst($s) ?>
+                                <option value="<?= e($s) ?>" <?= e(($isEdit && $editing->status === $s) ? 'selected' : '') ?>>
+                                    <?= e(ucfirst($s)) ?>
                                 </option>
                             <?php endforeach; ?>
                         </select>
@@ -55,12 +55,12 @@ function drawEquipmentForm(?Equipment $editing, array $rooms, array $assignments
 
                     <div class="form-group mgmt-form__full">
                         <label class="form-label" for="description">Description</label>
-                        <textarea class="form-input mgmt-textarea" id="description" name="description"><?= $isEdit ? htmlspecialchars($editing->description ?? '', ENT_QUOTES, 'UTF-8') : '' ?></textarea>
+                        <textarea class="form-input mgmt-textarea" id="description" name="description"><?= e($isEdit ? ($editing->description ?? '') : '') ?></textarea>
                     </div>
 
                     <div class="form-group mgmt-form__full">
                         <label class="form-label" for="photo">
-                            Photo <?= ($isEdit && $editing->photo) ? '(leave blank to keep current)' : '(optional)' ?>
+                            Photo <?= e(($isEdit && $editing->photo) ? '(leave blank to keep current)' : '(optional)') ?>
                         </label>
                         <input class="form-input" id="photo" type="file" name="photo" accept="image/jpeg,image/png,image/webp">
                     </div>
@@ -72,12 +72,12 @@ function drawEquipmentForm(?Equipment $editing, array $rooms, array $assignments
                         <div class="mgmt-rooms-grid">
                             <?php foreach ($rooms as $room): ?>
                                 <div class="form-group mgmt-room-item">
-                                    <label class="form-label" for="qty_<?= $room->id ?>">
-                                        <?= htmlspecialchars($room->name, ENT_QUOTES, 'UTF-8') ?>
+                                    <label class="form-label" for="qty_<?= e($room->id) ?>">
+                                        <?= e($room->name) ?>
                                     </label>
-                                    <input class="form-input" id="qty_<?= $room->id ?>"
-                                           type="number" name="quantities[<?= $room->id ?>]"
-                                           min="0" value="<?= $assignMap[$room->id] ?? 0 ?>">
+                                    <input class="form-input" id="qty_<?= e($room->id) ?>"
+                                           type="number" name="quantities[<?= e($room->id) ?>]"
+                                           min="0" value="<?= e($assignMap[$room->id] ?? 0) ?>">
                                 </div>
                             <?php endforeach; ?>
                         </div>
@@ -86,7 +86,7 @@ function drawEquipmentForm(?Equipment $editing, array $rooms, array $assignments
 
                 <footer class="mgmt-form__actions">
                     <button type="submit" class="btn">
-                        <?= $isEdit ? 'Save Changes' : 'Add Equipment' ?>
+                        <?= e($isEdit ? 'Save Changes' : 'Add Equipment') ?>
                     </button>
                     <?php if ($isEdit): ?>
                         <a href="../pages/equipment-management.php" class="btn outline dark">Cancel</a>
@@ -115,25 +115,25 @@ function drawEquipmentTable(array $items, string $csrf): void
                 <tbody>
                     <?php foreach ($items as $item): ?>
                         <tr>
-                            <td><?= htmlspecialchars($item->name, ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><?= e($item->name) ?></td>
                             <td>
-                                <span class="badge badge--tag equipment-badge--<?= htmlspecialchars($item->type, ENT_QUOTES, 'UTF-8') ?>">
-                                    <?= htmlspecialchars(ucfirst($item->type), ENT_QUOTES, 'UTF-8') ?>
+                                <span class="badge badge--tag equipment-badge--<?= e($item->type) ?>">
+                                    <?= e(ucfirst($item->type)) ?>
                                 </span>
                             </td>
                             <td>
-                                <span class="badge equipment-badge--status--<?= htmlspecialchars($item->status, ENT_QUOTES, 'UTF-8') ?>">
-                                    <?= htmlspecialchars(ucfirst($item->status), ENT_QUOTES, 'UTF-8') ?>
+                                <span class="badge equipment-badge--status--<?= e($item->status) ?>">
+                                    <?= e(ucfirst($item->status)) ?>
                                 </span>
                             </td>
-                            <td><?= $item->total_quantity ?></td>
+                            <td><?= e($item->total_quantity) ?></td>
                             <td class="mgmt-actions">
-                                <a href="../pages/equipment-management.php?edit=<?= $item->id ?>"
+                                <a href="../pages/equipment-management.php?edit=<?= e($item->id) ?>"
                                    class="btn small outline dark">Edit</a>
                                 <form action="../actions/action_delete_equipment.php" method="post"
-                                      onsubmit="return confirm('Delete <?= htmlspecialchars(addslashes($item->name), ENT_QUOTES, 'UTF-8') ?>?')">
-                                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8') ?>">
-                                    <input type="hidden" name="id" value="<?= $item->id ?>">
+                                      onsubmit="return confirm('Delete <?= e(addslashes($item->name)) ?>?')">
+                                    <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
+                                    <input type="hidden" name="id" value="<?= e($item->id) ?>">
                                     <button type="submit" class="btn small dark">Delete</button>
                                 </form>
                             </td>

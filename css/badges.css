@@ -4,22 +4,22 @@
 .badge--member,
 .badge--trainer,
 .badge--admin {
-  padding: 0.2em 0.75em;
+  padding: var(--badge-role-padding-block) var(--badge-role-padding-inline);
   font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-badge);
   text-transform: uppercase;
 }
 
 /* ── Homepage overlay badge (on card-media) ─────────────────── */
 .badge--overlay {
   position: absolute;
-  left: 1.35rem;
-  bottom: 1.35rem;
-  z-index: 2;
-  padding: 0.75rem 1rem;
+  left: var(--badge-overlay-offset);
+  bottom: var(--badge-overlay-offset);
+  z-index: var(--z-badge-overlay);
+  padding: var(--space-3) var(--space-4);
   background: var(--color-surface-trans-84);
-  border: 1px solid var(--color-primary-trans-16);
+  border: var(--border-width-sm) solid var(--color-primary-trans-16);
   color: var(--color-dark);
 }
 
@@ -27,43 +27,43 @@
 .badge--member {
   background: var(--color-green-trans-12);
   color: var(--color-green);
-  border: 1px solid var(--color-green-trans-16);
+  border: var(--border-width-sm) solid var(--color-green-trans-16);
 }
 
 .badge--trainer {
-  background: color-mix(in srgb, var(--color-gold-accent) 12%, transparent);
+  background: var(--badge-trainer-bg);
   color: var(--color-gold-accent);
-  border: 1px solid color-mix(in srgb, var(--color-gold-accent) 20%, transparent);
+  border: var(--border-width-sm) solid var(--badge-trainer-border);
 }
 
 .badge--admin {
   background: var(--color-dark-trans-8);
   color: var(--color-dark);
-  border: 1px solid color-mix(in srgb, var(--color-dark) 14%, transparent);
+  border: var(--border-width-sm) solid var(--badge-admin-border);
 }
 
 
 /* -- Tag/Chip variants -- */
 .badge--tag {
   gap: var(--space-2);
-  min-height: 2.25rem;
-  padding: 0.5rem 0.85rem;
+  min-height: var(--badge-tag-min-height);
+  padding: var(--space-2) var(--badge-tag-padding-inline);
   background: var(--color-green-trans-12);
   color: var(--color-green-dark);
-  border: 1px solid var(--color-green-trans-16);
+  border: var(--border-width-sm) solid var(--color-green-trans-16);
   font-size: var(--text-xs);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 .badge--tag.badge--dark {
   background: var(--color-white-trans-8);
-  color: color-mix(in srgb, var(--color-on-primary) 88%, transparent);
+  color: var(--badge-dark-text);
   border-color: var(--color-white-trans-8);
 }
 .badge--tag.badge-dot::before {
   content: "";
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
+  width: var(--badge-dot-size);
+  height: var(--badge-dot-size);
+  border-radius: var(--radius-pill);
   background: currentColor;
-  opacity: 0.9;
+  opacity: var(--badge-dot-opacity);
 }

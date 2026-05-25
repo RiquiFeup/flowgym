@@ -5,7 +5,7 @@ require_once(__DIR__ . '/../utils/session.php');
 $session = new Session();
 
 require_once(__DIR__ . '/../database/connection.db.php');
-require_once(__DIR__ . '/../database/User.class.php');
+require_once(__DIR__ . '/../database/user.class.php');
 require_once(__DIR__ . '/../templates/common.tpl.php');
 require_once(__DIR__ . '/../templates/profile.tpl.php');
 
@@ -26,5 +26,5 @@ $classBookings = User::getUpcomingClassBookings($db, $session->getUserId());
 $trainingBookings = User::getTrainingBookings($db, $session->getUserId());
 
 drawHeader($session, 'profile');
-drawUserProfile($profile, $classBookings, $trainingBookings);
+drawUserProfile($profile, $classBookings, $trainingBookings, $session->getCsrf());
 drawFooter();

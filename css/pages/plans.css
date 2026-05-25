@@ -24,13 +24,13 @@
 
 .plan-card__billed {
   font-size: var(--text-sm);
-  opacity: 0.55;
+  opacity: var(--plan-billed-opacity);
 }
 
 .plan-card__desc {
   font-size: var(--text-sm);
-  line-height: 1.65;
-  opacity: 0.75;
+  line-height: var(--line-height-card-subtitle);
+  opacity: var(--plan-desc-opacity);
   flex: 1;
 }
 
@@ -46,7 +46,7 @@
 .plans-compare-table .col-featured {
   background: var(--color-green-trans-8);
   color: var(--color-green-dark);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 .plans-compare-table thead .col-featured {
@@ -72,7 +72,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   color: var(--color-dark);
 }
 
@@ -82,12 +82,12 @@
   content: "+";
   flex-shrink: 0;
   font-size: var(--text-xl);
-  font-weight: 300;
+  font-weight: var(--font-weight-light);
   color: var(--color-green);
   transition: transform var(--transition-base);
 }
 
-.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item[open] summary::after { transform: rotate(var(--faq-icon-open-rotation)); }
 
 .faq-item p {
   margin-top: var(--space-4);
@@ -95,5 +95,15 @@
   border-top: var(--border-thin);
   font-size: var(--text-sm);
   color: var(--color-text-muted);
-  line-height: 1.8;
+  line-height: var(--line-height-relaxed);
+}
+
+@media (max-width: 860px) {
+  .plans-cards-grid { grid-template-columns: 1fr; }
+  .faq-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .plans-compare-wrap { overflow-x: auto; }
+  .plans-compare-table { min-width: var(--plans-compare-min-width); }
 }

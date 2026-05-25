@@ -1,7 +1,7 @@
 /* ── Page layout: map + list ─────────────────────────────── */
 .equipment-layout {
   display: grid;
-  grid-template-columns: 460px 1fr;
+  grid-template-columns: var(--equipment-layout-map-width) var(--grid-fluid-track);
   gap: var(--space-10);
   align-items: start;
   padding-block: var(--space-16);
@@ -19,8 +19,8 @@
 }
 
 .gym-map {
-  width: 100%;
-  aspect-ratio: 360 / 230;
+  width: var(--width-full);
+  aspect-ratio: var(--equipment-map-aspect-ratio);
   display: block;
 }
 
@@ -36,14 +36,14 @@
 
 /* ── Accordion item ──────────────────────────────────────── */
 .equipment-item {
-  padding: 0;
+  padding: var(--space-0);
   overflow: hidden;
   margin-bottom: var(--space-3);
 }
 
 .equipment-item__head {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: var(--grid-fluid-track) auto;
   grid-template-rows: auto auto;
   row-gap: var(--space-2);
   column-gap: var(--space-3);
@@ -59,7 +59,7 @@
   grid-column: 1;
   grid-row: 1;
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   color: var(--color-dark);
 }
 
@@ -70,20 +70,20 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.5rem;
-  height: 1.5rem;
+  width: var(--equipment-toggle-size);
+  height: var(--equipment-toggle-size);
   font-size: var(--text-lg);
-  font-weight: 300;
-  line-height: 1;
+  font-weight: var(--font-weight-light);
+  line-height: var(--line-height-none);
   color: var(--color-text-muted);
   border: var(--border-thin);
   border-radius: var(--radius-pill);
-  transition: transform 0.2s, color 0.2s, border-color 0.2s;
-  flex-shrink: 0;
+  transition: transform var(--equipment-toggle-transition), color var(--equipment-toggle-transition), border-color var(--equipment-toggle-transition);
+  flex-shrink: var(--flex-fixed);
 }
 
 details[open] .equipment-item__toggle {
-  transform: rotate(45deg);
+  transform: rotate(var(--equipment-toggle-rotation));
   color: var(--color-green-dark);
   border-color: var(--color-green-dark);
 }
@@ -100,7 +100,7 @@ details[open] .equipment-item__toggle {
 .equipment-item__qty {
   margin-left: auto;
   font-size: var(--text-xs);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   color: var(--color-text-muted);
   white-space: nowrap;
 }
@@ -130,7 +130,7 @@ details[open] .equipment-item__toggle {
 
 .equipment-item__room-qty {
   font-size: var(--text-sm);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   color: var(--color-green-dark);
 }
 
@@ -143,32 +143,32 @@ details[open] .equipment-item__toggle {
 
 /* ── Type badges — theme colours ─────────────────────────── */
 .equipment-badge--cardio {
-  background: color-mix(in srgb, var(--color-gold-accent) 14%, transparent);
-  color: color-mix(in srgb, var(--color-gold-accent) 85%, var(--color-dark));
-  border: 1px solid color-mix(in srgb, var(--color-gold-accent) 28%, transparent);
+  background: var(--color-equipment-cardio-bg);
+  color: var(--color-equipment-cardio-text);
+  border: var(--border-width-sm) solid var(--color-equipment-cardio-border);
 }
 
 .equipment-badge--flexibility {
-  background: color-mix(in srgb, #2e8b8b 12%, transparent);
-  color: #1a5252;
-  border: 1px solid color-mix(in srgb, #2e8b8b 22%, transparent);
+  background: var(--color-equipment-flexibility-bg);
+  color: var(--color-equipment-flexibility-text);
+  border: var(--border-width-sm) solid var(--color-equipment-flexibility-border);
 }
 
 .equipment-badge--other {
   background: var(--color-dark-trans-8);
   color: var(--color-text-muted);
-  border: 1px solid var(--color-dark-trans-12);
+  border: var(--border-width-sm) solid var(--color-dark-trans-12);
 }
 
 /* ── Status badges ────────────────────────────────────────── */
 .equipment-badge--status--available {
   background: var(--color-green-trans-12);
   color: var(--color-green-dark);
-  border: 1px solid var(--color-green-trans-16);
-  padding: 0.15em 0.6em;
+  border: var(--border-width-sm) solid var(--color-green-trans-16);
+  padding: var(--equipment-badge-padding-block) var(--equipment-badge-padding-inline);
   font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-form-legend);
   text-transform: uppercase;
   border-radius: var(--radius-pill);
 }
@@ -176,23 +176,59 @@ details[open] .equipment-item__toggle {
 .equipment-badge--status--maintenance {
   background: var(--color-error-trans-7);
   color: var(--color-error);
-  border: 1px solid var(--color-error-trans-18);
-  padding: 0.15em 0.6em;
+  border: var(--border-width-sm) solid var(--color-error-trans-18);
+  padding: var(--equipment-badge-padding-block) var(--equipment-badge-padding-inline);
   font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-form-legend);
   text-transform: uppercase;
   border-radius: var(--radius-pill);
 }
 
 .equipment-badge--status--reserved {
-  background: color-mix(in srgb, var(--color-gold-accent) 10%, transparent);
-  color: color-mix(in srgb, var(--color-gold-accent) 80%, var(--color-dark));
-  border: 1px solid color-mix(in srgb, var(--color-gold-accent) 22%, transparent);
-  padding: 0.15em 0.6em;
+  background: var(--color-equipment-reserved-bg);
+  color: var(--color-equipment-reserved-text);
+  border: var(--border-width-sm) solid var(--color-equipment-reserved-border);
+  padding: var(--equipment-badge-padding-block) var(--equipment-badge-padding-inline);
   font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-form-legend);
   text-transform: uppercase;
   border-radius: var(--radius-pill);
+}
+
+/* ≤ 1100px — mapa encolhe, lista mantém-se */
+@media (max-width: 1100px) {
+  .equipment-layout {
+    grid-template-columns: var(--equipment-layout-map-tablet-width) var(--grid-fluid-track);
+  }
+}
+
+/* ≤ 860px — passa a coluna única: mapa em cima, lista em baixo */
+@media (max-width: 860px) {
+  .equipment-layout {
+    grid-template-columns: var(--grid-fluid-track);
+  }
+
+  .equipment-map {
+    position: static;
+    max-width: var(--equipment-map-max-width);
+    margin-inline: auto;
+  }
+}
+
+/* ≤ 480px — padding reduzido nos items */
+@media (max-width: 480px) {
+  .equipment-layout {
+    padding-block: var(--space-10);
+    gap: var(--space-6);
+  }
+
+  .equipment-item__head {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .equipment-item__rooms {
+    padding: var(--space-3) var(--space-4);
+  }
 }

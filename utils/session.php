@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+function e($value): string
+{
+    return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
+}
+
 class Session
 {
     public function __construct()

@@ -24,7 +24,7 @@ if ($id <= 0) {
 }
 
 require_once __DIR__ . '/../database/connection.db.php';
-require_once __DIR__ . '/../database/Equipment.class.php';
+require_once __DIR__ . '/../database/equipment.class.php';
 
 $db = getDatabaseConnection();
 Equipment::delete($db, $id);

@@ -13,6 +13,6 @@ if ($session->isLoggedIn()) {
 require_once(__DIR__ . '/../templates/common.tpl.php');
 require_once(__DIR__ . '/../templates/auth.tpl.php');
 
-drawHeader($session, 'auth');
+drawHeader($session, 'register');
 drawRegisterForm($session);
 drawFooter();
