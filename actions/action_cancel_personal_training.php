@@ -1,0 +1,34 @@
+<?php
+
+declare(strict_types=1);
+
+require_once(__DIR__ . '/../utils/session.php');
+require_once(__DIR__ . '/../database/connection.db.php');
+require_once(__DIR__ . '/../database/personaltraining.class.php');
+
+$session = new Session();
+$trainerId = (int)($_POST['trainer_id'] ?? 0);
+$redirect = $trainerId > 0 ? '../pages/trainer_profile.php?id=' . $trainerId : '../pages/profile.php';
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !$session->validateCsrf($_POST['csrf_token'] ?? '')) {
+    $session->addMessage('error', 'Invalid request.');
+    header('Location: ' . $redirect);
+    exit;
+}
+
+if (!$session->isLoggedIn() || $session->getRole() !== 'member') {
+    $session->addMessage('error', 'Only members can cancel their training sessions.');
+    header('Location: ../pages/login.php');
+    exit;
+}
+
+$bookingId = (int)($_POST['booking_id'] ?? 0);
+$cancelled = $bookingId > 0
+    && PersonalTraining::cancelMemberBooking(getDatabaseConnection(), $session->getUserId(), $bookingId);
+
+$session->addMessage(
+    $cancelled ? 'success' : 'error',
+    $cancelled ? 'Personal training session cancelled.' : 'This session cannot be cancelled.'
+);
+header('Location: ' . $redirect);
+exit;

@@ -50,7 +50,7 @@ function drawUserProfile(UserProfile $profile, array $classBookings, array $trai
 
         <section class="container user-profile-grid">
             <?php drawUserClassBookings($classBookings); ?>
-            <?php drawUserTrainingOverview($trainingBookings); ?>
+            <?php drawUserTrainingOverview($trainingBookings, $csrf); ?>
             <?php drawUserMembershipSummary($profile); ?>
             <?php drawUserPhysicalStatsSummary($profile); ?>
         </section>
@@ -148,7 +148,7 @@ function drawUserPhysicalStatsSummary(UserProfile $profile): void
     </article>
 <?php }
 
-function drawUserTrainingOverview(array $trainingBookings): void
+function drawUserTrainingOverview(array $trainingBookings, string $csrf): void
 { ?>
     <article class="card user-profile-card user-profile-card--wide">
         <header class="card__header">
@@ -157,7 +157,7 @@ function drawUserTrainingOverview(array $trainingBookings): void
         </header>
 
         <div class="user-profile-card__body">
-            <?php drawUserTrainingBookingsList($trainingBookings); ?>
+            <?php drawUserTrainingBookingsList($trainingBookings, $csrf); ?>
         </div>
     </article>
 <?php }
@@ -202,7 +202,7 @@ function drawUserClassBookingsList(array $bookings): void
     <?php } ?>
 <?php }
 
-function drawUserTrainingBookingsList(array $bookings): void
+function drawUserTrainingBookingsList(array $bookings, string $csrf): void
 { ?>
     <?php if (count($bookings) === 0) { ?>
         <p class="profile-empty">No personal training sessions yet.</p>
@@ -223,6 +223,14 @@ function drawUserTrainingBookingsList(array $bookings): void
                         </span>
                     </p>
                     <span class="badge badge--tag"><?= e(ucfirst($booking->status)) ?></span>
+                    <?php if (in_array($booking->status, array('pending', 'confirmed'), true)
+                        && strtotime($booking->end_time) > time()) { ?>
+                        <form action="../actions/action_cancel_personal_training.php" method="post">
+                            <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
+                            <input type="hidden" name="booking_id" value="<?= e($booking->id) ?>">
+                            <button type="submit" class="btn outline small">Cancel</button>
+                        </form>
+                    <?php } ?>
                 </li>
             <?php } ?>
         </ul>
