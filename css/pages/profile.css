@@ -63,12 +63,19 @@
   opacity: var(--profile-bio-opacity);
 }
 
-.user-profile-edit {
+.user-profile-actions {
   grid-area: edit;
   display: flex;
-  width: max-content;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: center;
   justify-self: center;
   align-self: start;
+}
+
+.user-profile-edit {
+  display: flex;
+  width: max-content;
   padding-inline: var(--space-8);
   padding-block: var(--space-4);
 }

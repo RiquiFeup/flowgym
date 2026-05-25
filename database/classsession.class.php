@@ -19,6 +19,11 @@ class ClassSession
     public ?string $trainer_name;
     public ?string $room_name;
 
+    // Booking-specific fields (set after construction)
+    public ?string $difficulty_level        = null;
+    public ?int    $enrolled_count          = null;
+    public ?string $user_enrollment_status  = null;
+
     public function __construct(
         int $id,
         int $class_type_id,
@@ -147,5 +152,55 @@ class ClassSession
     {
         $stmt = $db->prepare('DELETE FROM class_sessions WHERE id = ?');
         $stmt->execute(array($id));
+    }
+
+    /**
+     * @return ClassSession[]
+     */
+    public static function getUpcomingSessionsWithEnrollment(PDO $db, ?int $memberId): array
+    {
+        $stmt = $db->prepare('
+            SELECT
+                cs.id, cs.class_type_id, cs.trainer_id, cs.room_id,
+                cs.start_time, cs.end_time, cs.capacity, cs.status,
+                ct.name AS class_name, ct.category, ct.difficulty_level,
+                u.name AS trainer_name,
+                r.name AS room_name,
+                (SELECT COUNT(*) FROM class_enrollments
+                 WHERE class_session_id = cs.id AND status != \'cancelled\') AS enrolled_count,
+                (SELECT status FROM class_enrollments
+                 WHERE class_session_id = cs.id AND member_id = ? LIMIT 1) AS user_enrollment_status
+            FROM class_sessions cs
+            JOIN class_types ct ON cs.class_type_id = ct.id
+            JOIN users u ON cs.trainer_id = u.id
+            JOIN rooms r ON cs.room_id = r.id
+            WHERE cs.status IN (\'scheduled\', \'ongoing\')
+              AND cs.start_time >= CURRENT_TIMESTAMP
+            ORDER BY cs.start_time ASC
+        ');
+        $stmt->execute(array($memberId));
+
+        $sessions = array();
+        while ($row = $stmt->fetch()) {
+            $s = new ClassSession(
+                (int)$row['id'],
+                (int)$row['class_type_id'],
+                (int)$row['trainer_id'],
+                (int)$row['room_id'],
+                $row['start_time'],
+                $row['end_time'],
+                (int)$row['capacity'],
+                $row['status'],
+                $row['class_name'],
+                $row['category'],
+                $row['trainer_name'],
+                $row['room_name']
+            );
+            $s->difficulty_level       = $row['difficulty_level'];
+            $s->enrolled_count         = (int)$row['enrolled_count'];
+            $s->user_enrollment_status = $row['user_enrollment_status'];
+            $sessions[] = $s;
+        }
+        return $sessions;
     }
 }

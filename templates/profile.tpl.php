@@ -43,10 +43,10 @@ function profilePageBio(UserProfile $profile): string
     return 'FlowGym member since ' . $memberSince . '. Training with the ' . $plan . ' plan and keeping progress, classes, and personal sessions in one place.';
 }
 
-function drawUserProfile(UserProfile $profile, array $classBookings, array $trainingBookings): void
+function drawUserProfile(UserProfile $profile, array $classBookings, array $trainingBookings, string $csrf): void
 { ?>
     <section class="user-profile-page pt-nav--compact">
-        <?php drawUserProfileHero($profile); ?>
+        <?php drawUserProfileHero($profile, $csrf); ?>
 
         <section class="container user-profile-grid" aria-label="Gym activity">
             <?php drawUserClassBookings($classBookings); ?>
@@ -57,7 +57,7 @@ function drawUserProfile(UserProfile $profile, array $classBookings, array $trai
     </section>
 <?php }
 
-function drawUserProfileHero(UserProfile $profile): void
+function drawUserProfileHero(UserProfile $profile, string $csrf): void
 {
     $photo = $profile->photo !== null ? '../assets/' . $profile->photo : '../assets/profile-avatar.png';
 ?>
@@ -76,7 +76,13 @@ function drawUserProfileHero(UserProfile $profile): void
             <?= e(profilePageBio($profile)) ?>
         </p>
 
-        <a href="../pages/edit-profile.php" class="btn dark user-profile-edit">Edit profile</a>
+        <div class="user-profile-actions">
+            <a href="../pages/edit-profile.php" class="btn dark user-profile-edit">Edit profile</a>
+            <form action="../actions/action_logout.php" method="post">
+                <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
+                <button type="submit" class="btn outline">Logout</button>
+            </form>
+        </div>
 
         <dl class="profile-stats profile-stats--center card card--bare user-profile-stats">
             <div class="stat-box">
@@ -161,7 +167,7 @@ function drawUserClassBookings(array $bookings): void
     <article class="card user-profile-card user-profile-card--wide">
         <header class="card__header">
             <h2 class="card__title" id="classes-heading">Class Bookings</h2>
-            <a href="../pages/booking.html" class="btn ghost">Book class</a>
+            <a href="../pages/booking.php" class="btn ghost">Book class</a>
         </header>
 
         <div class="user-profile-card__body">

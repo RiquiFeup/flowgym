@@ -26,5 +26,5 @@ $classBookings = User::getUpcomingClassBookings($db, $session->getUserId());
 $trainingBookings = User::getTrainingBookings($db, $session->getUserId());
 
 drawHeader($session, 'profile');
-drawUserProfile($profile, $classBookings, $trainingBookings);
+drawUserProfile($profile, $classBookings, $trainingBookings, $session->getCsrf());
 drawFooter();

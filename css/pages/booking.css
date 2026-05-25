@@ -2,6 +2,43 @@ main.booking-page { overflow: clip; }
 
 .booking-page .container { max-width: var(--booking-container-max-width); }
 
+/* ── Filters ──────────────────────────────────────────────── */
+.booking-filters-wrap { margin-bottom: var(--space-6); }
+
+.booking-filter--search { grid-column: 1 / -1; }
+
+/* ── Day sections ─────────────────────────────────────────── */
+.booking-day { margin-bottom: var(--space-8); }
+
+.booking-day__title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.booking-day__date {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-muted);
+}
+
+/* ── Class card (booking context — remove table-cell sizing) ── */
+.booking-class-card {
+  height: auto;
+  margin-top: 0;
+}
+
+/* ── Booking form inside card ─────────────────────────────── */
+.booking-card__form { margin-top: var(--space-1); }
+
+/* ── Empty state ──────────────────────────────────────────── */
+.booking-empty {
+  padding: var(--space-12) 0;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+}
+
 
 /* ── Selection strip ──────────────────────────────────────── */
 .selection-strip {

@@ -38,7 +38,7 @@ function drawHeader(Session $session, string $page = ''): void
 
                 <ul class="nav-list">
                     <li><a href="../pages/home.php">Home</a></li>
-                    <li><a href="../pages/booking.html">Booking</a></li>
+                    <li><a href="../pages/booking.php">Booking</a></li>
                     <li><a href="../pages/equipment.php">Equipment</a></li>
                     <li><a href="../pages/trainers.php">Trainers</a></li>
                     <li><a href="../pages/plans.php">Plans</a></li>
@@ -81,7 +81,7 @@ function drawFooter(): void
 
                 <nav>
                     <ul class="footer-nav">
-                        <li><a href="../pages/booking.html">Booking</a></li>
+                        <li><a href="../pages/booking.php">Booking</a></li>
                         <li><a href="../pages/trainers.php">Trainers</a></li>
                         <li><a href="../pages/plans.php">Plans</a></li>
                     </ul>
@@ -115,15 +115,8 @@ function drawUserProfileButton(Session $session): void
         ? '../assets/' . $session->getPhoto()
         : '../assets/profile-avatar.png';
 ?>
-    <a href="../pages/edit-profile.php" class="avatar avatar--sm">
-        <img src="<?= e($photo) ?>" alt="Profile avatar">
+    <a href="../pages/profile.php" class="avatar avatar--sm" aria-label="View profile">
+        <img src="<?= e($photo) ?>" alt="Profile">
     </a>
-    <form action="../actions/action_logout.php" method="post" class="logout-form">
-        <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>">
-        <a href="../pages/profile.php" class="avatar avatar--sm" aria-label="View profile">
-            <img src="<?= e($photo) ?>" alt="Profile avatar">
-        </a>
-        <button type="submit" class="btn secondary small">Logout</button>
-    </form>
 <?php
 }
