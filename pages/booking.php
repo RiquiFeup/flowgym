@@ -104,7 +104,7 @@ $dayNames = array('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Satur
 $prevWeek = date('Y-m-d', $mondayTs - 7 * 86400);
 $nextWeek = date('Y-m-d', $mondayTs + 7 * 86400);
 
-drawHeader($session, 'booking');
+drawHeader($session, 'booking', array('booking-responsive'), 'booking-page');
 drawBookingHero($weekStats);
 drawBookingSchedule(
     $days, $dayNames, $todayColIdx, $grid,

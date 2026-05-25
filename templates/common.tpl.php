@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 require_once(__DIR__ . '/../utils/session.php');
 
-function drawHeader(Session $session, string $page = ''): void
+function drawHeader(Session $session, string $page = '', array $extraCss = array(), string $mainClass = ''): void
 {
-    $safePage = preg_match('/^[a-z0-9_-]+$/', $page) ? $page : '';
+    $safePage    = preg_match('/^[a-z0-9_-]+$/', $page)      ? $page      : '';
+    $safeMain    = preg_match('/^[a-z0-9_-]+$/', $mainClass) ? $mainClass : '';
+    $safeExtraCss = array_filter($extraCss, fn($c) => preg_match('/^[a-z0-9_-]+$/', $c));
 ?>
     <!DOCTYPE html>
     <html lang="en">
@@ -20,6 +22,10 @@ function drawHeader(Session $session, string $page = ''): void
         <?php if ($safePage !== '' && file_exists(__DIR__ . '/../css/pages/' . $safePage . '.css')) { ?>
             <link rel="stylesheet" href="../css/pages/<?= e($safePage) ?>.css">
         <?php } ?>
+        <?php foreach ($safeExtraCss as $extra) {
+            if (file_exists(__DIR__ . '/../css/pages/' . $extra . '.css')) { ?>
+                <link rel="stylesheet" href="../css/pages/<?= e($extra) ?>.css">
+        <?php } } ?>
         <?php if (file_exists(__DIR__ . '/../js/main.js')) { ?>
             <script src="../js/main.js" defer></script>
         <?php } ?>
@@ -63,7 +69,7 @@ function drawHeader(Session $session, string $page = ''): void
             <?php } ?>
         </aside>
 
-        <main id="main-content">
+        <main id="main-content"<?= $safeMain !== '' ? ' class="' . e($safeMain) . '"' : '' ?>>
         <?php
 }
 
