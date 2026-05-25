@@ -123,8 +123,11 @@ function drawUserProfileButton(Session $session): void
     $photo = $session->getPhoto() !== null
         ? '../assets/' . $session->getPhoto()
         : '../assets/profile-avatar.png';
+    $profileHref = $session->getRole() === 'trainer'
+        ? '../pages/trainer_profile.php?id=' . $session->getUserId()
+        : '../pages/profile.php';
 ?>
-    <a href="../pages/profile.php" class="avatar avatar--sm">
+    <a href="<?= e($profileHref) ?>" class="avatar avatar--sm">
         <img src="<?= e($photo) ?>" alt="Profile">
     </a>
 <?php

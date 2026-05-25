@@ -144,18 +144,31 @@ CREATE TABLE IF NOT EXISTS reviews (
     FOREIGN KEY (class_session_id) REFERENCES class_sessions(id) ON DELETE CASCADE
 );
 
-
-CREATE TABLE IF NOT EXISTS personal_training_bookings (
+CREATE TABLE IF NOT EXISTS trainer_availability_slots (
     id         INTEGER  PRIMARY KEY AUTOINCREMENT,
-    member_id  INTEGER  NOT NULL,
     trainer_id INTEGER  NOT NULL,
     start_time DATETIME NOT NULL,
     end_time   DATETIME NOT NULL,
-    status     TEXT     NOT NULL DEFAULT 'pending'
-                        CHECK (status IN ('pending', 'confirmed', 'cancelled', 'completed')),
-    notes      TEXT     DEFAULT NULL,
+    is_active  INTEGER  NOT NULL DEFAULT 1
+                       CHECK (is_active IN (0, 1)),
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CHECK (end_time > start_time),
-    FOREIGN KEY (member_id)  REFERENCES users(id) ON DELETE CASCADE,
-    FOREIGN KEY (trainer_id) REFERENCES users(id) ON DELETE RESTRICT
+    FOREIGN KEY (trainer_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS personal_training_bookings (
+    id                   INTEGER  PRIMARY KEY AUTOINCREMENT,
+    member_id            INTEGER  NOT NULL,
+    trainer_id           INTEGER  NOT NULL,
+    availability_slot_id INTEGER  DEFAULT NULL,
+    start_time           DATETIME NOT NULL,
+    end_time             DATETIME NOT NULL,
+    status               TEXT     NOT NULL DEFAULT 'pending'
+                                  CHECK (status IN ('pending', 'confirmed', 'cancelled', 'completed')),
+    notes                TEXT     DEFAULT NULL,
+    created_at           DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CHECK (end_time > start_time),
+    FOREIGN KEY (member_id)            REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (trainer_id)           REFERENCES users(id) ON DELETE RESTRICT,
+    FOREIGN KEY (availability_slot_id) REFERENCES trainer_availability_slots(id) ON DELETE SET NULL
 );

@@ -6,21 +6,30 @@ class Trainer
 {
     public int $id;
     public string $name;
+    public string $username;
     public ?string $photo;
+    public ?string $bio;
     public ?string $specializations;
+    public ?string $certifications;
     public int $years_experience;
 
     public function __construct(
         int $id,
         string $name,
+        string $username,
         ?string $photo,
+        ?string $bio,
         ?string $specializations,
+        ?string $certifications,
         int $years_experience
     ) {
         $this->id                = $id;
         $this->name              = $name;
+        $this->username          = $username;
         $this->photo             = $photo;
+        $this->bio               = $bio;
         $this->specializations   = $specializations;
+        $this->certifications    = $certifications;
         $this->years_experience  = $years_experience;
     }
 
@@ -30,8 +39,11 @@ class Trainer
             SELECT
                 u.id,
                 u.name,
+                u.username,
                 u.photo,
+                t.bio,
                 t.specializations,
+                t.certifications,
                 t.years_experience
             FROM users u
             JOIN trainers t ON t.user_id = u.id
@@ -46,12 +58,123 @@ class Trainer
             $trainers[] = new Trainer(
                 (int)$row['id'],
                 $row['name'],
+                $row['username'],
                 $row['photo'],
+                $row['bio'],
                 $row['specializations'],
+                $row['certifications'],
                 (int)$row['years_experience']
             );
         }
 
         return $trainers;
+    }
+
+    public static function getById(PDO $db, int $id): ?Trainer
+    {
+        $stmt = $db->prepare('
+            SELECT u.id, u.name, u.username, u.photo, t.bio,
+                   t.specializations, t.certifications, t.years_experience
+            FROM users u
+            JOIN trainers t ON t.user_id = u.id
+            WHERE u.id = ? AND u.is_active = 1 AND u.role = \'trainer\'
+        ');
+        $stmt->execute(array($id));
+        $row = $stmt->fetch();
+
+        if (!$row) {
+            return null;
+        }
+
+        return new Trainer(
+            (int)$row['id'],
+            $row['name'],
+            $row['username'],
+            $row['photo'],
+            $row['bio'],
+            $row['specializations'],
+            $row['certifications'],
+            (int)$row['years_experience']
+        );
+    }
+
+    public static function updatePublicProfile(
+        PDO $db,
+        int $trainerId,
+        ?string $bio,
+        ?string $specializations,
+        ?string $certifications,
+        int $yearsExperience
+    ): void {
+        $stmt = $db->prepare('
+            UPDATE trainers
+            SET bio = ?, specializations = ?, certifications = ?, years_experience = ?
+            WHERE user_id = ?
+        ');
+        $stmt->execute(array($bio, $specializations, $certifications, $yearsExperience, $trainerId));
+    }
+
+    public static function getTaughtClasses(PDO $db, int $trainerId): array
+    {
+        $stmt = $db->prepare('
+            SELECT DISTINCT ct.name, ct.category, ct.difficulty_level, ct.description
+            FROM class_sessions cs
+            JOIN class_types ct ON ct.id = cs.class_type_id
+            WHERE cs.trainer_id = ?
+            ORDER BY ct.name ASC
+        ');
+        $stmt->execute(array($trainerId));
+        return $stmt->fetchAll();
+    }
+
+    public static function getAssignedSchedule(PDO $db, int $trainerId): array
+    {
+        $stmt = $db->prepare('
+            SELECT cs.id, cs.start_time, cs.end_time, cs.status, cs.capacity,
+                   ct.name AS class_name, r.name AS room_name,
+                   (SELECT COUNT(*) FROM class_enrollments ce
+                    WHERE ce.class_session_id = cs.id AND ce.status = \'enrolled\') AS enrolled_count
+            FROM class_sessions cs
+            JOIN class_types ct ON ct.id = cs.class_type_id
+            JOIN rooms r ON r.id = cs.room_id
+            WHERE cs.trainer_id = ?
+            ORDER BY cs.start_time DESC
+        ');
+        $stmt->execute(array($trainerId));
+        return $stmt->fetchAll();
+    }
+
+    public static function getRoster(PDO $db, int $trainerId, int $classSessionId): array
+    {
+        $stmt = $db->prepare('
+            SELECT ce.status, u.name, u.email
+            FROM class_enrollments ce
+            JOIN users u ON u.id = ce.member_id
+            JOIN class_sessions cs ON cs.id = ce.class_session_id
+            WHERE cs.id = ? AND cs.trainer_id = ? AND ce.status != \'cancelled\'
+            ORDER BY ce.status ASC, u.name ASC
+        ');
+        $stmt->execute(array($classSessionId, $trainerId));
+        return $stmt->fetchAll();
+    }
+
+    public static function updateOwnedClassStatus(PDO $db, int $trainerId, int $sessionId, string $newStatus): bool
+    {
+        $stmt = $db->prepare('SELECT status FROM class_sessions WHERE id = ? AND trainer_id = ?');
+        $stmt->execute(array($sessionId, $trainerId));
+        $current = $stmt->fetchColumn();
+
+        $allowed = array(
+            'scheduled' => array('ongoing', 'cancelled'),
+            'ongoing' => array('completed', 'cancelled'),
+        );
+
+        if (!is_string($current) || !isset($allowed[$current]) || !in_array($newStatus, $allowed[$current], true)) {
+            return false;
+        }
+
+        $stmt = $db->prepare('UPDATE class_sessions SET status = ? WHERE id = ? AND trainer_id = ?');
+        $stmt->execute(array($newStatus, $sessionId, $trainerId));
+        return true;
     }
 }

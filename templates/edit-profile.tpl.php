@@ -38,19 +38,59 @@ function getProfileSubscriptionEndDate(UserProfile $profile): string
     return 'Renews ' . formatProfileDate($profile->subscription_end_date, 'j F Y');
 }
 
-function drawEditProfile(UserProfile $profile, Session $session): void
+function drawEditProfile(UserProfile $profile, ?Trainer $trainer, Session $session): void
 { ?>
     <section class="profile-page pt-nav--compact">
         <?php drawProfileHero($profile); ?>
 
         <section class="container grid-sidebar">
-            <?php drawProfileForm($profile, $session); ?>
+            <section class="stack-md">
+                <?php drawProfileForm($profile, $session); ?>
+                <?php if ($trainer !== null) { ?>
+                    <?php drawTrainerPublicProfileForm($trainer, $session); ?>
+                <?php } ?>
+            </section>
 
             <aside class="profile-sidebar">
                 <?php drawMembershipPanel($profile); ?>
                 <?php drawPhysicalStatsForm($profile, $session); ?>
             </aside>
         </section>
+    </section>
+<?php }
+
+function drawTrainerPublicProfileForm(Trainer $trainer, Session $session): void
+{ ?>
+    <section class="card">
+        <header class="card__header">
+            <h2 class="card__title">Trainer Profile</h2>
+            <a href="../pages/trainer_profile.php?id=<?= e($trainer->id) ?>" class="btn ghost small">View page</a>
+        </header>
+        <form class="form" action="../actions/action_update_trainer_profile.php" method="post">
+            <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>">
+            <div class="form-group">
+                <label class="form-label" for="trainer-bio">Bio</label>
+                <textarea class="form-input" id="trainer-bio" name="bio" rows="4" maxlength="600"><?= e($trainer->bio ?? '') ?></textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="trainer-specializations">Specializations</label>
+                <input class="form-input" id="trainer-specializations" name="specializations" type="text"
+                    value="<?= e($trainer->specializations ?? '') ?>" placeholder="strength, mobility, hiit">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="trainer-certifications">Certifications</label>
+                <input class="form-input" id="trainer-certifications" name="certifications" type="text"
+                    value="<?= e($trainer->certifications ?? '') ?>" placeholder="NASM-CPT, First Aid">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="trainer-experience">Years of experience</label>
+                <input class="form-input" id="trainer-experience" name="years_experience" type="number"
+                    min="0" max="70" required value="<?= e($trainer->years_experience) ?>">
+            </div>
+            <footer class="form-actions">
+                <button type="submit" class="btn dark">Update trainer profile</button>
+            </footer>
+        </form>
     </section>
 <?php }
 
