@@ -39,8 +39,7 @@ function drawEquipmentLayout(array $items): void
             <h2 class="equipment-map__title eyebrow">Floor Plan</h2>
             <object class="gym-map"
                     data="../assets/map.svg"
-                    type="image/svg+xml"
-                    aria-label="Gym floor plan">
+                    type="image/svg+xml">
             </object>
             <p class="equipment-map__note">Cycling Studio is located on the 1st floor.</p>
         </aside>

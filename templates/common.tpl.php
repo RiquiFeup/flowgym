@@ -36,7 +36,7 @@ function drawHeader(Session $session, string $page = '', array $extraCss = array
             <nav class="navbar">
                 <input type="checkbox" id="nav-toggle" class="nav-toggle__input">
                 <a href="../pages/home.php" class="logo">FlowGym</a>
-                <label for="nav-toggle" class="nav-toggle__btn" aria-label="Toggle navigation">
+                <label for="nav-toggle" class="nav-toggle__btn">
                     <span class="nav-toggle__bar"></span>
                     <span class="nav-toggle__bar"></span>
                     <span class="nav-toggle__bar"></span>
@@ -49,6 +49,9 @@ function drawHeader(Session $session, string $page = '', array $extraCss = array
                     <li><a href="../pages/trainers.php">Trainers</a></li>
                     <li><a href="../pages/plans.php">Plans</a></li>
                     <li><a href="#contact">Contact</a></li>
+                    <?php if ($session->isLoggedIn() && $session->getRole() === 'admin'): ?>
+                        <li><a href="../pages/equipment-management.php">Admin</a></li>
+                    <?php endif; ?>
                 </ul>
 
                 <?php
@@ -61,7 +64,7 @@ function drawHeader(Session $session, string $page = '', array $extraCss = array
             </nav>
         </header>
 
-        <aside id="messages" aria-live="polite">
+        <aside id="messages">
             <?php foreach ($session->getMessages() as $message) { ?>
                 <article class="message message--<?= e($message['type']) ?>">
                     <?= e($message['text']) ?>
@@ -121,7 +124,7 @@ function drawUserProfileButton(Session $session): void
         ? '../assets/' . $session->getPhoto()
         : '../assets/profile-avatar.png';
 ?>
-    <a href="../pages/profile.php" class="avatar avatar--sm" aria-label="View profile">
+    <a href="../pages/profile.php" class="avatar avatar--sm">
         <img src="<?= e($photo) ?>" alt="Profile">
     </a>
 <?php

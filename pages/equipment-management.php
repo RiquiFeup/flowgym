@@ -28,4 +28,4 @@ $assignments = $editing ? Equipment::getRoomAssignments($db, $editing->id) : [];
 drawAdminHeader($session, 'equipment-management', 'Equipment Management');
 drawEquipmentForm($editing, $rooms, $assignments, $session->getCsrf());
 drawEquipmentTable($items, $session->getCsrf());
-drawAdminFooter();
+closeAdminPage();

@@ -43,6 +43,15 @@ class Session
         return $_SESSION['role'] ?? '';
     }
 
+    public function requireAdmin(): void
+    {
+        if ($this->getRole() !== 'admin') {
+            $this->addMessage('error', 'Acesso negado: privilégios insuficientes.');
+            header('Location: ../pages/home.php');
+            exit;
+        }
+    }
+
     public function getCsrf(): string
     {
         return $this->ensureCsrf();

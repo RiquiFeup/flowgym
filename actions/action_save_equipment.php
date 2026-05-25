@@ -10,11 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !$session->validateCsrf($_POST['csr
     exit;
 }
 
-if ($session->getRole() !== 'admin') {
-    $session->addMessage('error', 'Access denied.');
-    header('Location: ../pages/home.php');
-    exit;
-}
+$session->requireAdmin();
 
 require_once __DIR__ . '/../database/connection.db.php';
 require_once __DIR__ . '/../database/equipment.class.php';
