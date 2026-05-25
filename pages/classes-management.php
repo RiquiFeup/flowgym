@@ -36,12 +36,6 @@ if (isset($_GET['edit_session']) && is_numeric($_GET['edit_session'])) {
     $editingSession = ClassSession::getClassSession($db, (int)$_GET['edit_session']);
 }
 
-$scheduleByDay = [];
-foreach ($sessions as $classSession) {
-    $date = date('Y-m-d', strtotime($classSession->start_time));
-    $scheduleByDay[$date][] = $classSession;
-}
-ksort($scheduleByDay);
 
 $csrf = $session->getCsrf();
 
@@ -53,6 +47,5 @@ drawClassTypeTable($types, $csrf);
 drawClassSessionForm($editingSession, $types, $trainers, $rooms, $csrf);
 drawClassSessionTable($sessions, $csrf);
 
-drawClassSchedule($scheduleByDay);
 
 drawAdminFooter();

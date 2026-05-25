@@ -103,17 +103,7 @@ a.admin-nav__item:hover {
   flex-shrink: var(--flex-fixed);
 }
 
-.admin-nav__soon {
-  margin-left: auto;
-  font-size: var(--admin-soon-text);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: var(--admin-soon-letter-spacing);
-  text-transform: uppercase;
-  color: var(--color-gold-accent);
-  background: var(--color-gold-accent-trans-16);
-  padding: var(--admin-soon-padding-block) var(--admin-soon-padding-inline);
-  border-radius: var(--radius-pill);
-}
+
 
 /* ── Sidebar footer (user + logout) ──────────────────── */
 .admin-sidebar__footer {

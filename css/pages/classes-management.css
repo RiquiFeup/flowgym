@@ -1,8 +1,0 @@
-/* Classes management page — page-specific overrides only.
-   Shared .mgmt-* rules live in css/admin.css.
-   Schedule card rules (.schedule-day-card, .schedule-grid, .schedule-item, …) live in css/cards.css. */
-
-.schedule-overview {
-  display: flex;
-  flex-direction: column;
-}
