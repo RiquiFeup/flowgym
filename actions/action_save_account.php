@@ -38,7 +38,7 @@ $passwordConfirm = (string)($_POST['password_confirm'] ?? '');
 $isActive = (int)($_POST['is_active'] ?? 1) === 1 ? 1 : 0;
 $redirect = '../pages/account-management.php' . ($id > 0 ? '?edit=' . $id : '');
 
-if ((!$isEdit && !in_array($role, array('member', 'trainer'), true))
+if ((!$isEdit && !in_array($role, array('member', 'trainer', 'admin'), true))
     || $name === ''
     || !preg_match('/^[a-z0-9_.-]{3,30}$/', $username)
     || !filter_var($email, FILTER_VALIDATE_EMAIL)) {

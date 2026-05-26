@@ -14,7 +14,7 @@ function drawAccountForm(?array $editing, array $plans, Session $session): void
                 <div>
                     <h2 class="card__title"><?= e($isEdit ? 'Edit Account' : 'Create Account') ?></h2>
                     <p class="account-card-copy">
-                        <?= e($isEdit ? 'Update account access and user information.' : 'Create a member or trainer account.') ?>
+                        <?= e($isEdit ? 'Update account access and user information.' : 'Create a member, trainer or admin account.') ?>
                     </p>
                 </div>
                 <?php if ($isEdit): ?>
@@ -72,6 +72,7 @@ function drawAccountForm(?array $editing, array $plans, Session $session): void
                             <select class="form-input" id="account-role" name="role" required>
                                 <option value="member">Member</option>
                                 <option value="trainer">Trainer</option>
+                                <option value="admin">Admin</option>
                             </select>
                         </div>
                     <?php endif; ?>
