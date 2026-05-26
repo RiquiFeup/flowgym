@@ -60,6 +60,15 @@ function drawAdminSidebar(Session $session, string $section = ''): void
                         </a>
                     </li>
                     <li>
+                        <a href="../pages/admin-messages.php"
+                            class="admin-nav__item <?= e($section === 'admin-messages' ? 'admin-nav__item--active' : '') ?>">
+                            <svg class="admin-nav__icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M2 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm2 0v.01L10 11l6-5.99V5H4z" fill="currentColor"/>
+                            </svg>
+                            Messages
+                        </a>
+                    </li>
+                    <li>
                         <span class="admin-nav__item admin-nav__item--disabled">
                             <svg class="admin-nav__icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <rect x="3" y="2" width="14" height="16" rx="2" stroke="currentColor" stroke-width="1.5" />
