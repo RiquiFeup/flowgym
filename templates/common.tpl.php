@@ -48,7 +48,7 @@ function drawHeader(Session $session, string $page = '', array $extraCss = array
                     <li><a href="../pages/equipment.php">Equipment</a></li>
                     <li><a href="../pages/trainers.php">Trainers</a></li>
                     <li><a href="../pages/plans.php">Plans</a></li>
-                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="../pages/contact.php">Contact</a></li>
                     <?php if ($session->isLoggedIn() && $session->getRole() === 'admin'): ?>
                         <li><a href="../pages/equipment-management.php">Admin</a></li>
                     <?php endif; ?>

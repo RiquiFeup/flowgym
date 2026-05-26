@@ -172,3 +172,13 @@ CREATE TABLE IF NOT EXISTS personal_training_bookings (
     FOREIGN KEY (trainer_id)           REFERENCES users(id) ON DELETE RESTRICT,
     FOREIGN KEY (availability_slot_id) REFERENCES trainer_availability_slots(id) ON DELETE SET NULL
 );
+
+CREATE TABLE IF NOT EXISTS contact_messages (
+    id         INTEGER  PRIMARY KEY AUTOINCREMENT,
+    name       TEXT     NOT NULL,
+    email      TEXT     NOT NULL,
+    subject    TEXT     DEFAULT NULL,
+    message    TEXT     NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
