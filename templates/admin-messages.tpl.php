@@ -20,16 +20,16 @@ function drawMessagesTable(array $messages): void
                 <tbody>
                     <?php if (empty($messages)): ?>
                         <tr>
-                            <td colspan="5" style="text-align: center; padding: 2rem;">No messages found.</td>
+                            <td colspan="5" class="table-empty-state">No messages found.</td>
                         </tr>
                     <?php else: ?>
                         <?php foreach ($messages as $message): ?>
                             <tr>
-                                <td style="white-space: nowrap;"><?= e(date('Y-m-d H:i', strtotime($message->created_at))) ?></td>
+                                <td class="cell-date"><?= e(date('Y-m-d H:i', strtotime($message->created_at))) ?></td>
                                 <td><?= e($message->name) ?></td>
                                 <td><a href="mailto:<?= e($message->email) ?>"><?= e($message->email) ?></a></td>
                                 <td><?= e($message->subject ?? '-') ?></td>
-                                <td style="max-width: 300px; white-space: normal; word-wrap: break-word;"><?= nl2br(e($message->message)) ?></td>
+                                <td class="cell-message"><?= nl2br(e($message->message)) ?></td>
                             </tr>
                         <?php endforeach; ?>
                     <?php endif; ?>

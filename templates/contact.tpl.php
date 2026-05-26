@@ -4,13 +4,20 @@ declare(strict_types=1);
 
 function drawContactForm(string $csrf): void
 { ?>
-    <section class="contact-section container">
-        <div class="card contact-card">
-            <header class="card__header">
-                <h2 class="card__title">Contact Us</h2>
-                <p class="card__subtitle">Have a question? We'd love to hear from you.</p>
-            </header>
+    <section class="container pt-nav--compact">
+        <header class="page-hero__panel page-hero__panel--contact">
+            <hgroup>
+                <p class="eyebrow">Contact</p>
+                <h1 class="display-title">Get in touch.</h1>
+                <p class="page-hero__copy lead">
+                    Have a question? We'd love to hear from you. Fill out the form below and we'll get back to you as soon as possible.
+                </p>
+            </hgroup>
+        </header>
+    </section>
 
+    <section class="auth-shell contact-section container">
+        <article class="card auth-card">
             <form action="../actions/action_contact.php" method="post" class="form">
                 <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
 
@@ -19,7 +26,7 @@ function drawContactForm(string $csrf): void
                         <label class="form-label" for="name">Name <span class="form-label__optional">*</span></label>
                         <input class="form-input" id="name" type="text" name="name" required placeholder="John Doe">
                     </div>
-                    
+
                     <div class="form-group">
                         <label class="form-label" for="email">Email <span class="form-label__optional">*</span></label>
                         <input class="form-input" id="email" type="email" name="email" required placeholder="john@example.com">
@@ -37,9 +44,15 @@ function drawContactForm(string $csrf): void
                 </div>
 
                 <footer class="form-actions">
-                    <button type="submit" class="btn dark full">Send Message</button>
+                    <button type="submit" class="btn">Send Message</button>
                 </footer>
             </form>
-        </div>
+        </article>
+
+        <aside class="auth-visual">
+            <figure class="card--media auth-visual__media">
+                <img src="../assets/login.png" alt="Athlete training at FlowGym">
+            </figure>
+        </aside>
     </section>
 <?php } ?>

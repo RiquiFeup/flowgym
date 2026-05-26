@@ -69,15 +69,6 @@ function drawAdminSidebar(Session $session, string $section = ''): void
                         </a>
                     </li>
                     <li>
-                        <span class="admin-nav__item admin-nav__item--disabled">
-                            <svg class="admin-nav__icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <rect x="3" y="2" width="14" height="16" rx="2" stroke="currentColor" stroke-width="1.5" />
-                                <path d="M7 7h6M7 10h6M7 13h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-                            </svg>
-                            Plans
-                        </span>
-                    </li>
-                    <li>
                         <a href="../pages/classes-management.php"
                             class="admin-nav__item <?= e($section === 'classes-management' ? 'admin-nav__item--active' : '') ?>">
                             <svg class="admin-nav__icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -86,14 +77,6 @@ function drawAdminSidebar(Session $session, string $section = ''): void
                             </svg>
                             Schedule
                         </a>
-                    </li>
-                    <li>
-                        <span class="admin-nav__item admin-nav__item--disabled">
-                            <svg class="admin-nav__icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M3 17V9M7 17V5M11 17V11M15 17V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-                            </svg>
-                            Reports
-                        </span>
                     </li>
                 </ul>
             </nav>
