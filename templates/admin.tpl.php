@@ -50,13 +50,14 @@ function drawAdminSidebar(Session $session, string $section = ''): void
                         </a>
                     </li>
                     <li>
-                        <span class="admin-nav__item admin-nav__item--disabled">
+                        <a href="../pages/account-management.php"
+                            class="admin-nav__item <?= e($section === 'account-management' ? 'admin-nav__item--active' : '') ?>">
                             <svg class="admin-nav__icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <circle cx="10" cy="7" r="3.5" stroke="currentColor" stroke-width="1.5" />
                                 <path d="M3 17c0-3.314 3.134-6 7-6s7 2.686 7 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
                             </svg>
                             Users
-                        </span>
+                        </a>
                     </li>
                     <li>
                         <span class="admin-nav__item admin-nav__item--disabled">

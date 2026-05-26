@@ -127,6 +127,256 @@ class User
         $stmt->execute($values);
     }
 
+    public static function getManagedAccounts(PDO $db): array
+    {
+        $stmt = $db->prepare(<<<'SQL'
+            SELECT
+                u.id, u.name, u.username, u.email, u.role, u.date_of_birth, u.phone,
+                u.photo, u.is_active, u.created_at,
+                t.bio, t.specializations, t.certifications, t.years_experience,
+                s.membership_plan_id, mp.name AS plan_name
+            FROM users u
+            LEFT JOIN trainers t ON t.user_id = u.id
+            LEFT JOIN subscriptions s ON s.id = (
+                SELECT id
+                FROM subscriptions
+                WHERE member_id = u.id AND status = 'active'
+                ORDER BY id DESC
+                LIMIT 1
+            )
+            LEFT JOIN membership_plans mp ON mp.id = s.membership_plan_id
+            ORDER BY u.is_active DESC, u.name ASC
+        SQL);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
+
+    public static function getManagedAccount(PDO $db, int $id): ?array
+    {
+        $stmt = $db->prepare(<<<'SQL'
+            SELECT
+                u.id, u.name, u.username, u.email, u.role, u.date_of_birth, u.phone,
+                u.photo, u.is_active, u.created_at,
+                t.bio, t.specializations, t.certifications, t.years_experience,
+                s.membership_plan_id, mp.name AS plan_name
+            FROM users u
+            LEFT JOIN trainers t ON t.user_id = u.id
+            LEFT JOIN subscriptions s ON s.id = (
+                SELECT id
+                FROM subscriptions
+                WHERE member_id = u.id AND status = 'active'
+                ORDER BY id DESC
+                LIMIT 1
+            )
+            LEFT JOIN membership_plans mp ON mp.id = s.membership_plan_id
+            WHERE u.id = ?
+        SQL);
+        $stmt->execute(array($id));
+        $row = $stmt->fetch();
+        return $row ?: null;
+    }
+
+    public static function createManagedAccount(
+        PDO $db,
+        string $name,
+        string $username,
+        string $email,
+        string $passwordHash,
+        string $role,
+        ?string $dateOfBirth,
+        ?string $phone,
+        ?string $photo,
+        int $isActive,
+        ?int $membershipPlanId,
+        ?int $membershipDurationMonths,
+        ?string $bio,
+        ?string $specializations,
+        ?string $certifications,
+        int $yearsExperience
+    ): int {
+        $db->beginTransaction();
+        try {
+            $stmt = $db->prepare('
+                INSERT INTO users
+                    (name, username, email, password_hash, role, date_of_birth, phone, photo, is_active)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ');
+            $stmt->execute(array(
+                $name,
+                strtolower($username),
+                strtolower($email),
+                $passwordHash,
+                $role,
+                $dateOfBirth,
+                $phone,
+                $photo,
+                $isActive,
+            ));
+            $id = (int)$db->lastInsertId();
+
+            if ($role === 'trainer') {
+                self::saveTrainerDetails(
+                    $db,
+                    $id,
+                    $bio,
+                    $specializations,
+                    $certifications,
+                    $yearsExperience
+                );
+            }
+
+            if ($role === 'member' && $membershipPlanId !== null && $membershipDurationMonths !== null) {
+                self::replaceActiveMembership($db, $id, $membershipPlanId, $membershipDurationMonths);
+            }
+
+            $db->commit();
+            return $id;
+        } catch (Throwable $exception) {
+            if ($db->inTransaction()) {
+                $db->rollBack();
+            }
+            throw $exception;
+        }
+    }
+
+    public static function updateManagedAccount(
+        PDO $db,
+        int $id,
+        string $role,
+        string $name,
+        string $username,
+        string $email,
+        ?string $passwordHash,
+        ?string $dateOfBirth,
+        ?string $phone,
+        ?string $photo,
+        int $isActive,
+        ?int $membershipPlanId,
+        ?int $membershipDurationMonths,
+        ?string $bio,
+        ?string $specializations,
+        ?string $certifications,
+        int $yearsExperience
+    ): void {
+        $fields = array(
+            'name = ?',
+            'username = ?',
+            'email = ?',
+            'date_of_birth = ?',
+            'phone = ?',
+            'is_active = ?',
+            'updated_at = CURRENT_TIMESTAMP',
+        );
+        $values = array($name, strtolower($username), strtolower($email), $dateOfBirth, $phone, $isActive);
+
+        if ($passwordHash !== null) {
+            $fields[] = 'password_hash = ?';
+            $values[] = $passwordHash;
+        }
+
+        if ($photo !== null) {
+            $fields[] = 'photo = ?';
+            $values[] = $photo;
+        }
+
+        $values[] = $id;
+        $db->beginTransaction();
+        try {
+            $stmt = $db->prepare('UPDATE users SET ' . implode(', ', $fields) . ' WHERE id = ?');
+            $stmt->execute($values);
+
+            if ($role === 'trainer') {
+                self::saveTrainerDetails(
+                    $db,
+                    $id,
+                    $bio,
+                    $specializations,
+                    $certifications,
+                    $yearsExperience
+                );
+            }
+
+            if ($role === 'member') {
+                self::replaceActiveMembership($db, $id, $membershipPlanId, $membershipDurationMonths);
+            }
+
+            $db->commit();
+        } catch (Throwable $exception) {
+            if ($db->inTransaction()) {
+                $db->rollBack();
+            }
+            throw $exception;
+        }
+    }
+
+    public static function setManagedAccountActive(PDO $db, int $id, int $isActive): bool
+    {
+        $stmt = $db->prepare('UPDATE users SET is_active = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?');
+        $stmt->execute(array($isActive, $id));
+        return $stmt->rowCount() === 1;
+    }
+
+    private static function saveTrainerDetails(
+        PDO $db,
+        int $id,
+        ?string $bio,
+        ?string $specializations,
+        ?string $certifications,
+        int $yearsExperience
+    ): void {
+        $stmt = $db->prepare('
+            INSERT INTO trainers (user_id, bio, specializations, certifications, years_experience)
+            VALUES (?, ?, ?, ?, ?)
+            ON CONFLICT(user_id) DO UPDATE SET
+                bio = excluded.bio,
+                specializations = excluded.specializations,
+                certifications = excluded.certifications,
+                years_experience = excluded.years_experience
+        ');
+        $stmt->execute(array($id, $bio, $specializations, $certifications, $yearsExperience));
+    }
+
+    private static function replaceActiveMembership(
+        PDO $db,
+        int $memberId,
+        ?int $membershipPlanId,
+        ?int $durationMonths
+    ): void {
+        $stmt = $db->prepare('
+            SELECT membership_plan_id
+            FROM subscriptions
+            WHERE member_id = ? AND status = \'active\'
+            ORDER BY id DESC
+            LIMIT 1
+        ');
+        $stmt->execute(array($memberId));
+        $currentPlanId = $stmt->fetchColumn();
+
+        if ($membershipPlanId !== null && $currentPlanId !== false && (int)$currentPlanId === $membershipPlanId) {
+            return;
+        }
+
+        $stmt = $db->prepare('UPDATE subscriptions SET status = \'cancelled\' WHERE member_id = ? AND status = \'active\'');
+        $stmt->execute(array($memberId));
+
+        if ($membershipPlanId === null || $durationMonths === null) {
+            return;
+        }
+
+        $start = new DateTimeImmutable('today');
+        $end = $start->modify('+' . $durationMonths . ' months -1 day');
+        $stmt = $db->prepare('
+            INSERT INTO subscriptions (member_id, membership_plan_id, start_date, end_date, status)
+            VALUES (?, ?, ?, ?, \'active\')
+        ');
+        $stmt->execute(array(
+            $memberId,
+            $membershipPlanId,
+            $start->format('Y-m-d'),
+            $end->format('Y-m-d'),
+        ));
+    }
+
     public static function updatePhysicalStats(
         PDO $db,
         int $id,
