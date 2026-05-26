@@ -60,13 +60,13 @@ function drawAdminSidebar(Session $session, string $section = ''): void
                         </a>
                     </li>
                     <li>
-                        <span class="admin-nav__item admin-nav__item--disabled">
+                        <a href="../pages/admin-messages.php"
+                            class="admin-nav__item <?= e($section === 'admin-messages' ? 'admin-nav__item--active' : '') ?>">
                             <svg class="admin-nav__icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <rect x="3" y="2" width="14" height="16" rx="2" stroke="currentColor" stroke-width="1.5" />
-                                <path d="M7 7h6M7 10h6M7 13h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                                <path d="M2 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm2 0v.01L10 11l6-5.99V5H4z" fill="currentColor"/>
                             </svg>
-                            Plans
-                        </span>
+                            Messages
+                        </a>
                     </li>
                     <li>
                         <a href="../pages/classes-management.php"
@@ -77,14 +77,6 @@ function drawAdminSidebar(Session $session, string $section = ''): void
                             </svg>
                             Schedule
                         </a>
-                    </li>
-                    <li>
-                        <span class="admin-nav__item admin-nav__item--disabled">
-                            <svg class="admin-nav__icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M3 17V9M7 17V5M11 17V11M15 17V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-                            </svg>
-                            Reports
-                        </span>
                     </li>
                 </ul>
             </nav>
