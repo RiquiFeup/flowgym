@@ -21,8 +21,8 @@ $type        = trim((string)($_POST['type'] ?? ''));
 $description = trim((string)($_POST['description'] ?? '')) ?: null;
 $status      = trim((string)($_POST['status'] ?? 'available'));
 
-$validTypes    = ['cardio', 'strength', 'flexibility', 'other'];
-$validStatuses = ['available', 'reserved', 'maintenance'];
+$validTypes    = array('cardio', 'strength', 'flexibility', 'other');
+$validStatuses = array('available', 'reserved', 'maintenance');
 
 if ($name === '' || !in_array($type, $validTypes, true) || !in_array($status, $validStatuses, true)) {
     $session->addMessage('error', 'Invalid input. Check name, type and status.');
@@ -53,7 +53,7 @@ if (isset($_FILES['photo']) && $_FILES['photo']['error'] !== UPLOAD_ERR_NO_FILE)
     }
 }
 
-$quantities = is_array($_POST['quantities'] ?? null) ? $_POST['quantities'] : [];
+$quantities = is_array($_POST['quantities'] ?? null) ? $_POST['quantities'] : array();
 foreach ($quantities as $roomId => $qty) {
     Equipment::upsertRoomQuantity($db, (int)$roomId, $savedId, (int)$qty);
 }
@@ -81,26 +81,40 @@ function saveEquipmentPhoto(int $equipmentId): ?string
         return null;
     }
 
-    $width = imagesx($original);
-    $height = imagesy($original);
-    $mediumWidth = $width;
-    $mediumHeight = $height;
+    $base = __DIR__ . '/../assets/equipment/';
+    $dirs = array('originals', 'thumbs_small', 'thumbs_medium');
+    foreach ($dirs as $dir) {
+        if (!is_dir($base . $dir) && !mkdir($base . $dir, 0755, true)) {
+            return null;
+        }
+    }
 
+    $width  = imagesx($original);
+    $height = imagesy($original);
+
+    imagejpeg($original, $base . 'originals/' . $equipmentId . '.jpg');
+
+    $square = min($width, $height);
+    $small  = imagecreatetruecolor(200, 200);
+    imagecopyresized(
+        $small, $original,
+        0, 0,
+        (int)(($width  > $square) ? ($width  - $square) / 2 : 0),
+        (int)(($height > $square) ? ($height - $square) / 2 : 0),
+        200, 200,
+        $square, $square
+    );
+    imagejpeg($small, $base . 'thumbs_small/' . $equipmentId . '.jpg');
+
+    $mediumWidth  = $width;
+    $mediumHeight = $height;
     if ($mediumWidth > 400) {
-        $mediumWidth = 400;
+        $mediumWidth  = 400;
         $mediumHeight = (int)round($height * ($mediumWidth / $width));
     }
-
     $medium = imagecreatetruecolor($mediumWidth, $mediumHeight);
     imagecopyresized($medium, $original, 0, 0, 0, 0, $mediumWidth, $mediumHeight, $width, $height);
+    $saved = imagejpeg($medium, $base . 'thumbs_medium/' . $equipmentId . '.jpg');
 
-    $directory = __DIR__ . '/../assets/equipment/';
-    if (!is_dir($directory) && !mkdir($directory, 0755, true)) {
-        return null;
-    }
-
-    $filename = 'equip_' . $equipmentId . '-' . bin2hex(random_bytes(4)) . '.jpg';
-    $saved = imagejpeg($medium, $directory . $filename);
-
-    return $saved ? 'equipment/' . $filename : null;
+    return $saved ? 'equipment/thumbs_medium/' . $equipmentId . '.jpg' : null;
 }
