@@ -2,48 +2,14 @@
 
 declare(strict_types=1);
 
-function getProfileFirstName(UserProfile $profile): string
-{
-    $parts = preg_split('/\s+/', trim($profile->name), 2);
-    return $parts[0] ?? '';
-}
-
-function getProfileLastName(UserProfile $profile): string
-{
-    $parts = preg_split('/\s+/', trim($profile->name), 2);
-    return $parts[1] ?? '';
-}
-
-function formatProfileDate(string $date, string $format): string
-{
-    return (new DateTime($date))->format($format);
-}
-
-function getProfilePlanDisplayName(UserProfile $profile): string
-{
-    return $profile->plan_name ?? 'No active plan';
-}
-
-function getProfilePlanTier(UserProfile $profile): string
-{
-    return $profile->plan_access_level !== null ? ucfirst($profile->plan_access_level) : 'Member';
-}
-
-function getProfileSubscriptionEndDate(UserProfile $profile): string
-{
-    if ($profile->subscription_end_date === null) {
-        return 'No renewal scheduled';
-    }
-
-    return 'Renews ' . formatProfileDate($profile->subscription_end_date, 'j F Y');
-}
-
 function drawEditProfile(UserProfile $profile, ?Trainer $trainer, Session $session): void
-{ ?>
+{
+    $isTrainer = $trainer !== null;
+?>
     <section class="profile-page pt-nav--compact">
-        <?php drawProfileHero($profile); ?>
+        <?php drawProfileHero($profile, $trainer); ?>
 
-        <section class="container grid-sidebar">
+        <section class="container grid-sidebar<?= $isTrainer ? ' profile-edit-layout--trainer' : '' ?>">
             <section class="stack-md">
                 <?php drawProfileForm($profile, $session); ?>
                 <?php if ($trainer !== null) { ?>
@@ -51,10 +17,12 @@ function drawEditProfile(UserProfile $profile, ?Trainer $trainer, Session $sessi
                 <?php } ?>
             </section>
 
-            <aside class="profile-sidebar">
-                <?php drawMembershipPanel($profile); ?>
-                <?php drawPhysicalStatsForm($profile, $session); ?>
-            </aside>
+            <?php if (!$isTrainer) { ?>
+                <aside class="profile-sidebar">
+                    <?php drawMembershipPanel($profile); ?>
+                    <?php drawPhysicalStatsForm($profile, $session); ?>
+                </aside>
+            <?php } ?>
         </section>
     </section>
 <?php }
@@ -68,25 +36,25 @@ function drawTrainerPublicProfileForm(Trainer $trainer, Session $session): void
         </header>
         <form class="form" action="../actions/action_update_trainer_profile.php" method="post">
             <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>">
-            <div class="form-group">
-                <label class="form-label" for="trainer-bio">Bio</label>
+            <label class="form-group" for="trainer-bio">
+                <span class="form-label">Bio</span>
                 <textarea class="form-input" id="trainer-bio" name="bio" rows="4" maxlength="600"><?= e($trainer->bio ?? '') ?></textarea>
-            </div>
-            <div class="form-group">
-                <label class="form-label" for="trainer-specializations">Specializations</label>
+            </label>
+            <label class="form-group" for="trainer-specializations">
+                <span class="form-label">Specializations</span>
                 <input class="form-input" id="trainer-specializations" name="specializations" type="text"
                     value="<?= e($trainer->specializations ?? '') ?>" placeholder="strength, mobility, hiit">
-            </div>
-            <div class="form-group">
-                <label class="form-label" for="trainer-certifications">Certifications</label>
+            </label>
+            <label class="form-group" for="trainer-certifications">
+                <span class="form-label">Certifications</span>
                 <input class="form-input" id="trainer-certifications" name="certifications" type="text"
                     value="<?= e($trainer->certifications ?? '') ?>" placeholder="NASM-CPT, First Aid">
-            </div>
-            <div class="form-group">
-                <label class="form-label" for="trainer-experience">Years of experience</label>
+            </label>
+            <label class="form-group" for="trainer-experience">
+                <span class="form-label">Years of experience</span>
                 <input class="form-input" id="trainer-experience" name="years_experience" type="number"
                     min="0" max="70" required value="<?= e($trainer->years_experience) ?>">
-            </div>
+            </label>
             <footer class="form-actions">
                 <button type="submit" class="btn dark">Update trainer profile</button>
             </footer>
@@ -94,68 +62,84 @@ function drawTrainerPublicProfileForm(Trainer $trainer, Session $session): void
     </section>
 <?php }
 
-function drawProfileHero(UserProfile $profile): void
+function drawProfileHero(UserProfile $profile, ?Trainer $trainer): void
 {
+    $isTrainer = $trainer !== null;
     $photo = $profile->photo !== null ? '../assets/' . $profile->photo : '../assets/profile-avatar.png';
 ?>
     <section class="profile-hero">
-        <header class="profile-hero__inner container">
-            <figure class="avatar-editor" id="profile-avatar-container">
-                <img
-                    src="<?= e($photo) ?>"
-                    alt="Profile photo of <?= e($profile->name) ?>"
-                    class="avatar-editor__img"
-                    id="profile-avatar-img"
-                    width="120"
-                    height="120"
-                />
-                <label class="avatar-editor__change" for="avatar-upload">
-                    <span>Change</span>
-                </label>
-                <input
-                    type="file"
-                    id="avatar-upload"
-                    name="photo"
-                    accept="image/*"
-                    class="avatar-editor__input"
-                    form="profile-edit-form"
-                />
-            </figure>
+        <header class="profile-hero__inner container<?= $isTrainer ? ' profile-hero__inner--trainer' : '' ?>">
+            <div class="<?= $isTrainer ? 'trainer-edit-identity' : 'profile-hero__identity' ?>">
+                <figure class="avatar-editor" id="profile-avatar-container">
+                    <img
+                        src="<?= e($photo) ?>"
+                        alt="Profile photo of <?= e($profile->name) ?>"
+                        class="avatar-editor__img"
+                        id="profile-avatar-img"
+                    />
+                    <label class="avatar-editor__change" for="avatar-upload">
+                        <span>Change</span>
+                    </label>
+                    <input
+                        type="file"
+                        id="avatar-upload"
+                        name="photo"
+                        accept="image/jpeg,image/png,image/gif"
+                        class="avatar-editor__input"
+                        form="profile-edit-form"
+                    />
+                </figure>
 
-            <div class="profile-hero__info">
-                <div class="profile-hero__name-row">
-                    <h1 class="profile-hero__name" id="profile-name">
-                        <?= e($profile->name) ?>
-                    </h1>
-                    <span class="badge badge--member">
-                        <?= e(ucfirst($profile->role)) ?>
-                    </span>
+                <div class="profile-hero__info">
+                    <div class="profile-hero__name-row">
+                        <h1 class="profile-hero__name" id="profile-name">
+                            <?= e($profile->name) ?>
+                        </h1>
+                        <span class="badge badge--member">
+                            <?= e(ucfirst($profile->role)) ?>
+                        </span>
+                    </div>
+                    <p class="profile-hero__meta">
+                        <span>@<?= e($profile->username) ?></span>
+                        <span class="profile-hero__sep">&middot;</span>
+                        <span><?= $isTrainer ? 'Trainer' : 'Member' ?> since <?= e($profile->formatDate($profile->created_at, 'F Y')) ?></span>
+                        <?php if (!$isTrainer) { ?>
+                            <span class="profile-hero__sep">&middot;</span>
+                            <span class="profile-hero__plan">
+                                <?= e($profile->getPlanDisplayName()) ?>
+                            </span>
+                        <?php } ?>
+                    </p>
                 </div>
-                <p class="profile-hero__meta">
-                    <span>@<?= e($profile->username) ?></span>
-                    <span class="profile-hero__sep">&middot;</span>
-                    <span>Member since <?= e(formatProfileDate($profile->created_at, 'F Y')) ?></span>
-                    <span class="profile-hero__sep">&middot;</span>
-                    <span class="profile-hero__plan">
-                        <?= e(getProfilePlanDisplayName($profile)) ?>
-                    </span>
-                </p>
             </div>
 
-            <ul class="profile-stats card card--bare">
-                <li class="stat-box">
-                    <span class="stats-value"><?= e($profile->classes_attended) ?></span>
-                    <span class="stats-label">Classes attended</span>
-                </li>
-                <li class="stat-box">
-                    <span class="stats-value"><?= e($profile->active_bookings) ?></span>
-                    <span class="stats-label">Active bookings</span>
-                </li>
-                <li class="stat-box">
-                    <span class="stats-value"><?= e($profile->reviews_left) ?></span>
-                    <span class="stats-label">Reviews left</span>
-                </li>
-            </ul>
+            <?php if ($trainer !== null) { ?>
+                <dl class="profile-stats trainer-edit-stats card card--bare">
+                    <div class="stat-box">
+                        <dd class="stats-value"><?= e($trainer->years_experience) ?></dd>
+                        <dt class="stats-label">Years experience</dt>
+                    </div>
+                    <div class="stat-box">
+                        <dd class="stats-value"><?= e($trainer->getSpecialtiesCount()) ?></dd>
+                        <dt class="stats-label">Specialties</dt>
+                    </div>
+                </dl>
+            <?php } else { ?>
+                <ul class="profile-stats card card--bare">
+                    <li class="stat-box">
+                        <span class="stats-value"><?= e($profile->classes_attended) ?></span>
+                        <span class="stats-label">Classes attended</span>
+                    </li>
+                    <li class="stat-box">
+                        <span class="stats-value"><?= e($profile->active_bookings) ?></span>
+                        <span class="stats-label">Active bookings</span>
+                    </li>
+                    <li class="stat-box">
+                        <span class="stats-value"><?= e($profile->reviews_left) ?></span>
+                        <span class="stats-label">Reviews left</span>
+                    </li>
+                </ul>
+            <?php } ?>
         </header>
     </section>
 <?php }
@@ -174,36 +158,36 @@ function drawProfileForm(UserProfile $profile, Session $session): void
             <fieldset class="form-fieldset">
                 <legend class="form-legend">Personal details</legend>
 
-                <div class="form-row form-row--two">
-                    <div class="form-group">
-                        <label class="form-label" for="first-name">First name</label>
+                <fieldset class="form-row form-row--two" aria-label="Name">
+                    <label class="form-group" for="first-name">
+                        <span class="form-label">First name</span>
                         <input
                             class="form-input"
                             type="text"
                             id="first-name"
                             name="first_name"
-                            value="<?= e(getProfileFirstName($profile)) ?>"
+                            value="<?= e($profile->getFirstName()) ?>"
                             autocomplete="given-name"
                             required
                         />
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="last-name">Last name</label>
+                    </label>
+                    <label class="form-group" for="last-name">
+                        <span class="form-label">Last name</span>
                         <input
                             class="form-input"
                             type="text"
                             id="last-name"
                             name="last_name"
-                            value="<?= e(getProfileLastName($profile)) ?>"
+                            value="<?= e($profile->getLastName()) ?>"
                             autocomplete="family-name"
                             required
                         />
-                    </div>
-                </div>
+                    </label>
+                </fieldset>
 
-                <div class="form-group">
-                    <label class="form-label" for="username">Username</label>
-                    <div class="form-input-wrap">
+                <label class="form-group" for="username">
+                    <span class="form-label">Username</span>
+                    <span class="form-input-wrap">
                         <span class="form-input-prefix">@</span>
                         <input
                             class="form-input form-input--prefixed"
@@ -214,11 +198,11 @@ function drawProfileForm(UserProfile $profile, Session $session): void
                             autocomplete="username"
                             required
                         />
-                    </div>
-                </div>
+                    </span>
+                </label>
 
-                <div class="form-group">
-                    <label class="form-label" for="email">Email address</label>
+                <label class="form-group" for="email">
+                    <span class="form-label">Email address</span>
                     <input
                         class="form-input"
                         type="email"
@@ -228,13 +212,13 @@ function drawProfileForm(UserProfile $profile, Session $session): void
                         autocomplete="email"
                         required
                     />
-                </div>
+                </label>
 
-                <div class="form-group">
-                    <label class="form-label" for="phone">
+                <label class="form-group" for="phone">
+                    <span class="form-label">
                         Phone number
                         <span class="form-label__optional">(optional)</span>
-                    </label>
+                    </span>
                     <input
                         class="form-input"
                         type="tel"
@@ -243,7 +227,7 @@ function drawProfileForm(UserProfile $profile, Session $session): void
                         value="<?= e($profile->phone ?? '') ?>"
                         autocomplete="tel"
                     />
-                </div>
+                </label>
 
             </fieldset>
 
@@ -252,9 +236,9 @@ function drawProfileForm(UserProfile $profile, Session $session): void
             <fieldset class="form-fieldset">
                 <legend class="form-legend">Change Password</legend>
 
-                <div class="form-group">
-                    <label class="form-label" for="current-password">Current password</label>
-                    <div class="form-input-wrap">
+                <fieldset class="form-group">
+                    <legend class="form-label">Current password</legend>
+                    <span class="form-input-wrap">
                         <input
                             class="form-input form-input--suffixed"
                             type="password"
@@ -262,15 +246,16 @@ function drawProfileForm(UserProfile $profile, Session $session): void
                             name="current_password"
                             autocomplete="current-password"
                             placeholder="Password"
+                            aria-label="Current password"
                         />
-                        <button type="button" class="form-input-toggle">Show</button>
-                    </div>
-                </div>
+                        <button type="button" class="form-input-toggle" aria-controls="current-password" aria-label="Show current password">Show</button>
+                    </span>
+                </fieldset>
 
-                <div class="form-row form-row--two">
-                    <div class="form-group">
-                        <label class="form-label" for="new-password">New password</label>
-                        <div class="form-input-wrap">
+                <fieldset class="form-row form-row--two" aria-label="New password">
+                    <fieldset class="form-group">
+                        <legend class="form-label">New password</legend>
+                        <span class="form-input-wrap">
                             <input
                                 class="form-input form-input--suffixed"
                                 type="password"
@@ -278,13 +263,14 @@ function drawProfileForm(UserProfile $profile, Session $session): void
                                 name="new_password"
                                 autocomplete="new-password"
                                 placeholder="New password"
+                                aria-label="New password"
                             />
-                            <button type="button" class="form-input-toggle">Show</button>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="confirm-password">Confirm new password</label>
-                        <div class="form-input-wrap">
+                            <button type="button" class="form-input-toggle" aria-controls="new-password" aria-label="Show new password">Show</button>
+                        </span>
+                    </fieldset>
+                    <fieldset class="form-group">
+                        <legend class="form-label">Confirm new password</legend>
+                        <span class="form-input-wrap">
                             <input
                                 class="form-input form-input--suffixed"
                                 type="password"
@@ -292,14 +278,15 @@ function drawProfileForm(UserProfile $profile, Session $session): void
                                 name="confirm_password"
                                 autocomplete="new-password"
                                 placeholder="Confirm password"
+                                aria-label="Confirm new password"
                             />
-                            <button type="button" class="form-input-toggle">Show</button>
-                        </div>
-                    </div>
-                </div>
+                            <button type="button" class="form-input-toggle" aria-controls="confirm-password" aria-label="Show confirm new password">Show</button>
+                        </span>
+                    </fieldset>
+                </fieldset>
             </fieldset>
 
-            <div class="form-feedback" id="profile-form-feedback" role="alert"></div>
+            <output class="form-feedback" id="profile-form-feedback" role="alert" aria-live="polite"></output>
 
             <footer class="form-actions">
                 <button type="reset" class="btn ghost" id="profile-reset-btn">
@@ -319,10 +306,10 @@ function drawMembershipPanel(UserProfile $profile): void
         <div class="plan-tier">
             <div>
                 <h2 class="plan-tier__name" id="plan-heading">
-                    <?= e(getProfilePlanTier($profile)) ?>
+                    <?= e($profile->getPlanTier()) ?>
                 </h2>
                 <p class="plan-tier__renewal">
-                    <?= e(getProfileSubscriptionEndDate($profile)) ?>
+                    <?= e($profile->getSubscriptionEndDate()) ?>
                 </p>
             </div>
             <span class="plan-tier__badge">
@@ -360,9 +347,9 @@ function drawPhysicalStatsForm(UserProfile $profile, Session $session): void
         <form class="form" id="physical-stats-form" action="../actions/action_update_physical_stats.php" method="post" novalidate>
             <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>" />
 
-            <div class="form-row form-row--two">
-                <div class="form-group">
-                    <label class="form-label" for="weight">Weight (kg)</label>
+            <fieldset class="form-row form-row--two" aria-label="Body measurements">
+                <label class="form-group" for="weight">
+                    <span class="form-label">Weight (kg)</span>
                     <input
                         class="form-input"
                         type="number"
@@ -371,9 +358,9 @@ function drawPhysicalStatsForm(UserProfile $profile, Session $session): void
                         value="<?= e($profile->weight_kg ?? '') ?>"
                         step="0.1"
                     />
-                </div>
-                <div class="form-group">
-                    <label class="form-label" for="height">Height (cm)</label>
+                </label>
+                <label class="form-group" for="height">
+                    <span class="form-label">Height (cm)</span>
                     <input
                         class="form-input"
                         type="number"
@@ -382,14 +369,14 @@ function drawPhysicalStatsForm(UserProfile $profile, Session $session): void
                         value="<?= e($profile->height_cm ?? '') ?>"
                         step="1"
                     />
-                </div>
-            </div>
+                </label>
+            </fieldset>
 
-            <div class="form-group">
-                <label class="form-label" for="body-fat">
+            <label class="form-group" for="body-fat">
+                <span class="form-label">
                     Body Fat (%)
                     <span class="form-label__optional">(optional)</span>
-                </label>
+                </span>
                 <input
                     class="form-input"
                     type="number"
@@ -398,7 +385,7 @@ function drawPhysicalStatsForm(UserProfile $profile, Session $session): void
                     value="<?= e($profile->body_fat_pct ?? '') ?>"
                     step="0.1"
                 />
-            </div>
+            </label>
 
             <footer class="form-actions">
                 <button type="submit" class="btn dark" id="stats-save-btn">

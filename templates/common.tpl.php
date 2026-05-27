@@ -26,8 +26,8 @@ function drawHeader(Session $session, string $page = '', array $extraCss = array
             if (file_exists(__DIR__ . '/../css/pages/' . $extra . '.css')) { ?>
                 <link rel="stylesheet" href="../css/pages/<?= e($extra) ?>.css">
         <?php } } ?>
-        <?php if (file_exists(__DIR__ . '/../js/main.js')) { ?>
-            <script src="../js/main.js" defer></script>
+        <?php if ($safePage !== '' && file_exists(__DIR__ . '/../js/pages/' . $safePage . '.js')) { ?>
+            <script src="../js/pages/<?= e($safePage) ?>.js?v=<?= e(filemtime(__DIR__ . '/../js/pages/' . $safePage . '.js')) ?>" defer></script>
         <?php } ?>
     </head>
 

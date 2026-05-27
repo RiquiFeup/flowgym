@@ -62,7 +62,7 @@ function drawEquipmentForm(?Equipment $editing, array $rooms, array $assignments
                         <label class="form-label" for="photo">
                             Photo <?= e(($isEdit && $editing->photo) ? '(leave blank to keep current)' : '(optional)') ?>
                         </label>
-                        <input class="form-input" id="photo" type="file" name="photo" accept="image/jpeg,image/png,image/webp">
+                        <input class="form-input" id="photo" type="file" name="photo" accept="image/jpeg,image/png,image/gif">
                     </div>
                 </div>
 

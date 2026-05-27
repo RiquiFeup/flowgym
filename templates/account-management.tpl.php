@@ -93,7 +93,7 @@ function drawAccountForm(?array $editing, array $plans, Session $session): void
                     <div class="form-group">
                         <label class="form-label" for="account-photo">Profile photo</label>
                         <input class="form-input" id="account-photo" type="file" name="photo"
-                            accept="image/jpeg,image/png,image/webp,image/avif">
+                            accept="image/jpeg,image/png,image/gif">
                     </div>
                 </div>
 
