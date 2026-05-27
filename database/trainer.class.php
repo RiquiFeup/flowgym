@@ -33,6 +33,35 @@ class Trainer
         $this->years_experience  = $years_experience;
     }
 
+    public function getSpecialtiesCount(): int
+    {
+        return count($this->getSpecializations());
+    }
+
+    public function getSpecializations(): array
+    {
+        return self::parseTags($this->specializations);
+    }
+
+    public function getCertifications(): array
+    {
+        return self::parseTags($this->certifications);
+    }
+
+    public function formatDate(string $date, string $format): string
+    {
+        return (new DateTime($date))->format($format);
+    }
+
+    private static function parseTags(?string $values): array
+    {
+        if ($values === null || trim($values) === '') {
+            return array();
+        }
+
+        return array_values(array_filter(array_map('trim', explode(',', $values)), fn($value) => $value !== ''));
+    }
+
     public static function getAll(PDO $db): array
     {
         $stmt = $db->prepare('

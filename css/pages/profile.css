@@ -131,14 +131,15 @@
   gap: var(--space-3);
 }
 
-.profile-stat-grid > div {
+.profile-stat-grid > li {
   padding: var(--space-4);
   border: var(--border-thin);
   border-radius: var(--radius-lg);
   background: var(--color-white-trans-72);
 }
 
-.profile-stat-grid dt {
+.profile-stat-grid__label {
+  display: block;
   color: var(--color-text-muted);
   font-size: var(--profile-stat-label-text);
   font-weight: var(--font-weight-bold);
@@ -146,7 +147,8 @@
   text-transform: uppercase;
 }
 
-.profile-stat-grid dd {
+.profile-stat-grid__value {
+  display: block;
   margin-top: var(--space-1);
   color: var(--color-dark);
   font-family: var(--font-display);

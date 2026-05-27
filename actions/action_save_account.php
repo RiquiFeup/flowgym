@@ -175,18 +175,35 @@ function saveManagedAccountPhoto(): ?string
         return null;
     }
 
-    $allowedTypes = array(
-        'image/jpeg' => 'jpg',
-        'image/png' => 'png',
-        'image/webp' => 'webp',
-        'image/avif' => 'avif',
-    );
-    $mimeType = mime_content_type($_FILES['photo']['tmp_name']);
-    if (!isset($allowedTypes[$mimeType])) {
+    $tempFileName = $_FILES['photo']['tmp_name'];
+
+    $original = @imagecreatefromjpeg($tempFileName);
+    if (!$original) {
+        $original = @imagecreatefrompng($tempFileName);
+    }
+    if (!$original) {
+        $original = @imagecreatefromgif($tempFileName);
+    }
+    if (!$original) {
         return null;
     }
 
-    $filename = 'profile-admin-' . bin2hex(random_bytes(8)) . '.' . $allowedTypes[$mimeType];
+    $width = imagesx($original);
+    $height = imagesy($original);
+    $mediumWidth = $width;
+    $mediumHeight = $height;
+
+    if ($mediumWidth > 400) {
+        $mediumWidth = 400;
+        $mediumHeight = (int)round($height * ($mediumWidth / $width));
+    }
+
+    $medium = imagecreatetruecolor($mediumWidth, $mediumHeight);
+    imagecopyresized($medium, $original, 0, 0, 0, 0, $mediumWidth, $mediumHeight, $width, $height);
+
+    $filename = 'profile-admin-' . bin2hex(random_bytes(8)) . '.jpg';
     $destination = __DIR__ . '/../assets/' . $filename;
-    return move_uploaded_file($_FILES['photo']['tmp_name'], $destination) ? $filename : null;
+    $saved = imagejpeg($medium, $destination);
+
+    return $saved ? $filename : null;
 }

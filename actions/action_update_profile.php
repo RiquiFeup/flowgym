@@ -67,6 +67,13 @@ if ($newPassword !== '' || $confirmPassword !== '') {
 }
 
 $photo = saveProfilePhoto($userId);
+$photoError = getProfilePhotoError($photo);
+
+if ($photoError !== null) {
+    $session->addMessage('error', $photoError);
+    header('Location: ../pages/edit-profile.php');
+    exit;
+}
 
 try {
     User::updateProfile(
@@ -95,20 +102,57 @@ function saveProfilePhoto(int $userId): ?string
         return null;
     }
 
-    $allowedTypes = [
-        'image/jpeg' => 'jpg',
-        'image/png' => 'png',
-        'image/webp' => 'webp',
-        'image/avif' => 'avif',
-    ];
+    $tempFileName = $_FILES['photo']['tmp_name'];
 
-    $mimeType = mime_content_type($_FILES['photo']['tmp_name']);
-    if (!isset($allowedTypes[$mimeType])) {
+    $original = @imagecreatefromjpeg($tempFileName);
+    if (!$original) {
+        $original = @imagecreatefrompng($tempFileName);
+    }
+    if (!$original) {
+        $original = @imagecreatefromgif($tempFileName);
+    }
+    if (!$original) {
         return null;
     }
 
-    $filename = 'profile-' . $userId . '.' . $allowedTypes[$mimeType];
-    $destination = __DIR__ . '/../assets/' . $filename;
+    $width = imagesx($original);
+    $height = imagesy($original);
+    $mediumWidth = $width;
+    $mediumHeight = $height;
 
-    return move_uploaded_file($_FILES['photo']['tmp_name'], $destination) ? $filename : null;
+    if ($mediumWidth > 400) {
+        $mediumWidth = 400;
+        $mediumHeight = (int)round($height * ($mediumWidth / $width));
+    }
+
+    $medium = imagecreatetruecolor($mediumWidth, $mediumHeight);
+    imagecopyresized($medium, $original, 0, 0, 0, 0, $mediumWidth, $mediumHeight, $width, $height);
+
+    $filename = 'profile-' . $userId . '-' . bin2hex(random_bytes(4)) . '.jpg';
+    $destination = __DIR__ . '/../assets/' . $filename;
+    $saved = imagejpeg($medium, $destination);
+
+    return $saved ? $filename : null;
+}
+
+function getProfilePhotoError(?string $photo): ?string
+{
+    if (!isset($_FILES['photo'])) {
+        return null;
+    }
+
+    $error = (int)$_FILES['photo']['error'];
+    if ($error === UPLOAD_ERR_NO_FILE) {
+        return null;
+    }
+
+    if ($error === UPLOAD_ERR_INI_SIZE || $error === UPLOAD_ERR_FORM_SIZE) {
+        return 'Profile photo must be smaller than 2 MB.';
+    }
+
+    if ($error !== UPLOAD_ERR_OK || $photo === null) {
+        return 'Please upload a valid JPEG, PNG or GIF profile photo.';
+    }
+
+    return null;
 }
