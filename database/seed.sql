@@ -28,17 +28,15 @@ INSERT INTO physical_stats (user_id, weight_kg, height_cm, body_fat_pct) VALUES
 
 
 INSERT INTO membership_plans (name, description, price, access_level, duration_months) VALUES
-('Basic Monthly',   'Acesso ao ginásio e aulas de grupo (máx. 8/mês)',     29.99, 'basic',   1),
-('Premium Monthly', 'Aulas ilimitadas + 1 sessão de PT por mês',           59.99, 'premium', 1),
-('Yearly Basic',    'Plano Basic anual — 40% desconto',                    17.99, 'basic',   12),
-('Yearly Premium',  'Plano Premium anual — 40% desconto',                  35.99, 'premium', 12);
+('Normal',  'Gym access and group classes — up to 8 per month.',                      29.99, 'basic',   1),
+('Premium', 'Unlimited group classes plus one personal training session per month.',  59.99, 'premium', 1);
 
 
 INSERT INTO subscriptions (member_id, membership_plan_id, start_date, end_date, status) VALUES
-(5, 4, '2026-01-01', '2026-12-31', 'active'),   -- Miguel   — Yearly Premium
-(6, 2, '2026-05-01', '2026-05-31', 'active'),   -- Sofia    — Premium Monthly
-(7, 1, '2026-05-01', '2026-05-31', 'active'),   -- Tiago    — Basic Monthly
-(8, 3, '2026-04-01', '2027-03-31', 'active');   -- Beatriz  — Yearly Basic
+(5, 2, '2026-01-01', '2026-12-31', 'active'),   -- Miguel   — Premium
+(6, 2, '2026-05-01', '2026-05-31', 'active'),   -- Sofia    — Premium
+(7, 1, '2026-05-01', '2026-05-31', 'active'),   -- Tiago    — Normal
+(8, 1, '2026-04-01', '2027-03-31', 'active');   -- Beatriz  — Normal
 
 
 INSERT INTO class_types (name, description, category, difficulty_level, default_duration_minutes) VALUES

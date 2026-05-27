@@ -13,25 +13,16 @@ $session = new Session();
 $db    = getDatabaseConnection();
 $plans = Plan::getAllPlans($db);
 
-$plansForCards = $plans;
-usort($plansForCards, function (Plan $a, Plan $b) {
-    if ($a->access_level !== $b->access_level) {
-        return $a->access_level === 'premium' ? -1 : 1;
-    }
-
-    return $b->duration_months <=> $a->duration_months;
-});
-
-$plansByAccessLevel = [];
+$normalPlan  = null;
+$premiumPlan = null;
 foreach ($plans as $plan) {
-    $billing = $plan->duration_months >= 12 ? 'yearly' : 'monthly';
-    $plansByAccessLevel[$plan->access_level][$billing] = $plan;
+    if ($plan->access_level === 'basic')   $normalPlan  = $plan;
+    if ($plan->access_level === 'premium') $premiumPlan = $plan;
 }
-krsort($plansByAccessLevel);
 
 drawHeader($session, 'plans');
 drawPlansHero();
-drawPlanCards($plansForCards);
-drawCompareTable($plansByAccessLevel);
+drawPlanCards($normalPlan, $premiumPlan);
+drawCompareTable($normalPlan, $premiumPlan);
 drawFaq();
 drawFooter();

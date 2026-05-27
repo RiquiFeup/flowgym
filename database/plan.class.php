@@ -55,7 +55,7 @@ class Plan
 
     public static function getHomePlans(PDO $db): array
     {
-        $stmt = $db->prepare('SELECT id, name, description, price, access_level, duration_months FROM membership_plans WHERE id IN (1, 4) ORDER BY duration_months DESC');
+        $stmt = $db->prepare('SELECT id, name, description, price, access_level, duration_months FROM membership_plans ORDER BY price DESC');
         $stmt->execute();
 
         $plans = [];
