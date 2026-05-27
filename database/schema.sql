@@ -36,13 +36,14 @@ CREATE TABLE IF NOT EXISTS physical_stats (
 );
 
 CREATE TABLE IF NOT EXISTS membership_plans (
-    id              INTEGER PRIMARY KEY AUTOINCREMENT,
-    name            TEXT    NOT NULL,
-    description     TEXT    DEFAULT NULL,
-    price           REAL    NOT NULL CHECK (price >= 0),
-    access_level    TEXT    NOT NULL DEFAULT 'basic'
-                            CHECK (access_level IN ('basic', 'premium', 'vip')),
-    duration_months INTEGER NOT NULL CHECK (duration_months > 0)
+    id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+    name                TEXT    NOT NULL,
+    description         TEXT    DEFAULT NULL,
+    price               REAL    NOT NULL CHECK (price >= 0),
+    access_level        TEXT    NOT NULL DEFAULT 'basic'
+                                CHECK (access_level IN ('basic', 'premium', 'vip')),
+    duration_months     INTEGER NOT NULL CHECK (duration_months > 0),
+    monthly_class_limit INTEGER DEFAULT NULL CHECK (monthly_class_limit IS NULL OR monthly_class_limit > 0)
 );
 
 CREATE TABLE IF NOT EXISTS subscriptions (

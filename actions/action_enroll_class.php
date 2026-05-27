@@ -36,6 +36,8 @@ if ($status === 'enrolled') {
     $session->addMessage('success', 'Class booked!');
 } elseif ($status === 'waitlist') {
     $session->addMessage('success', 'Added to waitlist.');
+} elseif ($status === 'limit_reached') {
+    $session->addMessage('error', 'You have reached your monthly class limit. Upgrade to Premium for unlimited classes.');
 } else {
     $session->addMessage('info', 'Already enrolled in this class.');
 }

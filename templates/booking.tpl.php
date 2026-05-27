@@ -61,9 +61,14 @@ function drawBookingSchedule(
     string $nextWeek,
     bool $isLoggedIn,
     string $role,
-    string $csrf
+    string $csrf,
+    array $ptBookings = array(),
+    ?array $existingReview = null,
+    ?int $monthlyLimit = null,
+    int $monthlyUsed = 0
 ): void {
-    $canBook = $isLoggedIn && $role === 'member';
+    $canBook       = $isLoggedIn && $role === 'member';
+    $atClassLimit  = $monthlyLimit !== null && $monthlyUsed >= $monthlyLimit;
 ?>
     <section class="section-shell section-shell--tight" id="schedule">
         <div class="container stack-lg">
@@ -244,6 +249,18 @@ function drawBookingSchedule(
                             <dd><strong><?= $spotsLeft > 0 ? e($spotsLeft) . ' spot' . ($spotsLeft !== 1 ? 's' : '') : 'Full' ?></strong></dd>
                         </dl>
 
+                        <?php if ($monthlyLimit !== null): ?>
+                            <div class="class-limit-bar">
+                                <span class="class-limit-bar__label">
+                                    Classes this month: <strong><?= e($monthlyUsed) ?> / <?= e($monthlyLimit) ?></strong>
+                                </span>
+                                <div class="class-limit-bar__track">
+                                    <div class="class-limit-bar__fill <?= $atClassLimit ? 'class-limit-bar__fill--full' : '' ?>"
+                                         style="width: <?= e(min(100, (int)round($monthlyUsed / $monthlyLimit * 100))) ?>%"></div>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+
                         <div class="selection-strip__actions">
                             <?php if (!$isLoggedIn): ?>
                                 <a href="../pages/login.php" class="btn outline">Sign in to book</a>
@@ -265,6 +282,10 @@ function drawBookingSchedule(
                                     <input type="hidden" name="week" value="<?= e($weekStart) ?>">
                                     <button type="submit" class="btn outline">Leave waitlist</button>
                                 </form>
+
+                            <?php elseif ($canBook && $atClassLimit): ?>
+                                <p class="enrollment-badge enrollment-badge--limit">Monthly limit reached.</p>
+                                <a href="../pages/plans.php" class="btn outline">Upgrade to Premium</a>
 
                             <?php elseif ($canBook && $spotsLeft > 0): ?>
                                 <form action="../actions/action_enroll_class.php" method="post">
@@ -317,6 +338,64 @@ function drawBookingSchedule(
                         </div>
                     </div>
 
+                    <?php
+                    $isPast = strtotime($s->end_time) < time();
+                    if ($canBook && $enrollmentStatus === 'enrolled' && $isPast):
+                    ?>
+                        <div class="selection-strip__review" id="review-section">
+                            <p class="eyebrow">Your review</p>
+                            <?php if ($existingReview !== null): ?>
+                                <p class="review-saved-note">You rated this class <?= e($existingReview['rating']) ?>/5. Update below.</p>
+                            <?php endif; ?>
+                            <form id="review-form" action="../actions/action_save_review.php" method="post" class="review-form">
+                                <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
+                                <input type="hidden" name="session_id" value="<?= e($s->id) ?>">
+                                <fieldset class="review-stars" aria-label="Rating">
+                                    <?php for ($star = 5; $star >= 1; $star--): ?>
+                                        <input type="radio" id="star<?= e($star) ?>_<?= e($s->id) ?>"
+                                               name="rating" value="<?= e($star) ?>"
+                                               <?= ($existingReview !== null && $existingReview['rating'] === $star) ? 'checked' : '' ?>>
+                                        <label for="star<?= e($star) ?>_<?= e($s->id) ?>">&#9733;</label>
+                                    <?php endfor; ?>
+                                </fieldset>
+                                <label class="review-comment-label" for="review-comment">Comment (optional)</label>
+                                <textarea id="review-comment" name="comment" class="form-input review-comment"
+                                          placeholder="Share your experience..."><?= e($existingReview['comment'] ?? '') ?></textarea>
+                                <button type="submit" class="btn dark review-submit">
+                                    <?= $existingReview !== null ? 'Update review' : 'Submit review' ?>
+                                </button>
+                            </form>
+                        </div>
+                    <?php endif; ?>
+
+                </section>
+            <?php endif; ?>
+
+            <?php if (!empty($ptBookings)): ?>
+                <section class="pt-week-section card card--bare">
+                    <h2 class="section-title pt-week-section__title">Your Personal Training This Week</h2>
+                    <ul class="pt-week-list">
+                        <?php foreach ($ptBookings as $pt):
+                            $ptStart = new DateTime($pt['start_time']);
+                            $ptEnd   = new DateTime($pt['end_time']);
+                            $ptDay   = array('Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday')[(int)$ptStart->format('N') - 1];
+                        ?>
+                            <li class="pt-week-card card">
+                                <div class="pt-week-card__time">
+                                    <strong><?= e($ptDay) ?></strong>
+                                    <span><?= e($ptStart->format('H:i')) ?> &ndash; <?= e($ptEnd->format('H:i')) ?></span>
+                                </div>
+                                <div class="pt-week-card__info">
+                                    <span class="pt-week-card__trainer"><?= e($pt['trainer_name']) ?></span>
+                                    <span class="badge pt-status--<?= e($pt['status']) ?>">
+                                        <?= e(ucfirst($pt['status'])) ?>
+                                    </span>
+                                </div>
+                                <a href="trainer_profile.php?id=<?= e($pt['trainer_id']) ?>"
+                                   class="btn small outline dark pt-week-card__link">View trainer</a>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
                 </section>
             <?php endif; ?>
 
