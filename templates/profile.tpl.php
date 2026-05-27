@@ -2,55 +2,14 @@
 
 declare(strict_types=1);
 
-function profilePageDate(string $date, string $format): string
-{
-    return (new DateTime($date))->format($format);
-}
-
-function profilePagePlanName(UserProfile $profile): string
-{
-    return $profile->plan_name ?? 'No active plan';
-}
-
-function profilePagePlanTier(UserProfile $profile): string
-{
-    return $profile->plan_access_level !== null ? ucfirst($profile->plan_access_level) : 'Member';
-}
-
-function profilePageSubscriptionRenewal(UserProfile $profile): string
-{
-    if ($profile->subscription_end_date === null) {
-        return 'No renewal scheduled';
-    }
-
-    return 'Renews ' . profilePageDate($profile->subscription_end_date, 'j F Y');
-}
-
-function profilePageStatsUpdated(UserProfile $profile): string
-{
-    if ($profile->physical_stats_updated_at === null) {
-        return 'Not updated yet';
-    }
-
-    return profilePageDate($profile->physical_stats_updated_at, 'j F Y');
-}
-
-function profilePageBio(UserProfile $profile): string
-{
-    $plan = profilePagePlanName($profile);
-    $memberSince = profilePageDate($profile->created_at, 'F Y');
-
-    return 'FlowGym member since ' . $memberSince . '. Training with the ' . $plan . ' plan and keeping progress, classes, and personal sessions in one place.';
-}
-
 function drawUserProfile(UserProfile $profile, array $classBookings, array $trainingBookings, string $csrf): void
 { ?>
     <section class="user-profile-page pt-nav--compact">
         <?php drawUserProfileHero($profile, $csrf); ?>
 
         <section class="container user-profile-grid">
-            <?php drawUserClassBookings($classBookings); ?>
-            <?php drawUserTrainingOverview($trainingBookings, $csrf); ?>
+            <?php drawUserClassBookings($profile, $classBookings); ?>
+            <?php drawUserTrainingOverview($profile, $trainingBookings, $csrf); ?>
             <?php drawUserMembershipSummary($profile); ?>
             <?php drawUserPhysicalStatsSummary($profile); ?>
         </section>
@@ -73,7 +32,7 @@ function drawUserProfileHero(UserProfile $profile, string $csrf): void
         <p class="user-profile-handle">@<?= e($profile->username) ?></p>
 
         <p class="user-profile-bio">
-            <?= e(profilePageBio($profile)) ?>
+            <?= e($profile->getBio()) ?>
         </p>
 
         <div class="user-profile-actions">
@@ -111,8 +70,8 @@ function drawUserMembershipSummary(UserProfile $profile): void
             </span>
         </header>
         <div class="user-profile-card__body">
-            <p class="user-profile-plan"><?= e(profilePagePlanTier($profile)) ?></p>
-            <p class="card__subtitle"><?= e(profilePageSubscriptionRenewal($profile)) ?></p>
+            <p class="user-profile-plan"><?= e($profile->getPlanTier()) ?></p>
+            <p class="card__subtitle"><?= e($profile->getSubscriptionEndDate()) ?></p>
             <a href="../pages/plans.php" class="btn ghost full">View plans</a>
         </div>
     </article>
@@ -125,30 +84,30 @@ function drawUserPhysicalStatsSummary(UserProfile $profile): void
             <h2 class="card__title">Physical Stats</h2>
             <a href="../pages/edit-profile.php" class="btn ghost">Edit stats</a>
         </header>
-        <div class="user-profile-card__body">
-            <dl class="profile-stat-grid">
-                <div>
-                    <dt>Weight</dt>
-                    <dd><?= e($profile->weight_kg !== null ? (string)$profile->weight_kg . ' kg' : 'Not set') ?></dd>
-                </div>
-                <div>
-                    <dt>Height</dt>
-                    <dd><?= e($profile->height_cm !== null ? (string)$profile->height_cm . ' cm' : 'Not set') ?></dd>
-                </div>
-                <div>
-                    <dt>Body fat</dt>
-                    <dd><?= e($profile->body_fat_pct !== null ? (string)$profile->body_fat_pct . '%' : 'Not set') ?></dd>
-                </div>
-                <div>
-                    <dt>Updated</dt>
-                    <dd><?= e(profilePageStatsUpdated($profile)) ?></dd>
-                </div>
-            </dl>
-        </div>
+        <section class="user-profile-card__body" aria-label="Physical measurements">
+            <ul class="profile-stat-grid">
+                <li>
+                    <span class="profile-stat-grid__label">Weight</span>
+                    <strong class="profile-stat-grid__value"><?= e($profile->weight_kg !== null ? (string)$profile->weight_kg . ' kg' : 'Not set') ?></strong>
+                </li>
+                <li>
+                    <span class="profile-stat-grid__label">Height</span>
+                    <strong class="profile-stat-grid__value"><?= e($profile->height_cm !== null ? (string)$profile->height_cm . ' cm' : 'Not set') ?></strong>
+                </li>
+                <li>
+                    <span class="profile-stat-grid__label">Body fat</span>
+                    <strong class="profile-stat-grid__value"><?= e($profile->body_fat_pct !== null ? (string)$profile->body_fat_pct . '%' : 'Not set') ?></strong>
+                </li>
+                <li>
+                    <span class="profile-stat-grid__label">Updated</span>
+                    <strong class="profile-stat-grid__value"><?= e($profile->getPhysicalStatsUpdatedDate()) ?></strong>
+                </li>
+            </ul>
+        </section>
     </article>
 <?php }
 
-function drawUserTrainingOverview(array $trainingBookings, string $csrf): void
+function drawUserTrainingOverview(UserProfile $profile, array $trainingBookings, string $csrf): void
 { ?>
     <article class="card user-profile-card user-profile-card--wide">
         <header class="card__header">
@@ -157,12 +116,12 @@ function drawUserTrainingOverview(array $trainingBookings, string $csrf): void
         </header>
 
         <div class="user-profile-card__body">
-            <?php drawUserTrainingBookingsList($trainingBookings, $csrf); ?>
+            <?php drawUserTrainingBookingsList($profile, $trainingBookings, $csrf); ?>
         </div>
     </article>
 <?php }
 
-function drawUserClassBookings(array $bookings): void
+function drawUserClassBookings(UserProfile $profile, array $bookings): void
 { ?>
     <article class="card user-profile-card user-profile-card--wide">
         <header class="card__header">
@@ -171,12 +130,12 @@ function drawUserClassBookings(array $bookings): void
         </header>
 
         <div class="user-profile-card__body">
-            <?php drawUserClassBookingsList($bookings); ?>
+            <?php drawUserClassBookingsList($profile, $bookings); ?>
         </div>
     </article>
 <?php }
 
-function drawUserClassBookingsList(array $bookings): void
+function drawUserClassBookingsList(UserProfile $profile, array $bookings): void
 { ?>
     <?php if (count($bookings) === 0) { ?>
         <p class="profile-empty">No classes booked yet.</p>
@@ -185,12 +144,12 @@ function drawUserClassBookingsList(array $bookings): void
             <?php foreach ($bookings as $booking) { ?>
                 <li>
                     <time datetime="<?= e($booking->start_time) ?>">
-                        <?= e(profilePageDate($booking->start_time, 'j M')) ?>
+                        <?= e($profile->formatDate($booking->start_time, 'j M')) ?>
                     </time>
                     <p>
                         <strong><?= e($booking->class_name) ?></strong>
                         <span>
-                            <?= e(profilePageDate($booking->start_time, 'H:i') . ' - ' . profilePageDate($booking->end_time, 'H:i')) ?>
+                            <?= e($profile->formatDate($booking->start_time, 'H:i') . ' - ' . $profile->formatDate($booking->end_time, 'H:i')) ?>
                             · <?= e($booking->trainer_name) ?>
                             · <?= e($booking->room_name) ?>
                         </span>
@@ -202,7 +161,7 @@ function drawUserClassBookingsList(array $bookings): void
     <?php } ?>
 <?php }
 
-function drawUserTrainingBookingsList(array $bookings, string $csrf): void
+function drawUserTrainingBookingsList(UserProfile $profile, array $bookings, string $csrf): void
 { ?>
     <?php if (count($bookings) === 0) { ?>
         <p class="profile-empty">No personal training sessions yet.</p>
@@ -211,12 +170,12 @@ function drawUserTrainingBookingsList(array $bookings, string $csrf): void
             <?php foreach ($bookings as $booking) { ?>
                 <li>
                     <time datetime="<?= e($booking->start_time) ?>">
-                        <?= e(profilePageDate($booking->start_time, 'j M')) ?>
+                        <?= e($profile->formatDate($booking->start_time, 'j M')) ?>
                     </time>
                     <p>
                         <strong><?= e($booking->trainer_name) ?></strong>
                         <span>
-                            <?= e(profilePageDate($booking->start_time, 'H:i') . ' - ' . profilePageDate($booking->end_time, 'H:i')) ?>
+                            <?= e($profile->formatDate($booking->start_time, 'H:i') . ' - ' . $profile->formatDate($booking->end_time, 'H:i')) ?>
                             <?php if ($booking->notes !== null) { ?>
                                 · <?= e($booking->notes) ?>
                             <?php } ?>

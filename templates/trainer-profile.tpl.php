@@ -2,20 +2,6 @@
 
 declare(strict_types=1);
 
-function trainerProfileDate(string $date, string $format): string
-{
-    return (new DateTime($date))->format($format);
-}
-
-function trainerProfileTags(?string $values): array
-{
-    if ($values === null || trim($values) === '') {
-        return array();
-    }
-
-    return array_filter(array_map('trim', explode(',', $values)), fn($value) => $value !== '');
-}
-
 function drawTrainerProfile(
     Trainer $trainer,
     array $taughtClasses,
@@ -83,7 +69,7 @@ function drawTrainerProfileHero(Trainer $trainer, bool $isOwner, Session $sessio
                 <dt class="stats-label">Years experience</dt>
             </div>
             <div class="stat-box">
-                <dd class="stats-value"><?= e(count(trainerProfileTags($trainer->specializations))) ?></dd>
+                <dd class="stats-value"><?= e($trainer->getSpecialtiesCount()) ?></dd>
                 <dt class="stats-label">Specialties</dt>
             </div>
         </dl>
@@ -98,19 +84,19 @@ function drawTrainerAbout(Trainer $trainer, array $taughtClasses): void
         </header>
         <h3 class="trainer-profile-label">Specializations</h3>
         <ul class="trainer-tag-list">
-            <?php foreach (trainerProfileTags($trainer->specializations) as $specialty) { ?>
+            <?php foreach ($trainer->getSpecializations() as $specialty) { ?>
                 <li class="badge badge--tag"><?= e(ucfirst($specialty)) ?></li>
             <?php } ?>
-            <?php if (count(trainerProfileTags($trainer->specializations)) === 0) { ?>
+            <?php if ($trainer->getSpecialtiesCount() === 0) { ?>
                 <li class="profile-empty">No specializations listed.</li>
             <?php } ?>
         </ul>
         <h3 class="trainer-profile-label">Certifications</h3>
         <ul class="trainer-detail-list">
-            <?php foreach (trainerProfileTags($trainer->certifications) as $certification) { ?>
+            <?php foreach ($trainer->getCertifications() as $certification) { ?>
                 <li><?= e($certification) ?></li>
             <?php } ?>
-            <?php if (count(trainerProfileTags($trainer->certifications)) === 0) { ?>
+            <?php if (count($trainer->getCertifications()) === 0) { ?>
                 <li class="profile-empty">No certifications listed.</li>
             <?php } ?>
         </ul>
@@ -146,8 +132,8 @@ function drawTrainerOpenSlots(
             <?php foreach ($slots as $slot) { ?>
                 <li>
                     <div>
-                        <strong><?= e(trainerProfileDate($slot['start_time'], 'D, j M')) ?></strong>
-                        <span><?= e(trainerProfileDate($slot['start_time'], 'H:i') . ' - ' . trainerProfileDate($slot['end_time'], 'H:i')) ?></span>
+                        <strong><?= e($trainer->formatDate($slot['start_time'], 'D, j M')) ?></strong>
+                        <span><?= e($trainer->formatDate($slot['start_time'], 'H:i') . ' - ' . $trainer->formatDate($slot['end_time'], 'H:i')) ?></span>
                     </div>
                     <?php if ($isMember) { ?>
                         <form class="trainer-slot-form" action="../actions/action_book_personal_training.php" method="post">
@@ -172,7 +158,7 @@ function drawTrainerOpenSlots(
                 <?php foreach ($memberBookings as $booking) { ?>
                     <li>
                         <div>
-                            <strong><?= e(trainerProfileDate($booking['start_time'], 'j M, H:i')) ?></strong>
+                            <strong><?= e($trainer->formatDate($booking['start_time'], 'j M, H:i')) ?></strong>
                             <span class="badge badge--tag"><?= e(ucfirst($booking['status'])) ?></span>
                         </div>
                         <?php if (in_array($booking['status'], array('pending', 'confirmed'), true)
@@ -219,11 +205,12 @@ function drawTrainerAssignedSchedule(
                     <?php foreach ($sessions as $class) { ?>
                         <tr>
                             <td><strong><?= e($class['class_name']) ?></strong></td>
-                            <td><?= e(trainerProfileDate($class['start_time'], 'j M, H:i')) ?></td>
+                            <td><?= e($trainer->formatDate($class['start_time'], 'j M, H:i')) ?></td>
                             <td><?= e($class['room_name']) ?></td>
-                            <td>
-                                <a href="../pages/trainer_profile.php?id=<?= e($trainer->id) ?>&amp;class_session_id=<?= e($class['id']) ?>">
-                                    <?= e($class['enrolled_count']) ?>/<?= e($class['capacity']) ?> view
+                            <td class="trainer-members-cell">
+                                <span><?= e($class['enrolled_count']) ?>/<?= e($class['capacity']) ?></span>
+                                <a class="btn outline small" href="../pages/trainer_profile.php?id=<?= e($trainer->id) ?>&amp;class_session_id=<?= e($class['id']) ?>">
+                                    View
                                 </a>
                             </td>
                             <td><span class="badge badge--tag"><?= e(ucfirst($class['status'])) ?></span></td>
@@ -289,7 +276,7 @@ function drawTrainerAvailabilityManager(Trainer $trainer, array $slots, Session 
             <?php foreach ($slots as $slot) { ?>
                 <li>
                     <div>
-                        <strong><?= e(trainerProfileDate($slot['start_time'], 'j M, H:i')) ?></strong>
+                        <strong><?= e($trainer->formatDate($slot['start_time'], 'j M, H:i')) ?></strong>
                         <span><?= e((int)$slot['is_active'] === 1 ? ($slot['booking_status'] ?? 'Open') : 'Inactive') ?></span>
                     </div>
                     <?php if ((int)$slot['is_active'] === 1 && $slot['booking_status'] === null) { ?>
@@ -317,7 +304,7 @@ function drawTrainerRequests(Trainer $trainer, array $bookings, Session $session
                 <li>
                     <div>
                         <strong><?= e($booking['member_name']) ?></strong>
-                        <span><?= e(trainerProfileDate($booking['start_time'], 'j M, H:i')) ?></span>
+                        <span><?= e($trainer->formatDate($booking['start_time'], 'j M, H:i')) ?></span>
                         <span class="badge badge--tag"><?= e(ucfirst($booking['status'])) ?></span>
                     </div>
                     <?php if ($booking['status'] === 'pending' || $booking['status'] === 'confirmed') { ?>

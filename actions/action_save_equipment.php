@@ -39,15 +39,16 @@ if ($id > 0) {
     $savedId = Equipment::create($db, $name, $type, $description, $status);
 }
 
-if (isset($_FILES['photo']) && $_FILES['photo']['error'] === UPLOAD_ERR_OK) {
-    $ext     = strtolower(pathinfo((string)$_FILES['photo']['name'], PATHINFO_EXTENSION));
-    $allowed = ['jpg', 'jpeg', 'png', 'webp'];
-    if (in_array($ext, $allowed, true)) {
-        $dir = __DIR__ . '/../assets/equipment/';
-        if (!is_dir($dir)) mkdir($dir, 0755, true);
-        $filename = 'equip_' . $savedId . '.' . $ext;
-        if (move_uploaded_file($_FILES['photo']['tmp_name'], $dir . $filename)) {
-            Equipment::updatePhoto($db, $savedId, 'equipment/' . $filename);
+$photoError = null;
+if (isset($_FILES['photo']) && $_FILES['photo']['error'] !== UPLOAD_ERR_NO_FILE) {
+    if ($_FILES['photo']['error'] !== UPLOAD_ERR_OK) {
+        $photoError = 'Equipment saved, but the photo upload failed.';
+    } else {
+        $photo = saveEquipmentPhoto($savedId);
+        if ($photo === null) {
+            $photoError = 'Equipment saved, but the photo must be a valid JPEG, PNG or GIF.';
+        } else {
+            Equipment::updatePhoto($db, $savedId, $photo);
         }
     }
 }
@@ -57,6 +58,49 @@ foreach ($quantities as $roomId => $qty) {
     Equipment::upsertRoomQuantity($db, (int)$roomId, $savedId, (int)$qty);
 }
 
-$session->addMessage('success', $id > 0 ? 'Equipment updated.' : 'Equipment added.');
+if ($photoError !== null) {
+    $session->addMessage('error', $photoError);
+} else {
+    $session->addMessage('success', $id > 0 ? 'Equipment updated.' : 'Equipment added.');
+}
 header('Location: ../pages/equipment-management.php');
 exit;
+
+function saveEquipmentPhoto(int $equipmentId): ?string
+{
+    $tempFileName = $_FILES['photo']['tmp_name'];
+
+    $original = @imagecreatefromjpeg($tempFileName);
+    if (!$original) {
+        $original = @imagecreatefrompng($tempFileName);
+    }
+    if (!$original) {
+        $original = @imagecreatefromgif($tempFileName);
+    }
+    if (!$original) {
+        return null;
+    }
+
+    $width = imagesx($original);
+    $height = imagesy($original);
+    $mediumWidth = $width;
+    $mediumHeight = $height;
+
+    if ($mediumWidth > 400) {
+        $mediumWidth = 400;
+        $mediumHeight = (int)round($height * ($mediumWidth / $width));
+    }
+
+    $medium = imagecreatetruecolor($mediumWidth, $mediumHeight);
+    imagecopyresized($medium, $original, 0, 0, 0, 0, $mediumWidth, $mediumHeight, $width, $height);
+
+    $directory = __DIR__ . '/../assets/equipment/';
+    if (!is_dir($directory) && !mkdir($directory, 0755, true)) {
+        return null;
+    }
+
+    $filename = 'equip_' . $equipmentId . '-' . bin2hex(random_bytes(4)) . '.jpg';
+    $saved = imagejpeg($medium, $directory . $filename);
+
+    return $saved ? 'equipment/' . $filename : null;
+}

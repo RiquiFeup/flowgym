@@ -68,4 +68,57 @@ class UserProfile
         $this->active_bookings = $active_bookings;
         $this->reviews_left = $reviews_left;
     }
+
+    public function getFirstName(): string
+    {
+        $parts = preg_split('/\s+/', trim($this->name), 2);
+        return $parts[0] ?? '';
+    }
+
+    public function getLastName(): string
+    {
+        $parts = preg_split('/\s+/', trim($this->name), 2);
+        return $parts[1] ?? '';
+    }
+
+    public function formatDate(string $date, string $format): string
+    {
+        return (new DateTime($date))->format($format);
+    }
+
+    public function getPlanDisplayName(): string
+    {
+        return $this->plan_name ?? 'No active plan';
+    }
+
+    public function getPlanTier(): string
+    {
+        return $this->plan_access_level !== null ? ucfirst($this->plan_access_level) : 'Member';
+    }
+
+    public function getSubscriptionEndDate(): string
+    {
+        if ($this->subscription_end_date === null) {
+            return 'No renewal scheduled';
+        }
+
+        return 'Renews ' . $this->formatDate($this->subscription_end_date, 'j F Y');
+    }
+
+    public function getPhysicalStatsUpdatedDate(): string
+    {
+        if ($this->physical_stats_updated_at === null) {
+            return 'Not updated yet';
+        }
+
+        return $this->formatDate($this->physical_stats_updated_at, 'j F Y');
+    }
+
+    public function getBio(): string
+    {
+        $memberSince = $this->formatDate($this->created_at, 'F Y');
+
+        return 'FlowGym member since ' . $memberSince . '. Training with the ' . $this->getPlanDisplayName()
+            . ' plan and keeping progress, classes, and personal sessions in one place.';
+    }
 }
