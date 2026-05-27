@@ -105,7 +105,7 @@ function drawPlanCards(?Plan $normal, ?Plan $premium): void
                     </li>
                     <li class="plan-perk">
                         <span>Cancel anytime</span>
-                        <span>✓</span>
+                        <span class="plan-perk__yes">✓</span>
                     </li>
                 </ul>
 

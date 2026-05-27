@@ -7,7 +7,7 @@ function drawEquipmentForm(?Equipment $editing, array $rooms, array $assignments
     $isEdit    = $editing !== null;
     $action    = '../actions/action_save_equipment.php';
     $title     = $isEdit ? 'Edit Equipment' : 'Add Equipment';
-    $assignMap = [];
+    $assignMap = array();
     foreach ($assignments as $row) {
         $assignMap[(int)$row['id']] = (int)$row['quantity'];
     }

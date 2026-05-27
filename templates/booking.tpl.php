@@ -295,8 +295,7 @@ function drawBookingSchedule(
                             ?>
                             <img src="<?= e($photo) ?>"
                                 alt="<?= e($s->trainer_name) ?>"
-                                class="coach-panel__image"
-                                width="108" height="108">
+                                class="coach-panel__image">
                             <div class="coach-panel__content">
                                 <header class="coach-panel__header">
                                     <h3><?= e($s->trainer_name) ?></h3>
