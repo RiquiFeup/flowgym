@@ -396,4 +396,35 @@ class ClassSession
         }
         return $sessions;
     }
+
+    /**
+     * Returns week sessions filtered by coach, level, category and search text.
+     * @return ClassSession[]
+     */
+    public static function searchWeekSessions(
+        PDO $db,
+        string $weekStart,
+        int $coach = 0,
+        string $level = '',
+        string $category = '',
+        string $search = ''
+    ): array {
+        $allSessions = self::getWeekSessions($db, $weekStart);
+        $filtered = array();
+
+        foreach ($allSessions as $s) {
+            if ($coach > 0 && $s->trainer_id !== $coach) continue;
+            if ($level !== '' && $s->difficulty_level !== $level) continue;
+            if ($category !== '' && $s->category !== $category) continue;
+            if ($search !== '') {
+                $needle   = mb_strtolower($search);
+                $haystack = mb_strtolower(($s->class_name ?? '') . ' ' . ($s->trainer_name ?? ''));
+                if (strpos($haystack, $needle) === false) continue;
+            }
+            $filtered[] = $s;
+        }
+
+        return $filtered;
+    }
 }
+

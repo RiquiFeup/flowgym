@@ -12,7 +12,6 @@ require_once(__DIR__ . '/../templates/booking.tpl.php');
 $session = new Session();
 $db      = getDatabaseConnection();
 
-// Calcula a segunda-feira da semana pedida
 if (isset($_GET['week']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $_GET['week'])) {
     $ts = strtotime($_GET['week']);
 } else {
@@ -30,37 +29,21 @@ for ($i = 0; $i < 7; $i++) {
 $today       = date('Y-m-d');
 $todayColIdx = array_search($today, $days);
 
-// Filtros via GET
 $filterCoach    = isset($_GET['coach'])    && ctype_digit((string)$_GET['coach'])  ? (int)$_GET['coach']      : 0;
 $filterLevel    = isset($_GET['level'])    ? trim($_GET['level'])                  : '';
 $filterCategory = isset($_GET['category']) ? trim($_GET['category'])               : '';
 $filterSearch   = isset($_GET['search'])   ? trim($_GET['search'])                 : '';
 
-$allSessions   = ClassSession::getWeekSessions($db, $weekStart);
+$sessions      = ClassSession::searchWeekSessions($db, $weekStart, $filterCoach, $filterLevel, $filterCategory, $filterSearch);
 $filterOptions = ClassSession::getFilterOptions($db, $weekStart);
 $weekStats     = ClassSession::getWeekStats($db, $weekStart);
 
-// Aplica filtros
-$sessions = array();
-foreach ($allSessions as $s) {
-    if ($filterCoach > 0    && $s->trainer_id !== $filterCoach)       continue;
-    if ($filterLevel !== '' && $s->difficulty_level !== $filterLevel)  continue;
-    if ($filterCategory !== '' && $s->category !== $filterCategory)    continue;
-    if ($filterSearch !== '') {
-        $needle   = mb_strtolower($filterSearch);
-        $haystack = mb_strtolower(($s->class_name ?? '') . ' ' . ($s->trainer_name ?? ''));
-        if (strpos($haystack, $needle) === false) continue;
-    }
-    $sessions[] = $s;
-}
 
-// Inscrições do utilizador para esta semana
 $enrollments = array();
 if ($session->isLoggedIn()) {
     $enrollments = Enrollment::getStatusForWeek($db, $session->getUserId(), $weekStart);
 }
 
-// Sessão seleccionada (selection strip)
 $selectedSession  = null;
 $enrollmentStatus = null;
 if (isset($_GET['session_id']) && ctype_digit((string)$_GET['session_id'])) {
@@ -70,7 +53,6 @@ if (isset($_GET['session_id']) && ctype_digit((string)$_GET['session_id'])) {
     }
 }
 
-// Constrói a grelha horária — slots de 15 min das 07:00 às 21:45 (60 slots)
 const GRID_BASE_HOUR   = 7;
 const GRID_TOTAL_SLOTS = 60;
 

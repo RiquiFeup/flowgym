@@ -21,6 +21,9 @@ function drawAdminHead(string $section = '', string $pageTitle = 'Admin'): void
         <?php if ($safeSection !== '' && file_exists(__DIR__ . '/../css/pages/' . $safeSection . '.css')): ?>
             <link rel="stylesheet" href="../css/pages/<?= e($safeSection) ?>.css">
         <?php endif; ?>
+        <?php if ($safeSection !== '' && file_exists(__DIR__ . '/../js/pages/' . $safeSection . '.js')): ?>
+            <script src="../js/pages/<?= e($safeSection) ?>.js?v=<?= e(filemtime(__DIR__ . '/../js/pages/' . $safeSection . '.js')) ?>" defer></script>
+        <?php endif; ?>
     </head>
 
     <body class="admin-body">

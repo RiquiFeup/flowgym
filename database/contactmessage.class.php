@@ -67,4 +67,20 @@ class ContactMessage
         ');
         $stmt->execute(array($name, $email, $subject, $message));
     }
+
+    /**
+     * Returns this message as an associative array for JSON serialization.
+     */
+    public function toArray(): array
+    {
+        return array(
+            'id'         => $this->id,
+            'created_at' => $this->created_at,
+            'name'       => $this->name,
+            'email'      => $this->email,
+            'subject'    => $this->subject,
+            'message'    => $this->message
+        );
+    }
 }
+
