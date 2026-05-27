@@ -6,6 +6,8 @@ require_once(__DIR__ . '/../utils/session.php');
 require_once(__DIR__ . '/../database/connection.db.php');
 require_once(__DIR__ . '/../database/classsession.class.php');
 require_once(__DIR__ . '/../database/enrollment.class.php');
+require_once(__DIR__ . '/../database/personaltraining.class.php');
+require_once(__DIR__ . '/../database/review.class.php');
 require_once(__DIR__ . '/../templates/common.tpl.php');
 require_once(__DIR__ . '/../templates/booking.tpl.php');
 
@@ -40,16 +42,24 @@ $weekStats     = ClassSession::getWeekStats($db, $weekStart);
 
 
 $enrollments = array();
+$ptBookings  = array();
 if ($session->isLoggedIn()) {
     $enrollments = Enrollment::getStatusForWeek($db, $session->getUserId(), $weekStart);
+    if ($session->getRole() === 'member') {
+        $ptBookings = PersonalTraining::getMemberBookingsForWeek($db, $session->getUserId(), $weekStart);
+    }
 }
 
 $selectedSession  = null;
 $enrollmentStatus = null;
+$existingReview   = null;
 if (isset($_GET['session_id']) && ctype_digit((string)$_GET['session_id'])) {
     $selectedSession = ClassSession::getByIdFull($db, (int)$_GET['session_id']);
     if ($selectedSession !== null && $session->isLoggedIn()) {
         $enrollmentStatus = Enrollment::getStatusForSession($db, $session->getUserId(), $selectedSession->id);
+        if ($enrollmentStatus === 'enrolled' && strtotime($selectedSession->end_time) < time()) {
+            $existingReview = Review::getByMemberAndSession($db, $session->getUserId(), $selectedSession->id);
+        }
     }
 }
 
@@ -93,6 +103,7 @@ drawBookingSchedule(
     $enrollments, $selectedSession, $enrollmentStatus,
     $filterOptions, $filterCoach, $filterLevel, $filterCategory, $filterSearch,
     $weekStart, $prevWeek, $nextWeek,
-    $session->isLoggedIn(), $session->getRole(), $session->getCsrf()
+    $session->isLoggedIn(), $session->getRole(), $session->getCsrf(),
+    $ptBookings, $existingReview
 );
 drawFooter();
