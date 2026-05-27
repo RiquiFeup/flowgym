@@ -63,9 +63,12 @@ function drawBookingSchedule(
     string $role,
     string $csrf,
     array $ptBookings = array(),
-    ?array $existingReview = null
+    ?array $existingReview = null,
+    ?int $monthlyLimit = null,
+    int $monthlyUsed = 0
 ): void {
-    $canBook = $isLoggedIn && $role === 'member';
+    $canBook       = $isLoggedIn && $role === 'member';
+    $atClassLimit  = $monthlyLimit !== null && $monthlyUsed >= $monthlyLimit;
 ?>
     <section class="section-shell section-shell--tight" id="schedule">
         <div class="container stack-lg">
@@ -246,6 +249,18 @@ function drawBookingSchedule(
                             <dd><strong><?= $spotsLeft > 0 ? e($spotsLeft) . ' spot' . ($spotsLeft !== 1 ? 's' : '') : 'Full' ?></strong></dd>
                         </dl>
 
+                        <?php if ($monthlyLimit !== null): ?>
+                            <div class="class-limit-bar">
+                                <span class="class-limit-bar__label">
+                                    Classes this month: <strong><?= e($monthlyUsed) ?> / <?= e($monthlyLimit) ?></strong>
+                                </span>
+                                <div class="class-limit-bar__track">
+                                    <div class="class-limit-bar__fill <?= $atClassLimit ? 'class-limit-bar__fill--full' : '' ?>"
+                                         style="width: <?= e(min(100, (int)round($monthlyUsed / $monthlyLimit * 100))) ?>%"></div>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+
                         <div class="selection-strip__actions">
                             <?php if (!$isLoggedIn): ?>
                                 <a href="../pages/login.php" class="btn outline">Sign in to book</a>
@@ -267,6 +282,10 @@ function drawBookingSchedule(
                                     <input type="hidden" name="week" value="<?= e($weekStart) ?>">
                                     <button type="submit" class="btn outline">Leave waitlist</button>
                                 </form>
+
+                            <?php elseif ($canBook && $atClassLimit): ?>
+                                <p class="enrollment-badge enrollment-badge--limit">Monthly limit reached.</p>
+                                <a href="../pages/plans.php" class="btn outline">Upgrade to Premium</a>
 
                             <?php elseif ($canBook && $spotsLeft > 0): ?>
                                 <form action="../actions/action_enroll_class.php" method="post">

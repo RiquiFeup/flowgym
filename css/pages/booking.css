@@ -128,6 +128,36 @@
 }
 
 .enrollment-badge--enrolled { color: var(--color-green); }
+.enrollment-badge--limit    { color: var(--color-error); }
+
+/* ── Monthly class limit bar ──────────────────────────────── */
+.class-limit-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.class-limit-bar__label {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.class-limit-bar__track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-hover);
+  overflow: hidden;
+}
+
+.class-limit-bar__fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-green);
+  transition: width var(--transition-fast);
+}
+
+.class-limit-bar__fill--full { background: var(--color-error); }
 
 /* ── Review form ──────────────────────────────────────────── */
 .selection-strip__review {
