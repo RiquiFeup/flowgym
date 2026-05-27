@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 require_once __DIR__ . '/../utils/session.php';
+require_once __DIR__ . '/../utils/imageupload.class.php';
 $session = new Session();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !$session->validateCsrf($_POST['csrf_token'] ?? '')) {
@@ -44,7 +45,7 @@ if (isset($_FILES['photo']) && $_FILES['photo']['error'] !== UPLOAD_ERR_NO_FILE)
     if ($_FILES['photo']['error'] !== UPLOAD_ERR_OK) {
         $photoError = 'Equipment saved, but the photo upload failed.';
     } else {
-        $photo = saveEquipmentPhoto($savedId);
+        $photo = ImageUpload::saveEquipmentPhoto($savedId);
         if ($photo === null) {
             $photoError = 'Equipment saved, but the photo must be a valid JPEG, PNG or GIF.';
         } else {
@@ -65,42 +66,3 @@ if ($photoError !== null) {
 }
 header('Location: ../pages/equipment-management.php');
 exit;
-
-function saveEquipmentPhoto(int $equipmentId): ?string
-{
-    $tempFileName = $_FILES['photo']['tmp_name'];
-
-    $original = @imagecreatefromjpeg($tempFileName);
-    if (!$original) {
-        $original = @imagecreatefrompng($tempFileName);
-    }
-    if (!$original) {
-        $original = @imagecreatefromgif($tempFileName);
-    }
-    if (!$original) {
-        return null;
-    }
-
-    $width = imagesx($original);
-    $height = imagesy($original);
-    $mediumWidth = $width;
-    $mediumHeight = $height;
-
-    if ($mediumWidth > 400) {
-        $mediumWidth = 400;
-        $mediumHeight = (int)round($height * ($mediumWidth / $width));
-    }
-
-    $medium = imagecreatetruecolor($mediumWidth, $mediumHeight);
-    imagecopyresized($medium, $original, 0, 0, 0, 0, $mediumWidth, $mediumHeight, $width, $height);
-
-    $directory = __DIR__ . '/../assets/equipment/';
-    if (!is_dir($directory) && !mkdir($directory, 0755, true)) {
-        return null;
-    }
-
-    $filename = 'equip_' . $equipmentId . '-' . bin2hex(random_bytes(4)) . '.jpg';
-    $saved = imagejpeg($medium, $directory . $filename);
-
-    return $saved ? 'equipment/' . $filename : null;
-}

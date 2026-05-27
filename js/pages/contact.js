@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
           method: 'POST',
           headers: {
             'Content-Type': 'application/x-www-form-urlencoded',
-            'X-Requested-With': 'XMLHttpRequest'
+            'X-Ajax-Request': 'true'
           },
           body: encodeForAjax(data)
         });

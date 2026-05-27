@@ -121,4 +121,14 @@ class UserProfile
         return 'FlowGym member since ' . $memberSince . '. Training with the ' . $this->getPlanDisplayName()
             . ' plan and keeping progress, classes, and personal sessions in one place.';
     }
+
+    public static function parseOptionalMeasurement(string $value): float|false|null
+    {
+        $value = trim($value);
+        if ($value === '') {
+            return null;
+        }
+
+        return is_numeric($value) ? (float)$value : false;
+    }
 }
