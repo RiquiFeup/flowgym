@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once(__DIR__ . '/../utils/session.php');
+require_once(__DIR__ . '/../utils/ajax.php');
 require_once(__DIR__ . '/../database/connection.db.php');
 require_once(__DIR__ . '/../database/classtype.class.php');
 
@@ -12,6 +13,7 @@ $session->requireAdmin();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !$session->validateCsrf($_POST['csrf_token'] ?? '')) {
     $session->addMessage('error', 'Invalid request.');
+    handleAjaxRedirect($session);
     header('Location: ../pages/classes-management.php');
     exit;
 }
@@ -25,6 +27,7 @@ $default_duration_minutes = (int)($_POST['default_duration_minutes'] ?? 60);
 
 if ($name === '' || $default_duration_minutes <= 0) {
     $session->addMessage('error', 'Invalid input data.');
+    handleAjaxRedirect($session);
     header('Location: ../pages/classes-management.php');
     exit;
 }
@@ -42,5 +45,6 @@ try {
     $session->addMessage('error', 'Database error: ' . $e->getMessage());
 }
 
-header('Location: ../pages/classes-management.php');
+handleAjaxRedirect($session);
+    header('Location: ../pages/classes-management.php');
 exit;

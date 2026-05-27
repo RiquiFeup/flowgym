@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once(__DIR__ . '/../utils/session.php');
+require_once(__DIR__ . '/../utils/ajax.php');
 require_once(__DIR__ . '/../database/connection.db.php');
 require_once(__DIR__ . '/../database/classsession.class.php');
 
@@ -12,6 +13,7 @@ $session->requireAdmin();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !$session->validateCsrf($_POST['csrf_token'] ?? '')) {
     $session->addMessage('error', 'Invalid request.');
+    handleAjaxRedirect($session);
     header('Location: ../pages/classes-management.php');
     exit;
 }
@@ -27,12 +29,14 @@ $status = trim($_POST['status'] ?? 'scheduled');
 
 if ($class_type_id <= 0 || $trainer_id <= 0 || $room_id <= 0 || $start_time === '' || $end_time === '' || $capacity <= 0) {
     $session->addMessage('error', 'Invalid input data.');
+    handleAjaxRedirect($session);
     header('Location: ../pages/classes-management.php');
     exit;
 }
 
 if (strtotime($end_time) <= strtotime($start_time)) {
     $session->addMessage('error', 'End time must be after start time.');
+    handleAjaxRedirect($session);
     header('Location: ../pages/classes-management.php');
     exit;
 }
@@ -50,5 +54,6 @@ try {
     $session->addMessage('error', 'Database error: ' . $e->getMessage());
 }
 
-header('Location: ../pages/classes-management.php');
+handleAjaxRedirect($session);
+    header('Location: ../pages/classes-management.php');
 exit;

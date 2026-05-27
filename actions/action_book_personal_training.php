@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once(__DIR__ . '/../utils/session.php');
+require_once(__DIR__ . '/../utils/ajax.php');
 require_once(__DIR__ . '/../database/connection.db.php');
 require_once(__DIR__ . '/../database/personaltraining.class.php');
 
@@ -12,12 +13,14 @@ $redirect = '../pages/trainer_profile.php?id=' . $trainerId;
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !$session->validateCsrf($_POST['csrf_token'] ?? '')) {
     $session->addMessage('error', 'Invalid request.');
+    handleAjaxRedirect($session);
     header('Location: ' . $redirect);
     exit;
 }
 
 if (!$session->isLoggedIn() || $session->getRole() !== 'member') {
     $session->addMessage('error', 'Please log in as a member to request training.');
+    handleAjaxRedirect($session);
     header('Location: ../pages/login.php');
     exit;
 }
@@ -26,6 +29,7 @@ $slotId = (int)($_POST['slot_id'] ?? 0);
 $notes = trim($_POST['notes'] ?? '');
 if (strlen($notes) > 180) {
     $session->addMessage('error', 'Session notes must be 180 characters or fewer.');
+    handleAjaxRedirect($session);
     header('Location: ' . $redirect);
     exit;
 }
@@ -41,5 +45,6 @@ $messages = array(
 );
 $message = $messages[$result] ?? array('error', 'Unable to request that session.');
 $session->addMessage($message[0], $message[1]);
-header('Location: ' . $redirect);
+handleAjaxRedirect($session);
+    header('Location: ' . $redirect);
 exit;

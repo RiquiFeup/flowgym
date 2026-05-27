@@ -206,4 +206,48 @@ class Trainer
         $stmt->execute(array($newStatus, $sessionId, $trainerId));
         return true;
     }
+
+    /**
+     * Returns a sorted array of unique specialty strings across all trainers.
+     * @return string[]
+     */
+    public static function getAllSpecialties(PDO $db): array
+    {
+        $allTrainers = self::getAll($db);
+        $specialties = array();
+
+        foreach ($allTrainers as $t) {
+            foreach ($t->getSpecializations() as $spec) {
+                if ($spec !== '' && !in_array($spec, $specialties, true)) {
+                    $specialties[] = $spec;
+                }
+            }
+        }
+
+        sort($specialties);
+        return $specialties;
+    }
+
+    /**
+     * Returns trainers filtered by name and/or specialty.
+     * @return Trainer[]
+     */
+    public static function search(PDO $db, string $search = '', string $specialty = ''): array
+    {
+        $allTrainers = self::getAll($db);
+        $filtered = array();
+
+        foreach ($allTrainers as $t) {
+            if ($search !== '') {
+                if (stripos($t->name ?? '', $search) === false) continue;
+            }
+            if ($specialty !== '' && $specialty !== 'all') {
+                if (!in_array($specialty, $t->getSpecializations(), true)) continue;
+            }
+            $filtered[] = $t;
+        }
+
+        return $filtered;
+    }
 }
+

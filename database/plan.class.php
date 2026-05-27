@@ -92,4 +92,41 @@ class Plan
             (int)$plan['duration_months']
         );
     }
+
+    /**
+     * Returns all plans sorted for card display: premium first, then by longest duration.
+     * @return Plan[]
+     */
+    public static function getAllSortedForCards(PDO $db): array
+    {
+        $plans = self::getAllPlans($db);
+
+        usort($plans, function (Plan $a, Plan $b) {
+            if ($a->access_level !== $b->access_level) {
+                return $a->access_level === 'premium' ? -1 : 1;
+            }
+            return $b->duration_months <=> $a->duration_months;
+        });
+
+        return $plans;
+    }
+
+    /**
+     * Returns plans grouped by access level and billing period.
+     * Structure: $result[access_level][billing] = Plan
+     * @return array<string, array<string, Plan>>
+     */
+    public static function getAllGroupedByAccessLevel(PDO $db): array
+    {
+        $plans = self::getAllPlans($db);
+        $grouped = array();
+
+        foreach ($plans as $plan) {
+            $billing = $plan->duration_months >= 12 ? 'yearly' : 'monthly';
+            $grouped[$plan->access_level][$billing] = $plan;
+        }
+
+        krsort($grouped);
+        return $grouped;
+    }
 }

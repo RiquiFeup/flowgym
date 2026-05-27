@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once(__DIR__ . '/../utils/session.php');
+require_once(__DIR__ . '/../utils/ajax.php');
 require_once(__DIR__ . '/../database/connection.db.php');
 require_once(__DIR__ . '/../database/trainer.class.php');
 
@@ -12,12 +13,14 @@ $redirect = '../pages/trainer_profile.php?id=' . $trainerId;
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !$session->validateCsrf($_POST['csrf_token'] ?? '')) {
     $session->addMessage('error', 'Invalid request.');
+    handleAjaxRedirect($session);
     header('Location: ' . $redirect);
     exit;
 }
 
 if (!$session->isLoggedIn() || $session->getRole() !== 'trainer') {
     $session->addMessage('error', 'Only trainers can update assigned class status.');
+    handleAjaxRedirect($session);
     header('Location: ../pages/home.php');
     exit;
 }
@@ -32,5 +35,6 @@ if ($sessionId <= 0 || !Trainer::updateOwnedClassStatus($db, $trainerId, $sessio
     $session->addMessage('success', 'Class status updated.');
 }
 
-header('Location: ' . $redirect);
+handleAjaxRedirect($session);
+    header('Location: ' . $redirect);
 exit;
