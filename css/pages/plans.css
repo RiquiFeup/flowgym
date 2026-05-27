@@ -58,6 +58,11 @@
   vertical-align: middle;
 }
 
+.plans-compare-table thead th,
+.plans-compare-table tbody td {
+  text-align: center;
+}
+
 /* ── FAQ ─────────────────────────────────────────────────────── */
 .faq-grid {
   display: grid;
@@ -96,6 +101,11 @@
   font-size: var(--text-sm);
   color: var(--color-text-muted);
   line-height: var(--line-height-relaxed);
+}
+
+.plan-card--premium .plan-perk {
+  color: var(--color-on-primary);
+  border-color: var(--color-white-trans-8);
 }
 
 @media (max-width: 860px) {

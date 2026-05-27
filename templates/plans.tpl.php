@@ -10,7 +10,7 @@ function drawPlansHero(): void
                 <p class="eyebrow">Membership</p>
                 <h1 class="display-title" id="plans-heading">Find your plan.</h1>
                 <p class="page-hero__copy lead">
-                    No hidden fees. Commit for a year and save 40%, or stay flexible month to month.
+                    Two plans, zero hidden fees. Pick the one that fits your goals and cancel anytime.
                 </p>
             </hgroup>
             <dl class="page-hero__stats">
@@ -31,53 +31,95 @@ function drawPlansHero(): void
     </section>
 <?php }
 
-function drawPlanCards(array $plans): void
+function drawPlanCards(?Plan $normal, ?Plan $premium): void
 {
 ?>
     <section class="container" id="pricing">
         <h2 class="section-title" id="pricing-heading">Two plans. Full access.</h2>
         <div class="plans-cards-grid">
-            <?php foreach ($plans as $plan):
-                $isYearly = $plan->duration_months >= 12;
-                $modifier = $isYearly ? 'yearly' : 'monthly';
-                $billedNote = $isYearly
-                    ? 'Billed €' . number_format($plan->price * 12, 2) . ' per year'
-                    : 'Billed monthly · no commitment';
-            ?>
-                <article class="plan-card plan-card--<?= e($modifier) ?>">
-                    <div class="plan-card__top">
-                        <h3 class="plan-card__label">
-                            <?= e(strtoupper($plan->name)) ?>
-                            <span><?= e($isYearly ? '(40% off)' : '(Cancel Anytime)') ?></span>
-                        </h3>
-                        <?php if ($plan->access_level === 'premium'): ?>
-                            <span class="badge badge--tag <?= e($isYearly ? 'badge--dark' : '') ?>">Best value</span>
-                        <?php endif; ?>
-                    </div>
 
-                    <div class="plan-card__pricing">
-                        <p class="plan-card__price">
-                            <strong>€<?= e(number_format($plan->getPricePerMonth(), 2)) ?></strong>
-                            <span>per / mo</span>
-                        </p>
-                        <p class="plan-card__billed"><?= e($billedNote) ?></p>
-                    </div>
+            <?php if ($normal !== null): ?>
+            <article class="plan-card plan-card--normal">
+                <header class="plan-card__top">
+                    <h3 class="plan-card__label">
+                        <?= e(strtoupper($normal->name)) ?>
+                        <span>Cancel Anytime</span>
+                    </h3>
+                </header>
 
-                    <?php if ($plan->description): ?>
-                        <p class="plan-card__desc"><?= e($plan->description) ?></p>
-                    <?php endif; ?>
+                <div class="plan-card__pricing">
+                    <p class="plan-card__price">
+                        <strong>€<?= e(number_format($normal->price, 2)) ?></strong>
+                        <span>per / mo</span>
+                    </p>
+                    <p class="plan-card__billed">Billed monthly · no commitment</p>
+                </div>
 
-                    <a href="../pages/register.php?plan=<?= e($plan->id) ?>"
-                       class="btn <?= e($isYearly ? 'outline dark' : 'dark full') ?>">
-                        <?= e($isYearly ? 'Start 1 Month Free' : 'Get Started') ?>
-                    </a>
-                </article>
-            <?php endforeach; ?>
+                <ul class="plan-perks">
+                    <li class="plan-perk">
+                        <span>Group classes</span>
+                        <span>Up to 8 / month</span>
+                    </li>
+                    <li class="plan-perk">
+                        <span>Personal training</span>
+                        <span>—</span>
+                    </li>
+                    <li class="plan-perk">
+                        <span>Cancel anytime</span>
+                        <span class="plan-perk__yes">✓</span>
+                    </li>
+                </ul>
+
+                <a href="../pages/register.php?plan=<?= e($normal->id) ?>" class="btn dark full">
+                    Get Started
+                </a>
+            </article>
+            <?php endif; ?>
+
+            <?php if ($premium !== null): ?>
+            <article class="plan-card plan-card--premium">
+                <header class="plan-card__top">
+                    <h3 class="plan-card__label">
+                        <?= e(strtoupper($premium->name)) ?>
+                        <span>Cancel Anytime</span>
+                    </h3>
+                    <span class="badge badge--tag badge--dark">Best value</span>
+                </header>
+
+                <div class="plan-card__pricing">
+                    <p class="plan-card__price">
+                        <strong>€<?= e(number_format($premium->price, 2)) ?></strong>
+                        <span>per / mo</span>
+                    </p>
+                    <p class="plan-card__billed">Billed monthly · no commitment</p>
+                </div>
+
+                <ul class="plan-perks">
+                    <li class="plan-perk">
+                        <span>Group classes</span>
+                        <span>Unlimited</span>
+                    </li>
+                    <li class="plan-perk">
+                        <span>Personal training</span>
+                        <span>1 / month</span>
+                    </li>
+                    <li class="plan-perk">
+                        <span>Cancel anytime</span>
+                        <span>✓</span>
+                    </li>
+                </ul>
+
+                <a href="../pages/register.php?plan=<?= e($premium->id) ?>" class="btn outline dark full">
+                    Get Started
+                </a>
+            </article>
+            <?php endif; ?>
+
         </div>
     </section>
 <?php }
 
-function drawCompareTable(array $plansByAccessLevel): void
+function drawCompareTable(?Plan $normal, ?Plan $premium): void
 {
 ?>
     <section class="container" id="compare">
@@ -86,44 +128,59 @@ function drawCompareTable(array $plansByAccessLevel): void
             <table class="table plans-compare-table">
                 <thead>
                     <tr>
-                        <th scope="col">Plan</th>
-                        <th scope="col">Monthly</th>
+                        <th scope="col">Feature</th>
+                        <th scope="col">Normal</th>
                         <th scope="col" class="col-featured">
-                            Yearly
-                            <span class="badge badge--tag">Save 40%</span>
+                            Premium
+                            <span class="badge badge--tag">Best value</span>
                         </th>
                     </tr>
                 </thead>
                 <tbody>
-                    <?php foreach ($plansByAccessLevel as $level => $row):
-                        $monthly = $row['monthly'] ?? null;
-                        $yearly  = $row['yearly']  ?? null;
-                    ?>
-                        <tr>
-                            <th scope="row"><?= e(ucfirst($level)) ?></th>
-                            <td><?= e($monthly ? '€' . number_format($monthly->getPricePerMonth(), 2) . ' / mo' : '—') ?></td>
-                            <td class="col-featured"><?= e($yearly ? '€' . number_format($yearly->getPricePerMonth(), 2) . ' / mo' : '—') ?></td>
-                        </tr>
-                    <?php endforeach; ?>
+                    <tr>
+                        <th scope="row">Monthly price</th>
+                        <td><?= e($normal ? '€' . number_format($normal->price, 2) . ' / mo' : '—') ?></td>
+                        <td class="col-featured"><?= e($premium ? '€' . number_format($premium->price, 2) . ' / mo' : '—') ?></td>
+                    </tr>
                     <tr>
                         <th scope="row">Group classes</th>
-                        <td>Unlimited</td>
+                        <td>Up to 8 / month</td>
                         <td class="col-featured">Unlimited</td>
                     </tr>
                     <tr>
                         <th scope="row">Personal training</th>
-                        <td>1 session / month</td>
+                        <td>—</td>
                         <td class="col-featured">1 session / month</td>
                     </tr>
                     <tr>
-                        <th scope="row">First month free</th>
+                        <th scope="row">Priority booking</th>
                         <td>—</td>
                         <td class="col-featured">✓</td>
                     </tr>
                     <tr>
-                        <th scope="row">Commitment</th>
-                        <td>None — cancel anytime</td>
-                        <td class="col-featured">12 months</td>
+                        <th scope="row">Shower &amp; changing rooms</th>
+                        <td>✓</td>
+                        <td class="col-featured">✓</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Towel service</th>
+                        <td>—</td>
+                        <td class="col-featured">✓</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Guest pass</th>
+                        <td>—</td>
+                        <td class="col-featured">1 / month</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Dedicated locker</th>
+                        <td>—</td>
+                        <td class="col-featured">✓</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Cancel anytime</th>
+                        <td>✓</td>
+                        <td class="col-featured">✓</td>
                     </tr>
                 </tbody>
             </table>
@@ -137,8 +194,12 @@ function drawFaq(): void
         <h2 class="section-title" id="faq-heading">Common questions.</h2>
         <div class="faq-grid">
             <details class="faq-item card">
-                <summary>Can I cancel my yearly plan early?</summary>
-                <p>Yearly plans run for 12 months and cannot be cancelled early. You can freeze your membership for up to 2 months per year at no extra cost. If you're unsure, start with monthly — you can always upgrade.</p>
+                <summary>What is the difference between Normal and Premium?</summary>
+                <p>The Normal plan gives you access to the gym and up to 8 group classes per month. Premium unlocks unlimited classes and adds one personal training session with a trainer of your choice every month.</p>
+            </details>
+            <details class="faq-item card">
+                <summary>Can I upgrade from Normal to Premium?</summary>
+                <p>Yes. You can upgrade any time from your profile page. The new rate kicks in at your next billing cycle with no penalty or joining fee.</p>
             </details>
             <details class="faq-item card">
                 <summary>What if I don't use my PT session?</summary>
@@ -146,11 +207,7 @@ function drawFaq(): void
             </details>
             <details class="faq-item card">
                 <summary>Are there any joining fees?</summary>
-                <p>None. The price you see is the price you pay. Yearly members also receive their first month completely free — no credit card required to get started.</p>
-            </details>
-            <details class="faq-item card">
-                <summary>Can I switch from Monthly to Yearly?</summary>
-                <p>Yes. Upgrade any time from your profile page. The yearly rate kicks in at your next billing cycle and the 40% saving applies immediately.</p>
+                <p>None. The price you see is the price you pay. There are no setup fees, no contracts, and no surprises — just straightforward monthly billing.</p>
             </details>
         </div>
     </section>

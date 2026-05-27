@@ -69,23 +69,23 @@
   pointer-events: none;
 }
 
-.plan-card--yearly {
+.plan-card--premium {
   background: var(--plan-card-yearly-bg);
   color: var(--color-on-primary);
   border-top-left-radius: var(--radius-2xl);
   border-bottom-left-radius: var(--radius-2xl);
 }
 
-.plan-card--yearly::before { background: var(--color-white-trans-4); }
+.plan-card--premium::before { background: var(--color-white-trans-4); }
 
-.plan-card--monthly {
+.plan-card--normal {
   background: var(--plan-card-monthly-bg);
   color: var(--color-dark);
   border-top-right-radius: var(--radius-2xl);
   border-bottom-right-radius: var(--radius-2xl);
 }
 
-.plan-card--monthly::before { display: none; }
+.plan-card--normal::before { display: none; }
 
 .plan-card__label {
   font-size: var(--text-xs);

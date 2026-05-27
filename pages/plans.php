@@ -11,13 +11,18 @@ require_once __DIR__ . '/../templates/plans.tpl.php';
 $session = new Session();
 
 $db    = getDatabaseConnection();
-$plansForCards      = Plan::getAllSortedForCards($db);
-$plansByAccessLevel = Plan::getAllGroupedByAccessLevel($db);
+$plans = Plan::getAllPlans($db);
 
+$normalPlan  = null;
+$premiumPlan = null;
+foreach ($plans as $plan) {
+    if ($plan->access_level === 'basic')   $normalPlan  = $plan;
+    if ($plan->access_level === 'premium') $premiumPlan = $plan;
+}
 
 drawHeader($session, 'plans');
 drawPlansHero();
-drawPlanCards($plansForCards);
-drawCompareTable($plansByAccessLevel);
+drawPlanCards($normalPlan, $premiumPlan);
+drawCompareTable($normalPlan, $premiumPlan);
 drawFaq();
 drawFooter();

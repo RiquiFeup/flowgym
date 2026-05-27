@@ -80,7 +80,7 @@ function drawHero(bool $isLoggedIn)
 
         <?php
         foreach ($plans as $index => $plan) {
-            $planType = $plan->duration_months >= 12 ? 'yearly' : 'monthly';
+            $planType = $plan->access_level === 'premium' ? 'premium' : 'normal';
 
             if ($index === 1) { ?>
                 <img src="../assets/img_5.png" alt="Athlete training with heavy dumbbells" class="plan-img" />
@@ -89,11 +89,7 @@ function drawHero(bool $isLoggedIn)
             <article class="plan-card plan-card--<?= e($planType) ?>">
                 <h3 class="plan-card__label">
                     <?= e(strtoupper($plan->name)) ?>
-                    <?php if ($plan->duration_months >= 12) { ?>
-                        <span>(40% off)</span>
-                    <?php } else { ?>
-                        <span>(Cancel Anytime)</span>
-                    <?php } ?>
+                    <span>(Cancel Anytime)</span>
                 </h3>
                 <p class="plan-card__price">
                     <strong>$<?= e(number_format($plan->getPricePerMonth(), 2)) ?></strong>
