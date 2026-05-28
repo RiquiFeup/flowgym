@@ -25,8 +25,8 @@ if (!$session->isLoggedIn() || $session->getRole() !== 'trainer') {
     exit;
 }
 
-$startTime = normalizeTrainerDateTime(trim($_POST['start_time'] ?? ''));
-$endTime = normalizeTrainerDateTime(trim($_POST['end_time'] ?? ''));
+$startTime = PersonalTraining::normalizeDateTimeInput($_POST['start_time'] ?? '');
+$endTime = PersonalTraining::normalizeDateTimeInput($_POST['end_time'] ?? '');
 $result = PersonalTraining::addSlot(getDatabaseConnection(), $trainerId, $startTime, $endTime);
 
 $messages = array(
@@ -42,8 +42,3 @@ $session->addMessage($message[0], $message[1]);
 handleAjaxRedirect($session);
     header('Location: ' . $redirect);
 exit;
-
-function normalizeTrainerDateTime(string $value): string
-{
-    return str_replace('T', ' ', $value);
-}

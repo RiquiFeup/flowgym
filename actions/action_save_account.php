@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once(__DIR__ . '/../utils/session.php');
+require_once(__DIR__ . '/../utils/imageupload.class.php');
 require_once(__DIR__ . '/../database/connection.db.php');
 require_once(__DIR__ . '/../database/user.class.php');
 require_once(__DIR__ . '/../database/plan.class.php');
@@ -107,7 +108,13 @@ if ($role === 'trainer'
     exit;
 }
 
-$photo = saveManagedAccountPhoto();
+$photo = ImageUpload::saveManagedAccountPhoto();
+$photoError = ImageUpload::getUploadError('photo', $photo, 'Profile photo');
+if ($photoError !== null) {
+    $session->addMessage('error', $photoError);
+    header('Location: ' . $redirect);
+    exit;
+}
 
 try {
     if ($isEdit) {
@@ -168,42 +175,3 @@ try {
 
 header('Location: ../pages/account-management.php');
 exit;
-
-function saveManagedAccountPhoto(): ?string
-{
-    if (!isset($_FILES['photo']) || $_FILES['photo']['error'] !== UPLOAD_ERR_OK) {
-        return null;
-    }
-
-    $tempFileName = $_FILES['photo']['tmp_name'];
-
-    $original = @imagecreatefromjpeg($tempFileName);
-    if (!$original) {
-        $original = @imagecreatefrompng($tempFileName);
-    }
-    if (!$original) {
-        $original = @imagecreatefromgif($tempFileName);
-    }
-    if (!$original) {
-        return null;
-    }
-
-    $width = imagesx($original);
-    $height = imagesy($original);
-    $mediumWidth = $width;
-    $mediumHeight = $height;
-
-    if ($mediumWidth > 400) {
-        $mediumWidth = 400;
-        $mediumHeight = (int)round($height * ($mediumWidth / $width));
-    }
-
-    $medium = imagecreatetruecolor($mediumWidth, $mediumHeight);
-    imagecopyresized($medium, $original, 0, 0, 0, 0, $mediumWidth, $mediumHeight, $width, $height);
-
-    $filename = 'profile-admin-' . bin2hex(random_bytes(8)) . '.jpg';
-    $destination = __DIR__ . '/../assets/' . $filename;
-    $saved = imagejpeg($medium, $destination);
-
-    return $saved ? $filename : null;
-}

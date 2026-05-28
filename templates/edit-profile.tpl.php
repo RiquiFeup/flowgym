@@ -34,7 +34,9 @@ function drawTrainerPublicProfileForm(Trainer $trainer, Session $session): void
             <h2 class="card__title">Trainer Profile</h2>
             <a href="../pages/trainer_profile.php?id=<?= e($trainer->id) ?>" class="btn ghost small">View page</a>
         </header>
-        <form class="form" action="../actions/action_update_trainer_profile.php" method="post">
+        <form class="form" action="../actions/action_update_trainer_profile.php" method="post"
+            data-ajax-form data-api-url="../api/api_trainer_profile.php" data-refresh-selector=".profile-page">
+            <input type="hidden" name="action" value="update_trainer_profile">
             <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>">
             <label class="form-group" for="trainer-bio">
                 <span class="form-label">Bio</span>
@@ -152,7 +154,10 @@ function drawProfileForm(UserProfile $profile, Session $session): void
             <p class="card__subtitle">Update your personal information</p>
         </header>
 
-        <form class="form" id="profile-edit-form" action="../actions/action_update_profile.php" method="post" enctype="multipart/form-data" novalidate>
+        <form class="form" id="profile-edit-form" action="../actions/action_update_profile.php" method="post"
+            enctype="multipart/form-data" novalidate data-ajax-form data-api-url="../api/api_profile.php"
+            data-refresh-selector=".profile-page">
+            <input type="hidden" name="action" value="update_profile" />
             <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>" />
 
             <fieldset class="form-fieldset">
@@ -344,7 +349,9 @@ function drawPhysicalStatsForm(UserProfile $profile, Session $session): void
             <p class="card__subtitle card__subtitle--right">Edit your physical stats</p>
         </header>
 
-        <form class="form" id="physical-stats-form" action="../actions/action_update_physical_stats.php" method="post" novalidate>
+        <form class="form" id="physical-stats-form" action="../actions/action_update_physical_stats.php" method="post"
+            novalidate data-ajax-form data-api-url="../api/api_profile.php" data-refresh-selector=".profile-page">
+            <input type="hidden" name="action" value="update_physical_stats" />
             <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>" />
 
             <fieldset class="form-row form-row--two" aria-label="Body measurements">

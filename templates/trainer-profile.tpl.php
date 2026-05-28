@@ -136,7 +136,9 @@ function drawTrainerOpenSlots(
                         <span><?= e($trainer->formatDate($slot['start_time'], 'H:i') . ' - ' . $trainer->formatDate($slot['end_time'], 'H:i')) ?></span>
                     </div>
                     <?php if ($isMember) { ?>
-                        <form class="trainer-slot-form" action="../actions/action_book_personal_training.php" method="post">
+                        <form class="trainer-slot-form" action="../actions/action_book_personal_training.php" method="post"
+                            data-ajax-form data-api-url="../api/api_trainer_profile.php" data-refresh-selector=".trainer-profile-page">
+                            <input type="hidden" name="action" value="book_personal_training">
                             <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>">
                             <input type="hidden" name="slot_id" value="<?= e($slot['id']) ?>">
                             <input type="hidden" name="trainer_id" value="<?= e($trainer->id) ?>">
@@ -163,7 +165,9 @@ function drawTrainerOpenSlots(
                         </div>
                         <?php if (in_array($booking['status'], array('pending', 'confirmed'), true)
                             && strtotime($booking['end_time']) > time()) { ?>
-                            <form action="../actions/action_cancel_personal_training.php" method="post">
+                            <form action="../actions/action_cancel_personal_training.php" method="post"
+                                data-ajax-form data-api-url="../api/api_trainer_profile.php" data-refresh-selector=".trainer-profile-page">
+                                <input type="hidden" name="action" value="cancel_personal_training">
                                 <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>">
                                 <input type="hidden" name="booking_id" value="<?= e($booking['id']) ?>">
                                 <input type="hidden" name="trainer_id" value="<?= e($trainer->id) ?>">
@@ -209,14 +213,16 @@ function drawTrainerAssignedSchedule(
                             <td><?= e($class['room_name']) ?></td>
                             <td class="trainer-members-cell">
                                 <span><?= e($class['enrolled_count']) ?>/<?= e($class['capacity']) ?></span>
-                                <a class="btn outline small" href="../pages/trainer_profile.php?id=<?= e($trainer->id) ?>&amp;class_session_id=<?= e($class['id']) ?>">
+                                <a class="btn outline small trainer-view-link" href="../pages/trainer_profile.php?id=<?= e($trainer->id) ?>&amp;class_session_id=<?= e($class['id']) ?>#selected-class-roster">
                                     View
                                 </a>
                             </td>
                             <td><span class="badge badge--tag"><?= e(ucfirst($class['status'])) ?></span></td>
                             <td>
                                 <?php if ($class['status'] === 'scheduled' || $class['status'] === 'ongoing') { ?>
-                                    <form class="trainer-inline-actions" action="../actions/action_update_trainer_class_status.php" method="post">
+                                    <form class="trainer-inline-actions" action="../actions/action_update_trainer_class_status.php" method="post"
+                                        data-ajax-form data-api-url="../api/api_trainer_profile.php" data-refresh-selector=".trainer-profile-page">
+                                        <input type="hidden" name="action" value="update_class_status">
                                         <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>">
                                         <input type="hidden" name="trainer_id" value="<?= e($trainer->id) ?>">
                                         <input type="hidden" name="session_id" value="<?= e($class['id']) ?>">
@@ -235,7 +241,7 @@ function drawTrainerAssignedSchedule(
             </table>
         </div>
         <?php if ($selectedClassId > 0) { ?>
-            <section class="trainer-roster">
+            <section class="trainer-roster" id="selected-class-roster">
                 <h4>Selected class roster</h4>
                 <ul class="trainer-detail-list">
                     <?php foreach ($roster as $member) { ?>
@@ -259,7 +265,9 @@ function drawTrainerAvailabilityManager(Trainer $trainer, array $slots, Session 
         <header class="card__header">
             <h3 class="card__title">Availability</h3>
         </header>
-        <form class="form trainer-availability-form" action="../actions/action_save_availability.php" method="post">
+        <form class="form trainer-availability-form" action="../actions/action_save_availability.php" method="post"
+            data-ajax-form data-api-url="../api/api_trainer_profile.php" data-refresh-selector=".trainer-profile-page" data-ajax-reset="true">
+            <input type="hidden" name="action" value="save_availability">
             <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>">
             <input type="hidden" name="trainer_id" value="<?= e($trainer->id) ?>">
             <label class="form-group">
@@ -280,7 +288,9 @@ function drawTrainerAvailabilityManager(Trainer $trainer, array $slots, Session 
                         <span><?= e((int)$slot['is_active'] === 1 ? ($slot['booking_status'] ?? 'Open') : 'Inactive') ?></span>
                     </div>
                     <?php if ((int)$slot['is_active'] === 1 && $slot['booking_status'] === null) { ?>
-                        <form action="../actions/action_deactivate_availability.php" method="post">
+                        <form action="../actions/action_deactivate_availability.php" method="post"
+                            data-ajax-form data-api-url="../api/api_trainer_profile.php" data-refresh-selector=".trainer-profile-page">
+                            <input type="hidden" name="action" value="deactivate_availability">
                             <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>">
                             <input type="hidden" name="trainer_id" value="<?= e($trainer->id) ?>">
                             <input type="hidden" name="slot_id" value="<?= e($slot['id']) ?>">
@@ -308,7 +318,9 @@ function drawTrainerRequests(Trainer $trainer, array $bookings, Session $session
                         <span class="badge badge--tag"><?= e(ucfirst($booking['status'])) ?></span>
                     </div>
                     <?php if ($booking['status'] === 'pending' || $booking['status'] === 'confirmed') { ?>
-                        <form class="trainer-inline-actions" action="../actions/action_manage_personal_training.php" method="post">
+                        <form class="trainer-inline-actions" action="../actions/action_manage_personal_training.php" method="post"
+                            data-ajax-form data-api-url="../api/api_trainer_profile.php" data-refresh-selector=".trainer-profile-page">
+                            <input type="hidden" name="action" value="manage_personal_training">
                             <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>">
                             <input type="hidden" name="trainer_id" value="<?= e($trainer->id) ?>">
                             <input type="hidden" name="booking_id" value="<?= e($booking['id']) ?>">
