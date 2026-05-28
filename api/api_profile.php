@@ -58,7 +58,7 @@ if ($action === 'update_profile') {
             $send(false, 'Current password is incorrect.');
         }
 
-        $passwordHash = password_hash($newPassword, PASSWORD_BCRYPT);
+        $passwordHash = User::hashPassword($newPassword);
     }
 
     $photo = ImageUpload::saveProfilePhoto((int)$session->getUserId());

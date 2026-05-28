@@ -98,6 +98,7 @@ class Session
     {
         unset($_SESSION['user_id'], $_SESSION['name'], $_SESSION['role'], $_SESSION['photo']);
         $this->rotateCsrf();
+        session_regenerate_id(true);
     }
 
     public function addMessage(string $type, string $text): void

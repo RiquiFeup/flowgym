@@ -83,7 +83,7 @@ if ($action === 'save_account') {
         if (strlen($password) < 8 || $password !== $passwordConfirm) {
             $send(false, 'Passwords must match and have at least 8 characters.');
         }
-        $passwordHash = password_hash($password, PASSWORD_BCRYPT);
+        $passwordHash = User::hashPassword($password);
     }
 
     if ($isEdit && $id === $session->getUserId() && $isActive === 0) {

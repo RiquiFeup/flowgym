@@ -64,7 +64,7 @@ if ($newPassword !== '' || $confirmPassword !== '') {
         exit;
     }
 
-    $passwordHash = password_hash($newPassword, PASSWORD_BCRYPT);
+    $passwordHash = User::hashPassword($newPassword);
 }
 
 $photo = ImageUpload::saveProfilePhoto($userId);

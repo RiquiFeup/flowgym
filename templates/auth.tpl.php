@@ -30,13 +30,19 @@ function drawLoginForm(Session $session): void
 
                     <div class="form-group">
                         <label class="form-label" for="password">Password</label>
-                        <input
-                            class="form-input"
-                            type="password"
-                            id="password"
-                            name="password"
-                            autocomplete="current-password"
-                            required>
+                        <div class="form-input-wrap form-input--suffixed">
+                            <input
+                                class="form-input"
+                                type="password"
+                                id="password"
+                                name="password"
+                                autocomplete="current-password"
+                                required>
+                            <button type="button"
+                                    class="form-input-toggle"
+                                    aria-controls="password"
+                                    aria-label="Show password">Show</button>
+                        </div>
                     </div>
                 </fieldset>
 

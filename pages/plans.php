@@ -10,15 +10,10 @@ require_once __DIR__ . '/../templates/plans.tpl.php';
 
 $session = new Session();
 
-$db    = getDatabaseConnection();
-$plans = Plan::getAllPlans($db);
-
-$normalPlan  = null;
-$premiumPlan = null;
-foreach ($plans as $plan) {
-    if ($plan->access_level === 'basic')   $normalPlan  = $plan;
-    if ($plan->access_level === 'premium') $premiumPlan = $plan;
-}
+$db          = getDatabaseConnection();
+$plansByLevel = Plan::getPlansByAccessLevel($db);
+$normalPlan  = $plansByLevel['basic']   ?? null;
+$premiumPlan = $plansByLevel['premium'] ?? null;
 
 drawHeader($session, 'plans');
 drawPlansHero();

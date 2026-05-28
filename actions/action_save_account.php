@@ -70,7 +70,7 @@ if ($password !== '' || $passwordConfirm !== '') {
         header('Location: ' . $redirect);
         exit;
     }
-    $passwordHash = password_hash($password, PASSWORD_BCRYPT);
+    $passwordHash = User::hashPassword($password);
 }
 
 if ($isEdit && $id === $session->getUserId() && $isActive === 0) {

@@ -1,4 +1,7 @@
+import { setupPasswordToggles } from '../utils/password-toggle.js';
+
 document.addEventListener('DOMContentLoaded', () => {
+  setupPasswordToggles();
   function encodeForAjax(data) {
     return Object.keys(data).map(
       k => encodeURIComponent(k) + '=' + encodeURIComponent(data[k])

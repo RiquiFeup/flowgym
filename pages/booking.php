@@ -59,12 +59,16 @@ if ($session->isLoggedIn()) {
 $selectedSession  = null;
 $enrollmentStatus = null;
 $existingReview   = null;
+$classReviews     = array();
 if (isset($_GET['session_id']) && ctype_digit((string)$_GET['session_id'])) {
     $selectedSession = ClassSession::getByIdFull($db, (int)$_GET['session_id']);
-    if ($selectedSession !== null && $session->isLoggedIn()) {
-        $enrollmentStatus = Enrollment::getStatusForSession($db, $session->getUserId(), $selectedSession->id);
-        if ($enrollmentStatus === 'enrolled' && strtotime($selectedSession->end_time) < time()) {
-            $existingReview = Review::getByMemberAndSession($db, $session->getUserId(), $selectedSession->id);
+    if ($selectedSession !== null) {
+        $classReviews = Review::getByClassSession($db, $selectedSession->id);
+        if ($session->isLoggedIn()) {
+            $enrollmentStatus = Enrollment::getStatusForSession($db, $session->getUserId(), $selectedSession->id);
+            if ($enrollmentStatus === 'enrolled' && strtotime($selectedSession->end_time) < time()) {
+                $existingReview = Review::getByMemberAndSession($db, $session->getUserId(), $selectedSession->id);
+            }
         }
     }
 }
@@ -110,6 +114,6 @@ drawBookingSchedule(
     $filterOptions, $filterCoach, $filterLevel, $filterCategory, $filterSearch,
     $weekStart, $prevWeek, $nextWeek,
     $session->isLoggedIn(), $session->getRole(), $session->getCsrf(),
-    $ptBookings, $existingReview, $monthlyLimit, $monthlyUsed
+    $ptBookings, $existingReview, $monthlyLimit, $monthlyUsed, $classReviews
 );
 drawFooter();
