@@ -18,7 +18,9 @@ class UserProfile
     public ?float $body_fat_pct;
     public ?string $physical_stats_updated_at;
     public ?string $plan_name;
+    public ?string $plan_description;
     public ?string $plan_access_level;
+    public ?int $monthly_class_limit;
     public ?string $subscription_end_date;
     public ?string $subscription_status;
     public int $classes_attended;
@@ -40,7 +42,9 @@ class UserProfile
         ?float $body_fat_pct,
         ?string $physical_stats_updated_at,
         ?string $plan_name,
+        ?string $plan_description,
         ?string $plan_access_level,
+        ?int $monthly_class_limit,
         ?string $subscription_end_date,
         ?string $subscription_status,
         int $classes_attended,
@@ -61,7 +65,9 @@ class UserProfile
         $this->body_fat_pct = $body_fat_pct;
         $this->physical_stats_updated_at = $physical_stats_updated_at;
         $this->plan_name = $plan_name;
+        $this->plan_description = $plan_description;
         $this->plan_access_level = $plan_access_level;
+        $this->monthly_class_limit = $monthly_class_limit;
         $this->subscription_end_date = $subscription_end_date;
         $this->subscription_status = $subscription_status;
         $this->classes_attended = $classes_attended;
@@ -93,7 +99,28 @@ class UserProfile
 
     public function getPlanTier(): string
     {
-        return $this->plan_access_level !== null ? ucfirst($this->plan_access_level) : 'Member';
+        return $this->plan_name ?? 'Member';
+    }
+
+    public function getPlanPerks(): array
+    {
+        if ($this->plan_name === null || $this->subscription_status !== 'active') {
+            return array(array('label' => 'No active benefits', 'value' => 'Inactive'));
+        }
+
+        $classLimit = $this->monthly_class_limit === null
+            ? 'Unlimited'
+            : 'Up to ' . $this->monthly_class_limit . ' / month';
+
+        $personalTraining = $this->plan_access_level === 'premium'
+            ? '1 / month'
+            : 'Not included';
+
+        return array(
+            array('label' => 'Group classes', 'value' => $classLimit),
+            array('label' => 'Personal training', 'value' => $personalTraining),
+            array('label' => 'Cancel anytime', 'value' => 'Included'),
+        );
     }
 
     public function getSubscriptionEndDate(): string

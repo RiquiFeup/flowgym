@@ -323,18 +323,11 @@ function drawMembershipPanel(UserProfile $profile): void
         </div>
 
         <ul class="plan-perks">
-            <li class="plan-perk">
-                Unlimited bookings <span class="plan-perk__yes">Included</span>
-            </li>
-            <li class="plan-perk">
-                Trainer sessions <span class="plan-perk__yes">Included</span>
-            </li>
-            <li class="plan-perk">
-                Equipment reserve <span class="plan-perk__yes">Included</span>
-            </li>
-            <li class="plan-perk">
-                Waitlist priority <span class="plan-perk__yes">Included</span>
-            </li>
+            <?php foreach ($profile->getPlanPerks() as $perk) { ?>
+                <li class="plan-perk">
+                    <?= e($perk['label']) ?> <span class="plan-perk__yes"><?= e($perk['value']) ?></span>
+                </li>
+            <?php } ?>
         </ul>
 
         <a href="../pages/home.php#plans" class="btn dark full" id="manage-plan-btn">Manage plan</a>
