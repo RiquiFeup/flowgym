@@ -48,9 +48,33 @@ class ImageUpload
             return null;
         }
 
+        $path = (string)$_FILES[$field]['tmp_name'];
+        $type = self::getImageType($path);
+        if ($type === null) {
+            return null;
+        }
+
         $original = self::createImageFromUpload((string)$_FILES[$field]['tmp_name']);
         if ($original === null) {
+            return self::saveOriginalUpload($path, $directory, $prefix, $type);
+        }
+
+        if (!is_dir($directory) && !mkdir($directory, 0755, true)) {
             return null;
+        }
+
+        $filename = $prefix . bin2hex(random_bytes(4)) . '.jpg';
+        if (self::saveResizedJpeg($original, $directory . $filename)) {
+            return $filename;
+        }
+
+        return self::saveOriginalUpload($path, $directory, $prefix, $type);
+    }
+
+    private static function saveResizedJpeg($original, string $path): bool
+    {
+        if (!function_exists('imagesx') || !function_exists('imagecreatetruecolor') || !function_exists('imagejpeg')) {
+            return false;
         }
 
         $width = imagesx($original);
@@ -66,21 +90,73 @@ class ImageUpload
         $medium = imagecreatetruecolor($mediumWidth, $mediumHeight);
         imagecopyresized($medium, $original, 0, 0, 0, 0, $mediumWidth, $mediumHeight, $width, $height);
 
+        return imagejpeg($medium, $path);
+    }
+
+    private static function saveOriginalUpload(string $path, string $directory, string $prefix, int $type): ?string
+    {
         if (!is_dir($directory) && !mkdir($directory, 0755, true)) {
             return null;
         }
 
-        $filename = $prefix . bin2hex(random_bytes(4)) . '.jpg';
-        return imagejpeg($medium, $directory . $filename) ? $filename : null;
+        $extension = self::getImageExtension($type);
+        if ($extension === null) {
+            return null;
+        }
+
+        $filename = $prefix . bin2hex(random_bytes(4)) . '.' . $extension;
+        return move_uploaded_file($path, $directory . $filename) ? $filename : null;
     }
 
-    private static function createImageFromUpload(string $path): ?GdImage
+    private static function getImageType(string $path): ?int
     {
-        $original = @imagecreatefromjpeg($path);
-        if (!$original) {
+        $info = @getimagesize($path);
+        if ($info === false) {
+            return null;
+        }
+
+        $type = (int)$info[2];
+        return self::getImageExtension($type) !== null ? $type : null;
+    }
+
+    private static function getImageExtension(int $type): ?string
+    {
+        if ($type === IMAGETYPE_JPEG) {
+            return 'jpg';
+        }
+
+        if ($type === IMAGETYPE_PNG) {
+            return 'png';
+        }
+
+        if ($type === IMAGETYPE_GIF) {
+            return 'gif';
+        }
+
+        return null;
+    }
+
+    private static function createImageFromUpload(string $path)
+    {
+        if (
+            !function_exists('imagecreatefromjpeg') &&
+            !function_exists('imagecreatefrompng') &&
+            !function_exists('imagecreatefromgif')
+        ) {
+            return null;
+        }
+
+        $original = null;
+        if (function_exists('imagecreatefromjpeg')) {
+            $original = @imagecreatefromjpeg($path);
+        }
+        if ($original === null) {
+            $original = false;
+        }
+        if (!$original && function_exists('imagecreatefrompng')) {
             $original = @imagecreatefrompng($path);
         }
-        if (!$original) {
+        if (!$original && function_exists('imagecreatefromgif')) {
             $original = @imagecreatefromgif($path);
         }
 
