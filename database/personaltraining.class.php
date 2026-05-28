@@ -4,11 +4,6 @@ declare(strict_types=1);
 
 class PersonalTraining
 {
-    public static function normalizeDateTimeInput(string $value): string
-    {
-        return str_replace('T', ' ', trim($value));
-    }
-
     public static function getOpenSlots(PDO $db, int $trainerId): array
     {
         $stmt = $db->prepare('

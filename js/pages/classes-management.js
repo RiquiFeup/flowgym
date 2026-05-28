@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
           method: 'POST',
           headers: {
             'Content-Type': 'application/x-www-form-urlencoded',
-            'X-Ajax-Request': 'true'
+            'X-Requested-With': 'XMLHttpRequest'
           },
           body: encodeForAjax(data)
         });
@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
           method: 'POST',
           headers: {
             'Content-Type': 'application/x-www-form-urlencoded',
-            'X-Ajax-Request': 'true'
+            'X-Requested-With': 'XMLHttpRequest'
           },
           body: encodeForAjax(data)
         });

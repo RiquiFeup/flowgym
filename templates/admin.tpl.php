@@ -22,7 +22,7 @@ function drawAdminHead(string $section = '', string $pageTitle = 'Admin'): void
             <link rel="stylesheet" href="../css/pages/<?= e($safeSection) ?>.css">
         <?php endif; ?>
         <?php if ($safeSection !== '' && file_exists(__DIR__ . '/../js/pages/' . $safeSection . '.js')): ?>
-            <script type="module" src="../js/pages/<?= e($safeSection) ?>.js?v=<?= e(filemtime(__DIR__ . '/../js/pages/' . $safeSection . '.js')) ?>"></script>
+            <script src="../js/pages/<?= e($safeSection) ?>.js?v=<?= e(filemtime(__DIR__ . '/../js/pages/' . $safeSection . '.js')) ?>" defer></script>
         <?php endif; ?>
     </head>
 
@@ -118,6 +118,7 @@ function drawAdminTopbar(string $pageTitle = 'Admin'): void
 function drawAdminMessages(Session $session): void
 {
     $messages = $session->getMessages();
+    if (empty($messages)) return;
     ?>
         <section class="admin-messages">
             <?php foreach ($messages as $message): ?>
