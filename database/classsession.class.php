@@ -426,5 +426,56 @@ class ClassSession
 
         return $filtered;
     }
+
+    public static function updateTrainerOwnedStatus(PDO $db, int $trainerId, int $sessionId, string $newStatus): bool
+    {
+        $stmt = $db->prepare('SELECT status FROM class_sessions WHERE id = ? AND trainer_id = ?');
+        $stmt->execute(array($sessionId, $trainerId));
+        $current = $stmt->fetchColumn();
+
+        $allowed = array(
+            'scheduled' => array('ongoing', 'cancelled'),
+            'ongoing'   => array('completed', 'cancelled'),
+        );
+
+        if (!is_string($current) || !isset($allowed[$current]) || !in_array($newStatus, $allowed[$current], true)) {
+            return false;
+        }
+
+        $stmt = $db->prepare('UPDATE class_sessions SET status = ? WHERE id = ? AND trainer_id = ?');
+        $stmt->execute(array($newStatus, $sessionId, $trainerId));
+        return true;
+    }
+
+    public static function getAssignedScheduleForTrainer(PDO $db, int $trainerId): array
+    {
+        $stmt = $db->prepare('
+            SELECT cs.id, cs.start_time, cs.end_time, cs.status, cs.capacity,
+                   ct.name AS class_name, r.name AS room_name,
+                   (SELECT COUNT(*) FROM class_enrollments ce
+                    WHERE ce.class_session_id = cs.id AND ce.status = \'enrolled\') AS enrolled_count
+            FROM class_sessions cs
+            JOIN class_types ct ON ct.id = cs.class_type_id
+            JOIN rooms r ON r.id = cs.room_id
+            WHERE cs.trainer_id = ?
+            ORDER BY cs.start_time DESC
+        ');
+        $stmt->execute(array($trainerId));
+        return $stmt->fetchAll();
+    }
+
+    public static function getRosterForTrainer(PDO $db, int $trainerId, int $classSessionId): array
+    {
+        $stmt = $db->prepare('
+            SELECT ce.status, u.name, u.email
+            FROM class_enrollments ce
+            JOIN users u ON u.id = ce.member_id
+            JOIN class_sessions cs ON cs.id = ce.class_session_id
+            WHERE cs.id = ? AND cs.trainer_id = ? AND ce.status != \'cancelled\'
+            ORDER BY ce.status ASC, u.name ASC
+        ');
+        $stmt->execute(array($classSessionId, $trainerId));
+        return $stmt->fetchAll();
+    }
 }
 

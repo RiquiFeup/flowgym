@@ -8,7 +8,7 @@ require_once(__DIR__ . '/../database/trainer.class.php');
 
 $session = new Session();
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !$session->validateCsrf($_POST['csrf_token'] ?? '')) {
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     $session->addMessage('error', 'Invalid request.');
     header('Location: ../pages/edit-profile.php');
     exit;
@@ -17,6 +17,12 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !$session->validateCsrf($_POST['csr
 if (!$session->isLoggedIn() || $session->getRole() !== 'trainer') {
     $session->addMessage('error', 'Only trainers can edit a trainer profile.');
     header('Location: ../pages/home.php');
+    exit;
+}
+
+if (!$session->validateCsrf($_POST['csrf_token'] ?? '')) {
+    $session->addMessage('error', 'Invalid request.');
+    header('Location: ../pages/edit-profile.php');
     exit;
 }
 

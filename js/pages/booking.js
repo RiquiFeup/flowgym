@@ -14,7 +14,8 @@ document.addEventListener('DOMContentLoaded', function () {
             .then(function (json) {
                 if (json.success) {
                     var section = document.getElementById('review-section');
-                    var stars = '★'.repeat(json.rating) + '☆'.repeat(5 - json.rating);
+                    var rating = (json.refresh && json.refresh.rating) ? json.refresh.rating : 0;
+                    var stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
                     section.innerHTML =
                         '<p class="review-success">' +
                         '<span class="review-success__stars">' + stars + '</span>' +

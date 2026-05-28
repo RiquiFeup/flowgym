@@ -34,6 +34,13 @@ class AjaxResponse
         echo json_encode(array('success' => false, 'error' => $error));
         exit;
     }
+
+    public static function sendJson(mixed $data): void
+    {
+        header('Content-Type: application/json');
+        echo json_encode($data);
+        exit;
+    }
 }
 
 function handleAjaxRedirect(Session $session): void

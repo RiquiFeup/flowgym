@@ -6,6 +6,7 @@ require_once(__DIR__ . '/../utils/session.php');
 require_once(__DIR__ . '/../utils/ajax.php');
 require_once(__DIR__ . '/../database/connection.db.php');
 require_once(__DIR__ . '/../database/trainer.class.php');
+require_once(__DIR__ . '/../database/classsession.class.php');
 require_once(__DIR__ . '/../database/personaltraining.class.php');
 
 $session = new Session();
@@ -15,6 +16,10 @@ $send = static fn(bool $success, string $text)
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     AjaxResponse::send(false, 'Invalid request.', array($message('error', 'Invalid request.')));
+}
+
+if (!$session->isLoggedIn()) {
+    AjaxResponse::send(false, 'Please log in to continue.', array($message('error', 'Please log in to continue.')));
 }
 
 if (!$session->validateCsrf($_POST['csrf_token'] ?? '')) {
@@ -115,7 +120,7 @@ if ($action === 'update_class_status') {
         $send(false, 'Only trainers can update assigned class status.');
     }
 
-    $changed = Trainer::updateOwnedClassStatus(
+    $changed = ClassSession::updateTrainerOwnedStatus(
         $db,
         (int)$session->getUserId(),
         (int)($_POST['session_id'] ?? 0),

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+require_once(__DIR__ . '/../utils/ajax.php');
 require_once(__DIR__ . '/../database/connection.db.php');
 require_once(__DIR__ . '/../database/trainer.class.php');
 
@@ -15,14 +16,11 @@ $filtered = Trainer::search($db, $filterSearch, $filterSpecialty);
 $trainers = array();
 foreach ($filtered as $t) {
     $trainers[] = array(
-        'id' => $t->id,
-        'name' => $t->name,
-        'photo' => $t->photo,
-        'specializations' => $t->specializations
+        'id'              => $t->id,
+        'name'            => $t->name,
+        'photo'           => $t->photo,
+        'specializations' => $t->specializations,
     );
 }
 
-
-header('Content-Type: application/json');
-echo json_encode($trainers);
-exit;
+AjaxResponse::sendJson($trainers);

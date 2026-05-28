@@ -11,7 +11,7 @@ $session = new Session();
 $trainerId = (int)($_POST['trainer_id'] ?? 0);
 $redirect = '../pages/trainer_profile.php?id=' . $trainerId;
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !$session->validateCsrf($_POST['csrf_token'] ?? '')) {
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     $session->addMessage('error', 'Invalid request.');
     handleAjaxRedirect($session);
     header('Location: ' . $redirect);
@@ -22,6 +22,13 @@ if (!$session->isLoggedIn() || $session->getRole() !== 'member') {
     $session->addMessage('error', 'Please log in as a member to request training.');
     handleAjaxRedirect($session);
     header('Location: ../pages/login.php');
+    exit;
+}
+
+if (!$session->validateCsrf($_POST['csrf_token'] ?? '')) {
+    $session->addMessage('error', 'Invalid request.');
+    handleAjaxRedirect($session);
+    header('Location: ' . $redirect);
     exit;
 }
 
