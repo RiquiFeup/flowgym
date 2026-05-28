@@ -244,24 +244,33 @@ function drawBookingSchedule(
                             <dt>Level</dt>
                             <dd><strong><?= e(ucfirst($s->difficulty_level ?? '—')) ?></strong></dd>
                         </dl>
-                        <dl class="stat-box stat-box--inline">
+                        <dl class="stat-box stat-box--inline" id="spots-stat">
                             <dt>Spots left</dt>
-                            <dd><strong><?= $spotsLeft > 0 ? e($spotsLeft) . ' spot' . ($spotsLeft !== 1 ? 's' : '') : 'Full' ?></strong></dd>
+                            <dd><strong id="spots-count"><?= $spotsLeft > 0 ? e($spotsLeft) . ' spot' . ($spotsLeft !== 1 ? 's' : '') : 'Full' ?></strong></dd>
                         </dl>
 
                         <?php if ($monthlyLimit !== null): ?>
-                            <div class="class-limit-bar">
+                            <div class="class-limit-bar" id="limit-bar">
                                 <span class="class-limit-bar__label">
-                                    Classes this month: <strong><?= e($monthlyUsed) ?> / <?= e($monthlyLimit) ?></strong>
+                                    Classes this month: <strong><span id="monthly-used"><?= e($monthlyUsed) ?></span> / <?= e($monthlyLimit) ?></strong>
                                 </span>
                                 <div class="class-limit-bar__track">
                                     <div class="class-limit-bar__fill <?= $atClassLimit ? 'class-limit-bar__fill--full' : '' ?>"
+                                         id="limit-fill"
                                          style="width: <?= e(min(100, (int)round($monthlyUsed / $monthlyLimit * 100))) ?>%"></div>
                                 </div>
                             </div>
                         <?php endif; ?>
 
-                        <div class="selection-strip__actions">
+                        <div class="selection-strip__actions"
+                             id="booking-actions"
+                             data-session-id="<?= e($s->id) ?>"
+                             data-spots-left="<?= e($spotsLeft) ?>"
+                             data-at-limit="<?= $atClassLimit ? '1' : '0' ?>"
+                             data-monthly-limit="<?= e($monthlyLimit ?? '') ?>"
+                             data-monthly-used="<?= e($monthlyUsed) ?>"
+                             data-csrf="<?= e($csrf) ?>"
+                             data-week="<?= e($weekStart) ?>">
                             <?php if (!$isLoggedIn): ?>
                                 <a href="../pages/login.php" class="btn outline">Sign in to book</a>
 

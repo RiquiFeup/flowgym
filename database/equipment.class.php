@@ -42,9 +42,9 @@ class Equipment
         ');
         $stmt->execute();
 
-        $entries = [];
+        $entries = array();
         while ($row = $stmt->fetch()) {
-            $entries[(int)$row['id']] = [
+            $entries[(int)$row['id']] = array(
                 'item'  => new Equipment(
                     (int)$row['id'],
                     $row['name'],
@@ -54,8 +54,8 @@ class Equipment
                     $row['status'],
                     (int)$row['total_quantity']
                 ),
-                'rooms' => [],
-            ];
+                'rooms' => array(),
+            );
         }
 
         $stmt2 = $db->prepare('
@@ -70,10 +70,76 @@ class Equipment
         while ($row = $stmt2->fetch()) {
             $id = (int)$row['equipment_id'];
             if (isset($entries[$id])) {
-                $entries[$id]['rooms'][] = [
+                $entries[$id]['rooms'][] = array(
                     'name'     => $row['room_name'],
                     'quantity' => (int)$row['quantity'],
-                ];
+                );
+            }
+        }
+
+        return array_values($entries);
+    }
+
+    public static function search(PDO $db, string $search, string $type, string $status): array
+    {
+        $where  = array('1=1');
+        $params = array();
+
+        if ($search !== '') {
+            $where[]  = 'e.name LIKE ?';
+            $params[] = '%' . $search . '%';
+        }
+        if ($type !== '') {
+            $where[]  = 'e.type = ?';
+            $params[] = $type;
+        }
+        if ($status !== '') {
+            $where[]  = 'e.status = ?';
+            $params[] = $status;
+        }
+
+        $sql = '
+            SELECT e.id, e.name, e.type, e.description, e.photo, e.status,
+                   COALESCE(SUM(re.quantity), 0) AS total_quantity
+            FROM equipment e
+            LEFT JOIN room_equipment re ON re.equipment_id = e.id
+            WHERE ' . implode(' AND ', $where) . '
+            GROUP BY e.id
+            ORDER BY e.type, e.name
+        ';
+        $stmt = $db->prepare($sql);
+        $stmt->execute($params);
+
+        $entries = array();
+        while ($row = $stmt->fetch()) {
+            $entries[(int)$row['id']] = array(
+                'id'             => (int)$row['id'],
+                'name'           => $row['name'],
+                'type'           => $row['type'],
+                'description'    => $row['description'],
+                'photo'          => $row['photo'],
+                'status'         => $row['status'],
+                'total_quantity' => (int)$row['total_quantity'],
+                'rooms'          => array(),
+            );
+        }
+
+        if (!empty($entries)) {
+            $ids         = implode(',', array_keys($entries));
+            $stmt2       = $db->prepare('
+                SELECT re.equipment_id, r.name AS room_name, re.quantity
+                FROM room_equipment re
+                JOIN rooms r ON r.id = re.room_id
+                WHERE re.equipment_id IN (' . $ids . ') AND re.quantity > 0
+                ORDER BY re.equipment_id, r.name
+            ');
+            $stmt2->execute();
+            while ($row = $stmt2->fetch()) {
+                $id = (int)$row['equipment_id'];
+                $entries[$id]['rooms'][] = array(
+                    'name'     => $row['room_name'],
+                    'quantity' => (int)$row['quantity'],
+                );
             }
         }
 
@@ -92,7 +158,7 @@ class Equipment
         ');
         $stmt->execute();
 
-        $items = [];
+        $items = array();
         while ($row = $stmt->fetch()) {
             $items[] = new Equipment(
                 (int)$row['id'],

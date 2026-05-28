@@ -47,6 +47,24 @@ function drawEquipmentLayout(array $items): void
         <section class="equipment-list">
             <h2 class="section-title equipment-list__title">Equipment</h2>
 
+            <div class="equipment-search-bar">
+                <label class="form-input form-input--inline equipment-search-bar__search" for="equipment-search">
+                    <span>Search</span>
+                    <input id="equipment-search" type="search" placeholder="Search equipment...">
+                </label>
+                <label class="form-input form-input--inline" for="equipment-type-filter">
+                    <span>Type</span>
+                    <select id="equipment-type-filter">
+                        <option value="">All types</option>
+                        <option value="cardio">Cardio</option>
+                        <option value="strength">Strength</option>
+                        <option value="flexibility">Flexibility</option>
+                        <option value="other">Other</option>
+                    </select>
+                </label>
+            </div>
+
+            <ul class="equipment-items-list" id="equipment-items-list">
             <?php foreach ($items as $entry):
                 $item  = $entry['item'];
                 $rooms = $entry['rooms'];
@@ -88,6 +106,7 @@ function drawEquipmentLayout(array $items): void
                     <?php endif; ?>
                 </details>
             <?php endforeach; ?>
+            </ul>
         </section>
 
     </section>
