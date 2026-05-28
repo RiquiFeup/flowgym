@@ -177,7 +177,6 @@
   margin-top: var(--space-8);
   padding-top: var(--space-6);
   border-top: var(--border-thin);
-  scroll-margin-top: 7rem;
 }
 
 .trainer-roster h4 {

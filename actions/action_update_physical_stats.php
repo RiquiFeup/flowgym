@@ -18,9 +18,9 @@ if (!$session->validateCsrf($_POST['csrf_token'] ?? '')) {
     exit;
 }
 
-$weightKg = UserProfile::parseOptionalMeasurement($_POST['weight'] ?? '');
-$heightCm = UserProfile::parseOptionalMeasurement($_POST['height'] ?? '');
-$bodyFatPct = UserProfile::parseOptionalMeasurement($_POST['body_fat'] ?? '');
+$weightKg = parseOptionalFloat($_POST['weight'] ?? '');
+$heightCm = parseOptionalFloat($_POST['height'] ?? '');
+$bodyFatPct = parseOptionalFloat($_POST['body_fat'] ?? '');
 
 if (
     $weightKg === false ||
@@ -41,3 +41,13 @@ $session->addMessage('success', 'Physical stats updated successfully.');
 
 header('Location: ../pages/edit-profile.php');
 exit;
+
+function parseOptionalFloat(string $value): float|false|null
+{
+    $value = trim($value);
+    if ($value === '') {
+        return null;
+    }
+
+    return is_numeric($value) ? (float)$value : false;
+}
