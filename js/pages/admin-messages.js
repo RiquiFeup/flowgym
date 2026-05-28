@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const response = await fetch('../api/api_messages.php', {
         headers: {
-          'X-Requested-With': 'XMLHttpRequest'
+          'X-Ajax-Request': 'true'
         }
       });
 
