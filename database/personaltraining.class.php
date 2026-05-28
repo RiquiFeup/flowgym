@@ -170,6 +170,23 @@ class PersonalTraining
         return $stmt->fetchAll();
     }
 
+    public static function getMemberBookingsForWeek(PDO $db, int $memberId, string $weekStart): array
+    {
+        $weekEnd = date('Y-m-d', strtotime($weekStart . ' +6 days'));
+        $stmt = $db->prepare('
+            SELECT b.id, b.start_time, b.end_time, b.status, b.notes,
+                   u.name AS trainer_name, u.photo AS trainer_photo, u.id AS trainer_id
+            FROM personal_training_bookings b
+            JOIN users u ON u.id = b.trainer_id
+            WHERE b.member_id = ?
+              AND b.start_time >= ? AND b.start_time <= ?
+              AND b.status IN (\'pending\', \'confirmed\', \'completed\')
+            ORDER BY b.start_time ASC
+        ');
+        $stmt->execute(array($memberId, $weekStart . ' 00:00:00', $weekEnd . ' 23:59:59'));
+        return $stmt->fetchAll();
+    }
+
     public static function getMemberBookingsForTrainer(PDO $db, int $memberId, int $trainerId): array
     {
         $stmt = $db->prepare('

@@ -27,9 +27,9 @@ INSERT INTO physical_stats (user_id, weight_kg, height_cm, body_fat_pct) VALUES
 (8, 57.5, 162.0, 20.0);
 
 
-INSERT INTO membership_plans (name, description, price, access_level, duration_months) VALUES
-('Normal',  'Gym access and group classes — up to 8 per month.',                      29.99, 'basic',   1),
-('Premium', 'Unlimited group classes plus one personal training session per month.',  59.99, 'premium', 1);
+INSERT INTO membership_plans (name, description, price, access_level, duration_months, monthly_class_limit) VALUES
+('Normal',  'Gym access and group classes — up to 8 per month.',                      29.99, 'basic',   1, 8),
+('Premium', 'Unlimited group classes plus one personal training session per month.',  59.99, 'premium', 1, NULL);
 
 
 INSERT INTO subscriptions (member_id, membership_plan_id, start_date, end_date, status) VALUES

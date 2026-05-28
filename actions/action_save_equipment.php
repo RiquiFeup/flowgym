@@ -22,8 +22,8 @@ $type        = trim((string)($_POST['type'] ?? ''));
 $description = trim((string)($_POST['description'] ?? '')) ?: null;
 $status      = trim((string)($_POST['status'] ?? 'available'));
 
-$validTypes    = ['cardio', 'strength', 'flexibility', 'other'];
-$validStatuses = ['available', 'reserved', 'maintenance'];
+$validTypes    = array('cardio', 'strength', 'flexibility', 'other');
+$validStatuses = array('available', 'reserved', 'maintenance');
 
 if ($name === '' || !in_array($type, $validTypes, true) || !in_array($status, $validStatuses, true)) {
     $session->addMessage('error', 'Invalid input. Check name, type and status.');
@@ -54,7 +54,7 @@ if (isset($_FILES['photo']) && $_FILES['photo']['error'] !== UPLOAD_ERR_NO_FILE)
     }
 }
 
-$quantities = is_array($_POST['quantities'] ?? null) ? $_POST['quantities'] : [];
+$quantities = is_array($_POST['quantities'] ?? null) ? $_POST['quantities'] : array();
 foreach ($quantities as $roomId => $qty) {
     Equipment::upsertRoomQuantity($db, (int)$roomId, $savedId, (int)$qty);
 }
