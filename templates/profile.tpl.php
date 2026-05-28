@@ -21,12 +21,15 @@ function drawUserProfileHero(UserProfile $profile, string $csrf): void
     $photo = $profile->photo !== null ? '../assets/' . $profile->photo : '../assets/profile-avatar.png';
 ?>
     <section class="container user-profile-hero">
-        <figure class="user-profile-avatar">
-            <img
-                src="<?= e($photo) ?>"
-                alt="Profile photo of <?= e($profile->name) ?>"
-            >
-        </figure>
+        <section class="user-profile-avatar-block">
+            <figure class="user-profile-avatar">
+                <img
+                    src="<?= e($photo) ?>"
+                    alt="Profile photo of <?= e($profile->name) ?>"
+                >
+            </figure>
+            <a href="../pages/edit-profile.php" class="btn dark user-profile-edit">Edit profile</a>
+        </section>
 
         <h1 class="display-title"><?= e($profile->name) ?></h1>
         <p class="user-profile-handle">@<?= e($profile->username) ?></p>
@@ -36,7 +39,6 @@ function drawUserProfileHero(UserProfile $profile, string $csrf): void
         </p>
 
         <div class="user-profile-actions">
-            <a href="../pages/edit-profile.php" class="btn dark user-profile-edit">Edit profile</a>
             <form action="../actions/action_logout.php" method="post">
                 <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
                 <button type="submit" class="btn outline">Logout</button>

@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once(__DIR__ . '/personaltraining.class.php');
+
 class Trainer
 {
     public int $id;
@@ -187,6 +189,26 @@ class Trainer
         return $stmt->fetchAll();
     }
 
+    public static function getOpenTrainingSlots(PDO $db, int $trainerId): array
+    {
+        return PersonalTraining::getOpenSlots($db, $trainerId);
+    }
+
+    public static function getMemberTrainingBookings(PDO $db, int $memberId, int $trainerId): array
+    {
+        return PersonalTraining::getMemberBookingsForTrainer($db, $memberId, $trainerId);
+    }
+
+    public static function getTrainingSlots(PDO $db, int $trainerId): array
+    {
+        return PersonalTraining::getTrainerSlots($db, $trainerId);
+    }
+
+    public static function getTrainingBookings(PDO $db, int $trainerId): array
+    {
+        return PersonalTraining::getTrainerBookings($db, $trainerId);
+    }
+
     public static function updateOwnedClassStatus(PDO $db, int $trainerId, int $sessionId, string $newStatus): bool
     {
         $stmt = $db->prepare('SELECT status FROM class_sessions WHERE id = ? AND trainer_id = ?');
@@ -250,4 +272,3 @@ class Trainer
         return $filtered;
     }
 }
-

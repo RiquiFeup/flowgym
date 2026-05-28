@@ -11,7 +11,7 @@ require_once(__DIR__ . '/../database/personaltraining.class.php');
 
 $session = new Session();
 $message = static fn(string $type, string $text): array => array('type' => $type, 'text' => $text);
-$send = static fn(bool $success, string $text, array $refresh = array('.profile-page', '.user-profile-page'))
+$send = static fn(bool $success, string $text, array $refresh = array('.profile-page', '.user-profile-page', '.nav-profile-avatar'))
     => AjaxResponse::send($success, $text, array($message($success ? 'success' : 'error', $text)), null, $refresh);
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !$session->isLoggedIn()) {
