@@ -34,6 +34,24 @@
 /* ── Equipment list ──────────────────────────────────────── */
 .equipment-list__title { margin-bottom: var(--space-6); }
 
+/* ── Search bar ──────────────────────────────────────────── */
+.equipment-search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.equipment-search-bar__search { flex: 1; min-width: 180px; }
+
+.equipment-item__empty {
+  padding: var(--space-6);
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  list-style: none;
+}
+
 /* ── Accordion item ──────────────────────────────────────── */
 .equipment-item {
   padding: var(--space-0);
