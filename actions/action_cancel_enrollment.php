@@ -3,29 +3,18 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../utils/session.php';
+require_once __DIR__ . '/../utils/ajax.php';
 $session = new Session();
 
-$isAjax = strtolower($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'xmlhttprequest';
-
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !$session->validateCsrf($_POST['csrf_token'] ?? '')) {
-    if ($isAjax) {
-        http_response_code(403);
-        header('Content-Type: application/json');
-        echo json_encode(array('success' => false, 'error' => 'Invalid request'));
-        exit;
-    }
+    if (isAjaxRequest()) AjaxResponse::error(403, 'Invalid request');
     $session->addMessage('error', 'Invalid request.');
     header('Location: ../pages/booking.php');
     exit;
 }
 
 if (!$session->isLoggedIn()) {
-    if ($isAjax) {
-        http_response_code(403);
-        header('Content-Type: application/json');
-        echo json_encode(array('success' => false, 'error' => 'Please log in'));
-        exit;
-    }
+    if (isAjaxRequest()) AjaxResponse::error(403, 'Please log in');
     $session->addMessage('error', 'Please log in.');
     header('Location: ../pages/login.php');
     exit;
@@ -39,12 +28,7 @@ $sessionId = (int)($_POST['session_id'] ?? 0);
 $week      = preg_match('/^\d{4}-\d{2}-\d{2}$/', $_POST['week'] ?? '') ? $_POST['week'] : '';
 
 if ($sessionId <= 0) {
-    if ($isAjax) {
-        http_response_code(400);
-        header('Content-Type: application/json');
-        echo json_encode(array('success' => false, 'error' => 'Invalid session'));
-        exit;
-    }
+    if (isAjaxRequest()) AjaxResponse::error(400, 'Invalid session');
     $session->addMessage('error', 'Invalid session.');
     header('Location: ../pages/booking.php');
     exit;
@@ -52,23 +36,16 @@ if ($sessionId <= 0) {
 
 Enrollment::cancel($db, $session->getUserId(), $sessionId);
 
-if ($isAjax) {
-    header('Content-Type: application/json');
-    $spotsStmt = $db->prepare('
-        SELECT cs.capacity - (SELECT COUNT(*) FROM class_enrollments WHERE class_session_id = cs.id AND status = \'enrolled\') AS spots_left
-        FROM class_sessions cs WHERE cs.id = ?
-    ');
-    $spotsStmt->execute(array($sessionId));
-    $spotsRow  = $spotsStmt->fetch();
-    $spotsLeft = $spotsRow ? max(0, (int)$spotsRow['spots_left']) : 0;
+if (isAjaxRequest()) {
+    $spotsLeft = Enrollment::getSpotsLeft($db, $sessionId);
     $used      = Enrollment::getMonthlyEnrolledCount($db, $session->getUserId());
-    echo json_encode(array(
-        'success'      => true,
-        'status'       => 'cancelled',
-        'spots_left'   => $spotsLeft,
-        'monthly_used' => $used,
-    ));
-    exit;
+    AjaxResponse::send(
+        true,
+        '',
+        array(),
+        null,
+        array('status' => 'cancelled', 'spots_left' => $spotsLeft, 'monthly_used' => $used)
+    );
 }
 
 $session->addMessage('success', 'Booking cancelled.');

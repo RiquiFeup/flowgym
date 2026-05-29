@@ -12,7 +12,7 @@ class User
     public string $name;
     public string $username;
     public string $email;
-    public string $password_hash;
+    private string $password_hash;
     public string $role;
     public int $is_active;
     public ?string $photo;
@@ -35,6 +35,11 @@ class User
         $this->role = $role;
         $this->is_active = $is_active;
         $this->photo = $photo;
+    }
+
+    public static function hashPassword(string $password): string
+    {
+        return password_hash($password, PASSWORD_BCRYPT, array('cost' => 12));
     }
 
     public static function getUserWithPassword(PDO $db, string $identifier, string $password): ?User
@@ -75,7 +80,7 @@ class User
             $name,
             strtolower($username),
             strtolower($email),
-            password_hash($password, PASSWORD_BCRYPT),
+            self::hashPassword($password),
             'member',
             1,
         ));

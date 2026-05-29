@@ -49,9 +49,6 @@ function drawHeader(Session $session, string $page = '', array $extraCss = array
                     <li><a href="../pages/trainers.php">Trainers</a></li>
                     <li><a href="../pages/plans.php">Plans</a></li>
                     <li><a href="../pages/contact.php">Contact</a></li>
-                    <?php if ($session->isLoggedIn() && $session->getRole() === 'admin'): ?>
-                        <li><a href="../pages/equipment-management.php">Admin</a></li>
-                    <?php endif; ?>
                 </ul>
 
                 <?php
@@ -123,9 +120,13 @@ function drawUserProfileButton(Session $session): void
     $photo = $session->getPhoto() !== null
         ? '../assets/' . $session->getPhoto()
         : '../assets/profile-avatar.png';
-    $profileHref = $session->getRole() === 'trainer'
-        ? '../pages/trainer_profile.php?id=' . $session->getUserId()
-        : '../pages/profile.php';
+    if ($session->getRole() === 'admin') {
+        $profileHref = '../pages/account-management.php';
+    } elseif ($session->getRole() === 'trainer') {
+        $profileHref = '../pages/trainer_profile.php?id=' . $session->getUserId();
+    } else {
+        $profileHref = '../pages/profile.php';
+    }
 ?>
     <a href="<?= e($profileHref) ?>" class="avatar avatar--sm nav-profile-avatar">
         <img src="<?= e($photo) ?>" alt="Profile">

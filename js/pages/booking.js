@@ -14,7 +14,8 @@ document.addEventListener('DOMContentLoaded', function () {
             .then(function (json) {
                 if (json.success) {
                     var section = document.getElementById('review-section');
-                    var stars = '★'.repeat(json.rating) + '☆'.repeat(5 - json.rating);
+                    var rating = (json.refresh && json.refresh.rating) ? json.refresh.rating : 0;
+                    var stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
                     section.innerHTML =
                         '<p class="review-success">' +
                         '<span class="review-success__stars">' + stars + '</span>' +
@@ -54,12 +55,13 @@ document.addEventListener('DOMContentLoaded', function () {
         })
         .then(function (r) { return r.json(); })
         .then(function (json) {
-            if (!json.success && json.status !== 'limit_reached') {
+            var data = json.refresh || json;
+            if (!json.success && data.status !== 'limit_reached') {
                 if (btn) btn.disabled = false;
                 showFlashMessage('error', json.error || 'Something went wrong.');
                 return;
             }
-            updateBookingUI(json.status, json.spots_left, json.monthly_used);
+            updateBookingUI(data.status, data.spots_left, data.monthly_used);
         })
         .catch(function () { if (btn) btn.disabled = false; });
     });
@@ -95,8 +97,7 @@ function updateBookingUI(status, spotsLeft, monthlyUsed) {
 
     var limitFill = document.getElementById('limit-fill');
     if (limitFill && monthlyLimit !== null && monthlyLimit > 0) {
-        var pct = Math.min(100, Math.round(monthlyUsed / monthlyLimit * 100));
-        limitFill.style.width = pct + '%';
+        limitFill.value = monthlyUsed;
         if (monthlyUsed >= monthlyLimit) {
             limitFill.classList.add('class-limit-bar__fill--full');
         } else {

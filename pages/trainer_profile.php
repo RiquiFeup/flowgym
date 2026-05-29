@@ -5,6 +5,8 @@ declare(strict_types=1);
 require_once(__DIR__ . '/../utils/session.php');
 require_once(__DIR__ . '/../database/connection.db.php');
 require_once(__DIR__ . '/../database/trainer.class.php');
+require_once(__DIR__ . '/../database/classsession.class.php');
+require_once(__DIR__ . '/../database/personaltraining.class.php');
 require_once(__DIR__ . '/../templates/common.tpl.php');
 require_once(__DIR__ . '/../templates/trainer-profile.tpl.php');
 
@@ -24,9 +26,9 @@ $isOwner = $session->isLoggedIn()
     && $session->getUserId() === $trainer->id;
 $isMember = $session->isLoggedIn() && $session->getRole() === 'member';
 $taughtClasses = Trainer::getTaughtClasses($db, $trainer->id);
-$openSlots = Trainer::getOpenTrainingSlots($db, $trainer->id);
+$openSlots = PersonalTraining::getOpenSlots($db, $trainer->id);
 $memberBookings = $isMember
-    ? Trainer::getMemberTrainingBookings($db, $session->getUserId(), $trainer->id)
+    ? PersonalTraining::getMemberBookingsForTrainer($db, $session->getUserId(), $trainer->id)
     : array();
 
 $assignedSchedule = array();
@@ -36,14 +38,14 @@ $trainerSlots = array();
 $trainerBookings = array();
 
 if ($isOwner) {
-    $assignedSchedule = Trainer::getAssignedSchedule($db, $trainer->id);
-    $trainerSlots = Trainer::getTrainingSlots($db, $trainer->id);
-    $trainerBookings = Trainer::getTrainingBookings($db, $trainer->id);
+    $assignedSchedule = ClassSession::getAssignedScheduleForTrainer($db, $trainer->id);
+    $trainerSlots = PersonalTraining::getTrainerSlots($db, $trainer->id);
+    $trainerBookings = PersonalTraining::getTrainerBookings($db, $trainer->id);
     $selectedClassId = isset($_GET['class_session_id']) && ctype_digit((string)$_GET['class_session_id'])
         ? (int)$_GET['class_session_id']
         : 0;
     if ($selectedClassId > 0) {
-        $selectedRoster = Trainer::getRoster($db, $trainer->id, $selectedClassId);
+        $selectedRoster = ClassSession::getRosterForTrainer($db, $trainer->id, $selectedClassId);
     }
 }
 

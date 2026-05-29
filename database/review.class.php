@@ -26,4 +26,29 @@ class Review
         $row = $stmt->fetch();
         return $row ? array('rating' => (int)$row['rating'], 'comment' => $row['comment']) : null;
     }
+
+    public static function getByClassSession(PDO $db, int $sessionId): array
+    {
+        $stmt = $db->prepare('
+            SELECT r.rating, r.comment, r.created_at,
+                   u.name AS reviewer_name, u.photo AS reviewer_photo
+            FROM reviews r
+            JOIN users u ON u.id = r.member_id
+            WHERE r.class_session_id = ?
+            ORDER BY r.created_at DESC
+        ');
+        $stmt->execute(array($sessionId));
+
+        $reviews = array();
+        while ($row = $stmt->fetch()) {
+            $reviews[] = array(
+                'rating'         => (int)$row['rating'],
+                'comment'        => $row['comment'],
+                'created_at'     => $row['created_at'],
+                'reviewer_name'  => $row['reviewer_name'],
+                'reviewer_photo' => $row['reviewer_photo'],
+            );
+        }
+        return $reviews;
+    }
 }

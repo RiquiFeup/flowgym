@@ -43,6 +43,210 @@ function _bookingWeekUrl(string $week, int $coach, string $level, string $catego
     return 'booking.php?' . http_build_query($params);
 }
 
+function drawSelectedClassSummary(ClassSession $s): void
+{ ?>
+    <div class="selection-strip__class">
+        <p class="eyebrow">Selected class</p>
+        <h2><?= e($s->class_name) ?></h2>
+        <?php if ($s->type_description !== null): ?>
+            <p><?= e($s->type_description) ?></p>
+        <?php endif; ?>
+    </div>
+<?php }
+
+function drawSelectedClassMeta(ClassSession $s, int $spotsLeft, ?int $monthlyLimit, int $monthlyUsed, bool $atClassLimit, bool $isLoggedIn, ?string $enrollmentStatus, bool $canBook, string $csrf, string $weekStart): void
+{
+    $startDt  = new DateTime($s->start_time);
+    $dayLabel = array('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday')[(int)$startDt->format('N') - 1];
+?>
+    <div class="selection-strip__meta">
+        <dl class="stat-box stat-box--inline">
+            <dt>When</dt>
+            <dd>
+                <strong><?= e($dayLabel) ?></strong>
+                <small><?= e($startDt->format('M j H:i')) ?></small>
+            </dd>
+        </dl>
+        <dl class="stat-box stat-box--inline">
+            <dt>Duration</dt>
+            <dd><strong><?= e($s->default_duration_minutes) ?> min</strong></dd>
+        </dl>
+        <dl class="stat-box stat-box--inline">
+            <dt>Level</dt>
+            <dd><strong><?= e(ucfirst($s->difficulty_level ?? '—')) ?></strong></dd>
+        </dl>
+        <dl class="stat-box stat-box--inline" id="spots-stat">
+            <dt>Spots left</dt>
+            <dd><strong id="spots-count"><?= $spotsLeft > 0 ? e($spotsLeft) . ' spot' . ($spotsLeft !== 1 ? 's' : '') : 'Full' ?></strong></dd>
+        </dl>
+
+        <?php if ($monthlyLimit !== null): ?>
+            <div class="class-limit-bar" id="limit-bar">
+                <span class="class-limit-bar__label">
+                    Classes this month: <strong><span id="monthly-used"><?= e($monthlyUsed) ?></span> / <?= e($monthlyLimit) ?></strong>
+                </span>
+                <meter class="class-limit-bar__track"
+                       id="limit-fill"
+                       min="0"
+                       max="<?= e($monthlyLimit) ?>"
+                       value="<?= e($monthlyUsed) ?>"
+                       <?= $atClassLimit ? 'class="class-limit-bar__fill--full"' : '' ?>></meter>
+            </div>
+        <?php endif; ?>
+
+        <div class="selection-strip__actions"
+             id="booking-actions"
+             data-session-id="<?= e($s->id) ?>"
+             data-spots-left="<?= e($spotsLeft) ?>"
+             data-at-limit="<?= $atClassLimit ? '1' : '0' ?>"
+             data-monthly-limit="<?= e($monthlyLimit ?? '') ?>"
+             data-monthly-used="<?= e($monthlyUsed) ?>"
+             data-csrf="<?= e($csrf) ?>"
+             data-week="<?= e($weekStart) ?>">
+            <?php if (!$isLoggedIn): ?>
+                <a href="../pages/login.php" class="btn outline">Sign in to book</a>
+
+            <?php elseif ($enrollmentStatus === 'enrolled'): ?>
+                <p class="enrollment-badge enrollment-badge--enrolled">&#10003; You&rsquo;re booked in</p>
+                <form action="../actions/action_cancel_enrollment.php" method="post">
+                    <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
+                    <input type="hidden" name="session_id" value="<?= e($s->id) ?>">
+                    <input type="hidden" name="week" value="<?= e($weekStart) ?>">
+                    <button type="submit" class="btn outline">Cancel booking</button>
+                </form>
+
+            <?php elseif ($enrollmentStatus === 'waitlist'): ?>
+                <p class="enrollment-badge">On waitlist</p>
+                <form action="../actions/action_cancel_enrollment.php" method="post">
+                    <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
+                    <input type="hidden" name="session_id" value="<?= e($s->id) ?>">
+                    <input type="hidden" name="week" value="<?= e($weekStart) ?>">
+                    <button type="submit" class="btn outline">Leave waitlist</button>
+                </form>
+
+            <?php elseif ($canBook && $atClassLimit): ?>
+                <p class="enrollment-badge enrollment-badge--limit">Monthly limit reached.</p>
+                <a href="../pages/plans.php" class="btn outline">Upgrade to Premium</a>
+
+            <?php elseif ($canBook && $spotsLeft > 0): ?>
+                <form action="../actions/action_enroll_class.php" method="post">
+                    <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
+                    <input type="hidden" name="session_id" value="<?= e($s->id) ?>">
+                    <input type="hidden" name="week" value="<?= e($weekStart) ?>">
+                    <button type="submit" class="btn dark">Book this class</button>
+                </form>
+
+            <?php elseif ($canBook): ?>
+                <form action="../actions/action_enroll_class.php" method="post">
+                    <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
+                    <input type="hidden" name="session_id" value="<?= e($s->id) ?>">
+                    <input type="hidden" name="week" value="<?= e($weekStart) ?>">
+                    <button type="submit" class="btn outline">Join waitlist</button>
+                </form>
+            <?php endif; ?>
+        </div>
+    </div>
+<?php }
+
+function drawSelectedClassCoach(ClassSession $s): void
+{ ?>
+    <div class="selection-strip__coach">
+        <p class="eyebrow coach-eyebrow">Coach</p>
+        <div class="coach-panel">
+            <?php
+            $photo = $s->trainer_photo !== null
+                ? '../assets/' . $s->trainer_photo
+                : '../assets/profile-avatar.png';
+            ?>
+            <img src="<?= e($photo) ?>"
+                alt="<?= e($s->trainer_name) ?>"
+                class="coach-panel__image">
+            <div class="coach-panel__content">
+                <header class="coach-panel__header">
+                    <h3><?= e($s->trainer_name) ?></h3>
+                    <?php if ($s->trainer_specializations !== null): ?>
+                        <span class="badge badge--tag">
+                            <?= e(str_replace(',', ' / ', $s->trainer_specializations)) ?>
+                        </span>
+                    <?php endif; ?>
+                </header>
+                <?php if ($s->trainer_years_exp !== null): ?>
+                    <ul class="coach-panel__pills">
+                        <li class="badge badge--tag"><?= e($s->trainer_years_exp) ?> years coaching</li>
+                    </ul>
+                <?php endif; ?>
+                <?php if ($s->trainer_bio !== null): ?>
+                    <p><?= e($s->trainer_bio) ?></p>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+<?php }
+
+function drawSelectedClassReviews(array $classReviews): void
+{ ?>
+    <aside class="selection-strip__all-reviews">
+        <p class="eyebrow">Reviews</p>
+        <?php if (empty($classReviews)): ?>
+            <p class="reviews-empty">No reviews yet for this class.</p>
+        <?php else: ?>
+            <ul class="review-list">
+                <?php foreach ($classReviews as $review): ?>
+                    <li class="review-item">
+                        <?php
+                        $rPhoto = $review['reviewer_photo'] !== null
+                            ? '../assets/' . $review['reviewer_photo']
+                            : '../assets/profile-avatar.png';
+                        ?>
+                        <img src="<?= e($rPhoto) ?>" alt="<?= e($review['reviewer_name']) ?>" class="review-item__avatar">
+                        <div class="review-item__body">
+                            <header class="review-item__header">
+                                <strong><?= e($review['reviewer_name']) ?></strong>
+                                <span class="review-item__stars" aria-label="<?= e($review['rating']) ?> out of 5">
+                                    <?php for ($i = 1; $i <= 5; $i++): ?>
+                                        <span class="<?= $i <= $review['rating'] ? 'star--filled' : 'star--empty' ?>">&#9733;</span>
+                                    <?php endfor; ?>
+                                </span>
+                            </header>
+                            <?php if ($review['comment'] !== null && $review['comment'] !== ''): ?>
+                                <p><?= e($review['comment']) ?></p>
+                            <?php endif; ?>
+                        </div>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        <?php endif; ?>
+    </aside>
+<?php }
+
+function drawSelectedClassReviewForm(ClassSession $s, ?array $existingReview, string $csrf): void
+{ ?>
+    <div class="selection-strip__review" id="review-section">
+        <p class="eyebrow">Your review</p>
+        <?php if ($existingReview !== null): ?>
+            <p class="review-saved-note">You rated this class <?= e($existingReview['rating']) ?>/5. Update below.</p>
+        <?php endif; ?>
+        <form id="review-form" action="../actions/action_save_review.php" method="post" class="review-form">
+            <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
+            <input type="hidden" name="session_id" value="<?= e($s->id) ?>">
+            <fieldset class="review-stars" aria-label="Rating">
+                <?php for ($star = 5; $star >= 1; $star--): ?>
+                    <input type="radio" id="star<?= e($star) ?>_<?= e($s->id) ?>"
+                           name="rating" value="<?= e($star) ?>"
+                           <?= ($existingReview !== null && $existingReview['rating'] === $star) ? 'checked' : '' ?>>
+                    <label for="star<?= e($star) ?>_<?= e($s->id) ?>">&#9733;</label>
+                <?php endfor; ?>
+            </fieldset>
+            <label class="review-comment-label" for="review-comment">Comment (optional)</label>
+            <textarea id="review-comment" name="comment" class="form-input review-comment"
+                      placeholder="Share your experience..."><?= e($existingReview['comment'] ?? '') ?></textarea>
+            <button type="submit" class="btn dark review-submit">
+                <?= $existingReview !== null ? 'Update review' : 'Submit review' ?>
+            </button>
+        </form>
+    </div>
+<?php }
+
 function drawBookingSchedule(
     array $days,
     array $dayNames,
@@ -65,7 +269,8 @@ function drawBookingSchedule(
     array $ptBookings = array(),
     ?array $existingReview = null,
     ?int $monthlyLimit = null,
-    int $monthlyUsed = 0
+    int $monthlyUsed = 0,
+    array $classReviews = array()
 ): void {
     $canBook       = $isLoggedIn && $role === 'member';
     $atClassLimit  = $monthlyLimit !== null && $monthlyUsed >= $monthlyLimit;
@@ -214,169 +419,17 @@ function drawBookingSchedule(
 
             <?php if ($selectedSession !== null):
                 $s         = $selectedSession;
-                $startDt   = new DateTime($s->start_time);
-                $dayLabel  = array('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday')[(int)$startDt->format('N') - 1];
                 $spotsLeft = $s->getSpotsLeft();
+                $isPast    = strtotime($s->end_time) < time();
             ?>
                 <section class="selection-strip card card--bare">
-
-                    <div class="selection-strip__class">
-                        <p class="eyebrow">Selected class</p>
-                        <h2><?= e($s->class_name) ?></h2>
-                        <?php if ($s->type_description !== null): ?>
-                            <p><?= e($s->type_description) ?></p>
-                        <?php endif; ?>
-                    </div>
-
-                    <div class="selection-strip__meta">
-                        <dl class="stat-box stat-box--inline">
-                            <dt>When</dt>
-                            <dd>
-                                <strong><?= e($dayLabel) ?></strong>
-                                <small><?= e($startDt->format('M j H:i')) ?></small>
-                            </dd>
-                        </dl>
-                        <dl class="stat-box stat-box--inline">
-                            <dt>Duration</dt>
-                            <dd><strong><?= e($s->default_duration_minutes) ?> min</strong></dd>
-                        </dl>
-                        <dl class="stat-box stat-box--inline">
-                            <dt>Level</dt>
-                            <dd><strong><?= e(ucfirst($s->difficulty_level ?? '—')) ?></strong></dd>
-                        </dl>
-                        <dl class="stat-box stat-box--inline" id="spots-stat">
-                            <dt>Spots left</dt>
-                            <dd><strong id="spots-count"><?= $spotsLeft > 0 ? e($spotsLeft) . ' spot' . ($spotsLeft !== 1 ? 's' : '') : 'Full' ?></strong></dd>
-                        </dl>
-
-                        <?php if ($monthlyLimit !== null): ?>
-                            <div class="class-limit-bar" id="limit-bar">
-                                <span class="class-limit-bar__label">
-                                    Classes this month: <strong><span id="monthly-used"><?= e($monthlyUsed) ?></span> / <?= e($monthlyLimit) ?></strong>
-                                </span>
-                                <div class="class-limit-bar__track">
-                                    <div class="class-limit-bar__fill <?= $atClassLimit ? 'class-limit-bar__fill--full' : '' ?>"
-                                         id="limit-fill"
-                                         style="width: <?= e(min(100, (int)round($monthlyUsed / $monthlyLimit * 100))) ?>%"></div>
-                                </div>
-                            </div>
-                        <?php endif; ?>
-
-                        <div class="selection-strip__actions"
-                             id="booking-actions"
-                             data-session-id="<?= e($s->id) ?>"
-                             data-spots-left="<?= e($spotsLeft) ?>"
-                             data-at-limit="<?= $atClassLimit ? '1' : '0' ?>"
-                             data-monthly-limit="<?= e($monthlyLimit ?? '') ?>"
-                             data-monthly-used="<?= e($monthlyUsed) ?>"
-                             data-csrf="<?= e($csrf) ?>"
-                             data-week="<?= e($weekStart) ?>">
-                            <?php if (!$isLoggedIn): ?>
-                                <a href="../pages/login.php" class="btn outline">Sign in to book</a>
-
-                            <?php elseif ($enrollmentStatus === 'enrolled'): ?>
-                                <p class="enrollment-badge enrollment-badge--enrolled">&#10003; You&rsquo;re booked in</p>
-                                <form action="../actions/action_cancel_enrollment.php" method="post">
-                                    <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
-                                    <input type="hidden" name="session_id" value="<?= e($s->id) ?>">
-                                    <input type="hidden" name="week" value="<?= e($weekStart) ?>">
-                                    <button type="submit" class="btn outline">Cancel booking</button>
-                                </form>
-
-                            <?php elseif ($enrollmentStatus === 'waitlist'): ?>
-                                <p class="enrollment-badge">On waitlist</p>
-                                <form action="../actions/action_cancel_enrollment.php" method="post">
-                                    <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
-                                    <input type="hidden" name="session_id" value="<?= e($s->id) ?>">
-                                    <input type="hidden" name="week" value="<?= e($weekStart) ?>">
-                                    <button type="submit" class="btn outline">Leave waitlist</button>
-                                </form>
-
-                            <?php elseif ($canBook && $atClassLimit): ?>
-                                <p class="enrollment-badge enrollment-badge--limit">Monthly limit reached.</p>
-                                <a href="../pages/plans.php" class="btn outline">Upgrade to Premium</a>
-
-                            <?php elseif ($canBook && $spotsLeft > 0): ?>
-                                <form action="../actions/action_enroll_class.php" method="post">
-                                    <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
-                                    <input type="hidden" name="session_id" value="<?= e($s->id) ?>">
-                                    <input type="hidden" name="week" value="<?= e($weekStart) ?>">
-                                    <button type="submit" class="btn dark">Book this class</button>
-                                </form>
-
-                            <?php elseif ($canBook): ?>
-                                <form action="../actions/action_enroll_class.php" method="post">
-                                    <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
-                                    <input type="hidden" name="session_id" value="<?= e($s->id) ?>">
-                                    <input type="hidden" name="week" value="<?= e($weekStart) ?>">
-                                    <button type="submit" class="btn outline">Join waitlist</button>
-                                </form>
-                            <?php endif; ?>
-                        </div>
-                    </div>
-
-                    <div class="selection-strip__coach">
-                        <p class="eyebrow coach-eyebrow">Coach</p>
-                        <div class="coach-panel">
-                            <?php
-                            $photo = $s->trainer_photo !== null
-                                ? '../assets/' . $s->trainer_photo
-                                : '../assets/profile-avatar.png';
-                            ?>
-                            <img src="<?= e($photo) ?>"
-                                alt="<?= e($s->trainer_name) ?>"
-                                class="coach-panel__image">
-                            <div class="coach-panel__content">
-                                <header class="coach-panel__header">
-                                    <h3><?= e($s->trainer_name) ?></h3>
-                                    <?php if ($s->trainer_specializations !== null): ?>
-                                        <span class="badge badge--tag">
-                                            <?= e(str_replace(',', ' / ', $s->trainer_specializations)) ?>
-                                        </span>
-                                    <?php endif; ?>
-                                </header>
-                                <?php if ($s->trainer_years_exp !== null): ?>
-                                    <ul class="coach-panel__pills">
-                                        <li class="badge badge--tag"><?= e($s->trainer_years_exp) ?> years coaching</li>
-                                    </ul>
-                                <?php endif; ?>
-                                <?php if ($s->trainer_bio !== null): ?>
-                                    <p><?= e($s->trainer_bio) ?></p>
-                                <?php endif; ?>
-                            </div>
-                        </div>
-                    </div>
-
-                    <?php
-                    $isPast = strtotime($s->end_time) < time();
-                    if ($canBook && $enrollmentStatus === 'enrolled' && $isPast):
-                    ?>
-                        <div class="selection-strip__review" id="review-section">
-                            <p class="eyebrow">Your review</p>
-                            <?php if ($existingReview !== null): ?>
-                                <p class="review-saved-note">You rated this class <?= e($existingReview['rating']) ?>/5. Update below.</p>
-                            <?php endif; ?>
-                            <form id="review-form" action="../actions/action_save_review.php" method="post" class="review-form">
-                                <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
-                                <input type="hidden" name="session_id" value="<?= e($s->id) ?>">
-                                <fieldset class="review-stars" aria-label="Rating">
-                                    <?php for ($star = 5; $star >= 1; $star--): ?>
-                                        <input type="radio" id="star<?= e($star) ?>_<?= e($s->id) ?>"
-                                               name="rating" value="<?= e($star) ?>"
-                                               <?= ($existingReview !== null && $existingReview['rating'] === $star) ? 'checked' : '' ?>>
-                                        <label for="star<?= e($star) ?>_<?= e($s->id) ?>">&#9733;</label>
-                                    <?php endfor; ?>
-                                </fieldset>
-                                <label class="review-comment-label" for="review-comment">Comment (optional)</label>
-                                <textarea id="review-comment" name="comment" class="form-input review-comment"
-                                          placeholder="Share your experience..."><?= e($existingReview['comment'] ?? '') ?></textarea>
-                                <button type="submit" class="btn dark review-submit">
-                                    <?= $existingReview !== null ? 'Update review' : 'Submit review' ?>
-                                </button>
-                            </form>
-                        </div>
-                    <?php endif; ?>
-
+                    <?php drawSelectedClassSummary($s); ?>
+                    <?php drawSelectedClassMeta($s, $spotsLeft, $monthlyLimit, $monthlyUsed, $atClassLimit, $isLoggedIn, $enrollmentStatus, $canBook, $csrf, $weekStart); ?>
+                    <?php drawSelectedClassCoach($s); ?>
+                    <?php drawSelectedClassReviews($classReviews); ?>
+                    <?php if ($canBook && $enrollmentStatus === 'enrolled' && $isPast):
+                        drawSelectedClassReviewForm($s, $existingReview, $csrf);
+                    endif; ?>
                 </section>
             <?php endif; ?>
 

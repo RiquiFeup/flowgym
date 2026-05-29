@@ -112,4 +112,15 @@ class Enrollment
         $row = $stmt->fetch();
         return $row ? $row['status'] : null;
     }
+
+    public static function getSpotsLeft(PDO $db, int $sessionId): int
+    {
+        $stmt = $db->prepare('
+            SELECT cs.capacity - (SELECT COUNT(*) FROM class_enrollments WHERE class_session_id = cs.id AND status = \'enrolled\') AS spots_left
+            FROM class_sessions cs WHERE cs.id = ?
+        ');
+        $stmt->execute(array($sessionId));
+        $row = $stmt->fetch();
+        return $row ? max(0, (int)$row['spots_left']) : 0;
+    }
 }

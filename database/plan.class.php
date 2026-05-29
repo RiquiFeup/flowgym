@@ -73,6 +73,25 @@ class Plan
         return $plans;
     }
 
+    public static function getPlansByAccessLevel(PDO $db): array
+    {
+        $stmt = $db->prepare('SELECT id, name, description, price, access_level, duration_months FROM membership_plans');
+        $stmt->execute();
+
+        $result = array();
+        while ($plan = $stmt->fetch()) {
+            $result[$plan['access_level']] = new Plan(
+                (int)$plan['id'],
+                $plan['name'],
+                $plan['description'],
+                (float)$plan['price'],
+                $plan['access_level'],
+                (int)$plan['duration_months']
+            );
+        }
+        return $result;
+    }
+
     public static function getPlan(PDO $db, int $id): ?Plan
     {
         $stmt = $db->prepare('SELECT id, name, description, price, access_level, duration_months FROM membership_plans WHERE id = ?');
