@@ -193,6 +193,7 @@
 }
 
 .profile-list p {
+  margin: 0;
   min-width: var(--space-0);
 }
 
@@ -211,17 +212,16 @@
   color: var(--color-text-muted);
   font-size: var(--text-sm);
   line-height: var(--line-height-base);
+  font-variant-numeric: tabular-nums;
 }
 
 .profile-empty {
   margin-top: var(--space-0);
 }
 
-.profile-list__actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin-left: auto;
+.profile-list .badge {
+  vertical-align: middle;
+  margin-left: var(--space-1);
 }
 
 @media (max-width: 900px) {
