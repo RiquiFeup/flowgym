@@ -183,17 +183,19 @@ function drawUserTrainingBookingsList(UserProfile $profile, array $bookings, str
                             <?php } ?>
                         </span>
                     </p>
-                    <span class="badge badge--status-<?= e($booking->status) ?>"><?= e(ucfirst($booking->status)) ?></span>
-                    <?php if (in_array($booking->status, array('pending', 'confirmed'), true)
-                        && strtotime($booking->end_time) > time()) { ?>
-                        <form action="../actions/action_cancel_personal_training.php" method="post"
-                            data-ajax-form data-api-url="../api/api_profile.php" data-refresh-selector=".user-profile-page">
-                            <input type="hidden" name="action" value="cancel_personal_training">
-                            <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
-                            <input type="hidden" name="booking_id" value="<?= e($booking->id) ?>">
-                            <button type="submit" class="btn outline small">Cancel</button>
-                        </form>
-                    <?php } ?>
+                    <div class="profile-list__actions">
+                        <span class="badge badge--status-<?= e($booking->status) ?>"><?= e(ucfirst($booking->status)) ?></span>
+                        <?php if (in_array($booking->status, array('pending', 'confirmed'), true)
+                            && strtotime($booking->end_time) > time()) { ?>
+                            <form action="../actions/action_cancel_personal_training.php" method="post"
+                                data-ajax-form data-api-url="../api/api_profile.php" data-refresh-selector=".user-profile-page">
+                                <input type="hidden" name="action" value="cancel_personal_training">
+                                <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
+                                <input type="hidden" name="booking_id" value="<?= e($booking->id) ?>">
+                                <button type="submit" class="btn outline small">Cancel</button>
+                            </form>
+                        <?php } ?>
+                    </div>
                 </li>
             <?php } ?>
         </ul>

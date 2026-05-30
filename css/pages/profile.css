@@ -217,6 +217,13 @@
   margin-top: var(--space-0);
 }
 
+.profile-list__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: auto;
+}
+
 @media (max-width: 900px) {
   .user-profile-hero {
     display: block;
