@@ -86,7 +86,7 @@ function drawUserPhysicalStatsSummary(UserProfile $profile): void
             <h2 class="card__title">Physical Stats</h2>
             <a href="../pages/edit-profile.php" class="btn ghost">Edit stats</a>
         </header>
-        <section class="user-profile-card__body" aria-label="Physical measurements">
+        <section class="user-profile-card__body">
             <ul class="profile-stat-grid">
                 <li>
                     <span class="profile-stat-grid__label">Weight</span>

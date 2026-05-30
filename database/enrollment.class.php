@@ -23,13 +23,14 @@ class Enrollment
         }
 
         $stmt = $db->prepare('
-            SELECT cs.capacity,
+            SELECT cs.capacity, cs.status, cs.start_time,
                    (SELECT COUNT(*) FROM class_enrollments WHERE class_session_id = cs.id AND status = \'enrolled\') AS enrolled
             FROM class_sessions cs WHERE cs.id = ?
         ');
         $stmt->execute(array($sessionId));
         $row = $stmt->fetch();
         if (!$row) return 'error';
+        if ($row['status'] !== 'scheduled' || strtotime($row['start_time']) <= time()) return 'error';
 
         if ((int)$row['enrolled'] < (int)$row['capacity']) {
             $stmt = $db->prepare('INSERT INTO class_enrollments (member_id, class_session_id, status) VALUES (?, ?, \'enrolled\')');

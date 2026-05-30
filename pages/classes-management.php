@@ -20,6 +20,7 @@ if (!$session->isLoggedIn() || $session->getRole() !== 'admin') {
 }
 
 $db = getDatabaseConnection();
+ClassSession::syncAutomaticStatuses($db);
 
 $types    = ClassType::getAllClassTypes($db);
 $sessions = ClassSession::getAllClassSessions($db);

@@ -7,6 +7,7 @@ require_once(__DIR__ . '/../utils/ajax.php');
 require_once(__DIR__ . '/../utils/imageupload.class.php');
 require_once(__DIR__ . '/../database/connection.db.php');
 require_once(__DIR__ . '/../database/user.class.php');
+require_once(__DIR__ . '/../database/classsession.class.php');
 require_once(__DIR__ . '/../database/personaltraining.class.php');
 
 $session = new Session();
@@ -23,6 +24,9 @@ if (!$session->validateCsrf($_POST['csrf_token'] ?? '')) {
 }
 
 $db = getDatabaseConnection();
+ClassSession::syncAutomaticStatuses($db);
+PersonalTraining::syncAutomaticStatuses($db);
+
 $action = trim((string)($_POST['action'] ?? ''));
 
 if ($action === 'update_profile') {

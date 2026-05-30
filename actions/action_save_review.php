@@ -32,6 +32,7 @@ if ($sessionId <= 0 || $rating < 1 || $rating > 5) {
 }
 
 $db           = getDatabaseConnection();
+ClassSession::syncAutomaticStatuses($db);
 $classSession = ClassSession::getByIdFull($db, $sessionId);
 
 if ($classSession === null || strtotime($classSession->end_time) > time()) {

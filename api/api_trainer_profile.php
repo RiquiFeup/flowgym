@@ -27,6 +27,9 @@ if (!$session->validateCsrf($_POST['csrf_token'] ?? '')) {
 }
 
 $db = getDatabaseConnection();
+ClassSession::syncAutomaticStatuses($db);
+PersonalTraining::syncAutomaticStatuses($db);
+
 $action = trim((string)($_POST['action'] ?? ''));
 
 if ($action === 'book_personal_training') {
