@@ -161,7 +161,7 @@ function drawTrainerOpenSlots(
                     <li>
                         <div>
                             <strong><?= e($trainer->formatDate($booking['start_time'], 'j M, H:i')) ?></strong>
-                            <span class="badge badge--tag"><?= e(ucfirst($booking['status'])) ?></span>
+                            <span class="badge badge--status-<?= e($booking['status']) ?>"><?= e(ucfirst($booking['status'])) ?></span>
                         </div>
                         <?php if (in_array($booking['status'], array('pending', 'confirmed'), true)
                             && strtotime($booking['end_time']) > time()) { ?>
@@ -315,7 +315,7 @@ function drawTrainerRequests(Trainer $trainer, array $bookings, Session $session
                     <div>
                         <strong><?= e($booking['member_name']) ?></strong>
                         <span><?= e($trainer->formatDate($booking['start_time'], 'j M, H:i')) ?></span>
-                        <span class="badge badge--tag"><?= e(ucfirst($booking['status'])) ?></span>
+                        <span class="badge badge--status-<?= e($booking['status']) ?>"><?= e(ucfirst($booking['status'])) ?></span>
                     </div>
                     <?php if ($booking['status'] === 'pending' || $booking['status'] === 'confirmed') { ?>
                         <form class="trainer-inline-actions" action="../actions/action_manage_personal_training.php" method="post"

@@ -549,7 +549,6 @@ class User
             JOIN users trainer ON trainer.id = ptb.trainer_id
             WHERE ptb.member_id = ?
             ORDER BY ptb.start_time DESC
-            LIMIT 3
         ');
         $stmt->execute(array($id));
 

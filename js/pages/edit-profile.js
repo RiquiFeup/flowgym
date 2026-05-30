@@ -13,6 +13,7 @@ function initEditProfilePage() {
 function setupAvatarPreview() {
   const avatarUpload = document.getElementById('avatar-upload');
   const avatarImage = document.getElementById('profile-avatar-img');
+  const form = document.getElementById('profile-edit-form');
 
   if (!(avatarUpload instanceof HTMLInputElement) || !(avatarImage instanceof HTMLImageElement)) {
     return;
@@ -20,6 +21,8 @@ function setupAvatarPreview() {
 
   if (avatarUpload.dataset.previewReady === 'true') return;
   avatarUpload.dataset.previewReady = 'true';
+
+  const originalSrc = avatarImage.src;
 
   avatarUpload.addEventListener('change', () => {
     const photo = avatarUpload.files?.[0];
@@ -30,4 +33,10 @@ function setupAvatarPreview() {
 
     avatarImage.src = URL.createObjectURL(photo);
   });
+
+  if (form instanceof HTMLFormElement) {
+    form.addEventListener('reset', () => {
+      avatarImage.src = originalSrc;
+    });
+  }
 }

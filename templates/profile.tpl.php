@@ -156,7 +156,7 @@ function drawUserClassBookingsList(UserProfile $profile, array $bookings): void
                             · <?= e($booking->room_name) ?>
                         </span>
                     </p>
-                    <span class="badge badge--tag"><?= e(ucfirst($booking->status)) ?></span>
+                    <span class="badge badge--status-<?= e($booking->status) ?>"><?= e(ucfirst($booking->status)) ?></span>
                 </li>
             <?php } ?>
         </ul>
@@ -183,7 +183,7 @@ function drawUserTrainingBookingsList(UserProfile $profile, array $bookings, str
                             <?php } ?>
                         </span>
                     </p>
-                    <span class="badge badge--tag"><?= e(ucfirst($booking->status)) ?></span>
+                    <span class="badge badge--status-<?= e($booking->status) ?>"><?= e(ucfirst($booking->status)) ?></span>
                     <?php if (in_array($booking->status, array('pending', 'confirmed'), true)
                         && strtotime($booking->end_time) > time()) { ?>
                         <form action="../actions/action_cancel_personal_training.php" method="post"
