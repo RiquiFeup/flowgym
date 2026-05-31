@@ -5,8 +5,8 @@
 }
 
 * {
-  margin: 0;
-  padding: 0;
+  margin: var(--space-0);
+  padding: var(--space-0);
 }
 
 html {
@@ -15,7 +15,7 @@ html {
 
 body {
   font-family: inherit;
-  line-height: 1.5;
+  line-height: var(--leading-base);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -25,7 +25,7 @@ video,
 canvas,
 svg {
   display: block;
-  max-width: 100%;
+  max-width: var(--size-full);
 }
 
 input,

@@ -1,0 +1,11 @@
+/* Admin Messages Page Styles */
+
+.table-empty-state {
+  text-align: center;
+  padding: var(--space-8, 2rem);
+}
+
+.cell-message {
+  max-width: 300px;
+  word-wrap: break-word;
+}

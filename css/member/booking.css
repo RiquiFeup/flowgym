@@ -1,0 +1,356 @@
+/* ── Schedule container ───────────────────────────────────── */
+#schedule .container { max-width: var(--booking-max-width); }
+
+/* ── Filters ──────────────────────────────────────────────── */
+.booking-filter--search { grid-column: 1 / -1; }
+.booking-filter--submit { grid-column: span 2; height: 100%; }
+
+/* ── Week navigation ──────────────────────────────────────── */
+.week-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.week-nav__label {
+  flex: 1;
+  text-align: center;
+  font-weight: var(--fw-semibold);
+}
+
+/* ── Selection strip ──────────────────────────────────────── */
+.selection-strip {
+  display: grid;
+  grid-template-columns:
+    minmax(var(--booking-panel-min), var(--booking-class-track))
+    minmax(var(--booking-panel-min), var(--booking-meta-track))
+    minmax(var(--booking-coach-min), var(--booking-coach-track));
+  overflow: hidden;
+  border-radius: var(--radius-2xl);
+}
+
+.selection-strip__class,
+.selection-strip__meta,
+.selection-strip__coach { padding: var(--space-6); }
+
+.selection-strip__class {
+  background: var(--color-green-dark);
+  color: var(--color-on-primary);
+}
+
+.selection-strip__class .eyebrow {
+  color: var(--color-white-trans-68);
+  margin-bottom: var(--space-4);
+}
+
+.selection-strip__class .eyebrow::before { background: currentColor; }
+
+.selection-strip__class h2 {
+  font-size: var(--text-booking-title);
+  line-height: var(--leading-display-xl);
+  letter-spacing: var(--tracking-display-md);
+  color: var(--color-on-primary);
+}
+
+.selection-strip__class p {
+  max-width: var(--booking-copy);
+  margin: var(--space-6) var(--space-0) var(--space-0);
+  color: var(--color-white-trans-68);
+  line-height: var(--leading-copy);
+}
+
+.selection-strip__meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-content: center;
+  border-left: var(--border-thin);
+  background: var(--color-surface-trans-84);
+}
+
+.selection-strip__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  grid-column: 1 / -1;
+  margin-top: var(--space-2);
+}
+
+/* ── Coach panel ──────────────────────────────────────────── */
+.selection-strip__coach {
+  background: var(--color-surface-trans-84);
+  border-left: var(--border-thin);
+}
+
+.coach-eyebrow { margin-bottom: var(--space-5); }
+
+.coach-panel {
+  display: grid;
+  grid-template-columns: var(--booking-coach-size) var(--grid-fluid);
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.coach-panel__image {
+  width: var(--booking-coach-size);
+  height: var(--booking-coach-size);
+  object-fit: cover;
+  border-radius: var(--radius-pill);
+  border: var(--border-thick);
+}
+
+.coach-panel__header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.coach-panel__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.coach-panel p {
+  max-width: var(--booking-coach-copy);
+  margin: var(--space-0);
+  color: var(--color-text-muted);
+  line-height: var(--leading-copy);
+}
+
+/* ── Enrollment badge ─────────────────────────────────────── */
+.enrollment-badge {
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-muted);
+}
+
+.enrollment-badge--enrolled { color: var(--color-green); }
+.enrollment-badge--limit    { color: var(--color-error); }
+
+/* ── Monthly class limit bar ──────────────────────────────── */
+.class-limit-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.class-limit-bar__label {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.class-limit-bar__track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-hover);
+  overflow: hidden;
+}
+
+.class-limit-bar__fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-green);
+  transition: width var(--transition-fast);
+}
+
+.class-limit-bar__fill--full { background: var(--color-error); }
+
+/* ── Reviews list (all reviews, visible to everyone) ─────── */
+.selection-strip__all-reviews {
+  grid-column: 1 / -1;
+  padding: var(--space-6) var(--space-8);
+  border-top: var(--border-thin);
+}
+
+.reviews-section-title { margin-bottom: var(--space-5); }
+
+.reviews-empty {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.review-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-3);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* uses .card — only overrides layout and padding */
+.review-item {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+}
+
+.review-item__avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-circle);
+  object-fit: cover;
+  flex-shrink: 0;
+  border: var(--border-thin);
+}
+
+.review-item__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.review-item__header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.review-item__header strong {
+  font-size: var(--text-sm);
+  font-weight: var(--fw-semibold);
+}
+
+.review-item__stars {
+  display: flex;
+  gap: 1px;
+  font-size: var(--text-sm);
+  line-height: 1;
+}
+
+.star--filled { color: var(--color-warning); }
+.star--empty  { color: var(--color-surface-hover); }
+
+.review-item p {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-copy);
+  margin: 0;
+}
+
+/* ── Review form ──────────────────────────────────────────── */
+.selection-strip__review {
+  grid-column: 1 / -1;
+  padding: var(--space-6) var(--space-8);
+  border-top: var(--border-thin);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.review-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 480px;
+}
+
+.review-stars {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.review-stars input { display: none; }
+
+.review-stars label {
+  font-size: var(--text-2xl);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.review-stars input:checked ~ label,
+.review-stars label:hover,
+.review-stars label:hover ~ label { color: var(--color-warning); }
+
+.review-comment { min-height: 80px; resize: vertical; }
+
+.review-comment-label {
+  font-size: var(--text-sm);
+  font-weight: var(--fw-medium);
+  color: var(--color-text-muted);
+}
+
+.review-saved-note {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.review-success {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-weight: var(--fw-semibold);
+  color: var(--color-green);
+}
+
+.review-success__stars { font-size: var(--text-xl); color: var(--color-warning); }
+
+.review-error {
+  font-size: var(--text-sm);
+  color: var(--color-error);
+}
+
+/* ── PT week section ──────────────────────────────────────── */
+.pt-week-section { padding: var(--space-6) var(--space-8); }
+
+.pt-week-section__title { margin-bottom: var(--space-4); }
+
+.pt-week-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.pt-week-card {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  padding: var(--space-4) var(--space-5);
+}
+
+.pt-week-card__time {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 120px;
+}
+
+.pt-week-card__time strong { font-weight: var(--fw-semibold); }
+.pt-week-card__time span   { font-size: var(--text-sm); color: var(--color-text-muted); }
+
+.pt-week-card__info {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.pt-week-card__trainer { font-weight: var(--fw-medium); }
+
+.pt-week-card__link {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.pt-status--pending   { background: var(--color-warning-border); color: var(--color-on-primary); }
+.pt-status--confirmed { background: var(--color-green);           color: var(--color-on-primary); }
+.pt-status--completed { background: var(--color-text-muted);      color: var(--color-on-primary); }
+
+/* ── Responsive ───────────────────────────────────────────── */

@@ -1,0 +1,44 @@
+.trainers-grid {
+  list-style: none;
+}
+
+.filters-bar.trainers-filters {
+  grid-template-columns: 1.2fr 1fr;
+  margin-bottom: var(--space-8);
+}
+
+.filters-bar.trainers-filters button {
+  grid-column: 1 / -1;
+}
+
+.trainers-list-section {
+  padding-top: var(--space-4);
+}
+
+.trainer-card__link {
+  display: block;
+  text-decoration: none;
+}
+
+.trainer-card__figure {
+  height: var(--trainer-figure-height);
+  border-radius: var(--radius-md);
+}
+
+.trainer-card.card--bare {
+  border-radius: var(--radius-md);
+}
+
+.trainer-card__img {
+  object-position: center top;
+  transition: transform var(--transition-base);
+}
+
+.trainer-card__link:hover .trainer-card__img {
+  transform: scale(var(--scale-hover-image));
+}
+
+.trainer-card__badge.badge--trainer {
+  background: var(--color-green);
+  color: var(--color-on-primary);
+}

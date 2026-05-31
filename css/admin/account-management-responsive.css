@@ -1,0 +1,6 @@
+@media (max-width: 900px) {
+  .account-form-grid,
+  .account-fields-two {
+    grid-template-columns: 1fr;
+  }
+}

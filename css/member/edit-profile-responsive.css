@@ -1,0 +1,90 @@
+@media (max-width: 1024px) {
+  .profile-hero {
+    padding-block: var(--space-10) var(--space-8);
+  }
+
+  .profile-hero__inner {
+    gap: var(--space-6) var(--space-8);
+  }
+
+  .profile-stats {
+    width: var(--size-full);
+  }
+
+  .profile-sidebar {
+    display: grid;
+  }
+
+  .grid-sidebar,
+  .profile-sidebar,
+  .form-row--two {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .profile-hero {
+    padding-block: var(--space-8) var(--space-6);
+  }
+
+  .profile-hero__inner,
+  .profile-hero__name-row,
+  .profile-hero__meta {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .profile-hero__inner {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  .trainer-edit-identity {
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .profile-hero__name {
+    font-size: var(--text-3xl);
+  }
+
+  .grid-sidebar {
+    padding-block: var(--space-6);
+    gap: var(--space-6);
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-page {
+    padding-top: calc(var(--nav-height) + var(--space-4));
+  }
+
+  .profile-hero {
+    padding-block: var(--space-6) var(--space-5);
+  }
+
+  .profile-hero__name {
+    font-size: var(--text-2xl);
+  }
+
+  .avatar-editor {
+    width: var(--avatar-md);
+    height: var(--avatar-md);
+  }
+
+  .profile-stats {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .profile-stats .stat-box:not(:last-child) {
+    border-right: var(--space-0);
+    border-bottom: var(--border-thin);
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}

@@ -36,3 +36,12 @@ dist/
 build/
 .cache/
 .parcel-cache/
+
+# SQLite databases
+*.sqlite
+*.sqlite3
+*.db
+!ehthumbs.db
+!Thumbs.db
+
+.agents/
