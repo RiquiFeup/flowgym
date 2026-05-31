@@ -96,7 +96,7 @@
   color: var(--color-text-muted);
   border: var(--border-thin);
   border-radius: var(--radius-pill);
-  transition: transform var(--collapse-transition), color var(--collapse-transition), border-color var(--collapse-transition);
+  transition: transform var(--duration-quick), color var(--duration-quick), border-color var(--duration-quick);
   flex-shrink: var(--flex-fixed);
 }
 

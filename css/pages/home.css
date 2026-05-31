@@ -6,7 +6,7 @@ main {
   position: relative;
   min-height: var(--viewport-height-small);
   display: grid;
-  grid-template-columns: minmax(var(--space-0), var(--hero-copy-track)) minmax(var(--space-0), var(--hero-visual-track));
+  grid-template-columns: minmax(var(--space-0), var(--track-minor)) minmax(var(--space-0), var(--track-major));
   align-items: center;
   gap: var(--space-20);
   max-width: var(--container-width);

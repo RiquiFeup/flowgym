@@ -229,7 +229,7 @@
   --toggle-bar-height: 2px;
   --toggle-bar-offset: 7px;
   --toggle-transform-duration: 0.28s;
-  --toggle-opacity-duration: 0.2s;
+  --duration-quick: 0.2s;
 
   --toast-max-width: 350px;
   --toast-max-height: 80px;
@@ -242,8 +242,8 @@
   --hero-panel-min-height: 14rem;
   --gradient-hero-panel: linear-gradient(90deg, var(--color-surface) 0%, var(--color-surface-hover) 35%, var(--color-green-dark) 100%);
 
-  --hero-copy-track: 0.92fr;
-  --hero-visual-track: 1.08fr;
+  --track-minor: 0.92fr;
+  --track-major: 1.08fr;
   --hero-glow-top: 9rem;
   --hero-glow-size: min(42vw, 34rem);
   --hero-glow-fade: 64%;
@@ -275,8 +275,8 @@
   --plans-mid-min: 22rem;
   --plans-mid-max: 26rem;
   --plans-min-height: 28rem;
-  --classes-copy-track: 1.08fr;
-  --classes-media-track: 0.92fr;
+  --classes-copy-track: var(--track-major);
+  --classes-media-track: var(--track-minor);
   --text-plan-price-tablet: 4rem;
   --text-stats-tablet: clamp(1.8rem, 3vw, 2.6rem);
   --text-stats-mobile: clamp(1.6rem, 5vw, 2.2rem);
@@ -348,7 +348,6 @@
   --equipment-map-max: 480px;
   --equipment-map-ratio: 360 / 230;
   --collapse-icon-size: 1.5rem;
-  --collapse-transition: 0.2s;
   --badge-compact-padding-block: 0.15em;
   --badge-compact-padding-inline: 0.6em;
   --booking-max-width: 1500px;
