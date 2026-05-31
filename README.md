@@ -40,8 +40,8 @@
 
 ## Running
 
-    sqlite3 database/core/flowgym.db < database/schema.sql
-    sqlite3 database/core/flowgym.db < database/seed.sql
+    sqlite3 database/flowgym.db < database/schema.sql
+    sqlite3 database/flowgym.db < database/seed.sql
     php -S localhost:9000
 
 ## Credentials
