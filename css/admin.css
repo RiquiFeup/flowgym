@@ -82,7 +82,7 @@
 }
 
 a.admin-nav__item:hover {
-  background: var(--admin-nav-hover-bg);
+  background: var(--color-white-trans-8);
   color: var(--color-on-primary);
 }
 

@@ -97,7 +97,7 @@
   transition: transform var(--transition-base);
 }
 
-.faq-item[open] summary::after { transform: rotate(var(--faq-icon-open-rotation)); }
+.faq-item[open] summary::after { transform: rotate(var(--rotation-open)); }
 
 .faq-item p {
   margin-top: var(--space-4);
