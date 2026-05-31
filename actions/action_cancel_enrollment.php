@@ -68,7 +68,7 @@ if ($result === null) {
     $session->addMessage($result['cancelled'] ? 'success' : 'error', $result['cancelled'] ? 'Booking cancelled.' : 'Booking could not be cancelled.');
 }
 
-$params = array('session_id' => $sessionId);
-if ($week !== '') $params['week'] = $week;
-header('Location: ../pages/booking.php?' . http_build_query($params));
+$url = '../pages/booking.php?session_id=' . $sessionId;
+if ($week !== '') $url .= '&week=' . urlencode($week);
+header('Location: ' . $url);
 exit;

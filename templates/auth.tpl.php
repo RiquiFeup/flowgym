@@ -40,7 +40,7 @@ function drawLoginForm(Session $session): void
                                 required>
                             <button type="button"
                                     class="form-input-toggle"
-                                    aria-controls="password">Show</button>
+                                    >Show</button>
                         </div>
                     </div>
                 </fieldset>
