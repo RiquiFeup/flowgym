@@ -44,9 +44,18 @@ if (strlen($notes) > 180) {
 $db = getDatabaseConnection();
 PersonalTraining::syncAutomaticStatuses($db);
 
-$result = $slotId > 0
-    ? PersonalTraining::bookSlot($db, $session->getUserId(), $slotId, $notes !== '' ? $notes : null)
-    : 'unavailable';
+try {
+    $result = $slotId > 0
+        ? PersonalTraining::bookSlot($db, $session->getUserId(), $slotId, $notes !== '' ? $notes : null)
+        : 'unavailable';
+} catch (PDOException $e) {
+    if (strpos($e->getMessage(), 'UNIQUE constraint failed') !== false) {
+        $result = 'member_conflict';
+    } else {
+        $result = 'database_error';
+        $errorMessage = 'Database error: ' . $e->getMessage();
+    }
+}
 
 $messages = array(
     'booked' => array('success', 'Personal training request sent for approval.'),
@@ -55,6 +64,7 @@ $messages = array(
     'no_active_plan' => array('error', 'You need an active Premium plan to request personal training.'),
     'pt_not_in_plan' => array('error', 'Personal training is only included in the Premium plan.'),
     'pt_limit_reached' => array('error', 'You have already used your personal training session for this month.'),
+    'database_error' => array('error', $errorMessage ?? 'A database error occurred.'),
 );
 $message = $messages[$result] ?? array('error', 'Unable to request that session.');
 $session->addMessage($message[0], $message[1]);

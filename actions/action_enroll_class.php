@@ -36,7 +36,16 @@ if ($sessionId <= 0) {
     exit;
 }
 
-$status = Enrollment::enroll($db, $session->getUserId(), $sessionId);
+try {
+    $status = Enrollment::enroll($db, $session->getUserId(), $sessionId);
+} catch (PDOException $e) {
+    if (strpos($e->getMessage(), 'UNIQUE constraint failed') !== false) {
+        $status = 'exists';
+    } else {
+        $status = 'database_error';
+        $errorMessage = 'Database error: ' . $e->getMessage();
+    }
+}
 
 if (isAjaxRequest()) {
     $spotsLeft = Enrollment::getSpotsLeft($db, $sessionId);
@@ -46,9 +55,11 @@ if (isAjaxRequest()) {
         'no_active_plan' => 'You need an active membership plan to book classes.',
         'unavailable' => 'This class is no longer available for booking.',
         'error' => 'Unable to book this class.',
+        'exists' => 'Already enrolled or on waitlist for this class.',
+        'database_error' => $errorMessage ?? 'A database error occurred.',
     );
     AjaxResponse::send(
-        !in_array($status, array('error', 'unavailable', 'no_active_plan', 'limit_reached'), true),
+        !in_array($status, array('error', 'unavailable', 'no_active_plan', 'limit_reached', 'database_error', 'exists'), true),
         $ajaxMessages[$status] ?? '',
         array(),
         null,
@@ -66,6 +77,8 @@ if ($status === 'enrolled') {
     $session->addMessage('error', 'You need an active membership plan to book classes.');
 } elseif ($status === 'unavailable') {
     $session->addMessage('error', 'This class is no longer available for booking.');
+} elseif ($status === 'database_error') {
+    $session->addMessage('error', $errorMessage ?? 'A database error occurred.');
 } else {
     $session->addMessage('info', 'Already enrolled in this class.');
 }
