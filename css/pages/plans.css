@@ -24,13 +24,13 @@
 
 .plan-card__billed {
   font-size: var(--text-sm);
-  opacity: var(--plan-billed-opacity);
+  opacity: var(--opacity-billed);
 }
 
 .plan-card__desc {
   font-size: var(--text-sm);
   line-height: var(--line-height-card-subtitle);
-  opacity: var(--plan-desc-opacity);
+  opacity: var(--opacity-description);
   flex: 1;
 }
 
@@ -120,5 +120,5 @@
 
 @media (max-width: 480px) {
   .plans-compare-wrap { overflow-x: auto; }
-  .plans-compare-table { min-width: var(--plans-compare-min-width); }
+  .plans-compare-table { min-width: var(--compare-min-width); }
 }

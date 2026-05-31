@@ -106,11 +106,11 @@
   display: none;
   flex-direction: column;
   justify-content: center;
-  gap: var(--nav-toggle-gap);
-  width: var(--nav-toggle-size);
-  height: var(--nav-toggle-size);
+  gap: var(--toggle-gap);
+  width: var(--toggle-size);
+  height: var(--toggle-size);
   cursor: pointer;
-  padding: var(--nav-toggle-padding);
+  padding: var(--toggle-padding);
   border-radius: var(--radius-md);
   transition: background var(--transition-fast);
 }
@@ -120,10 +120,10 @@
 .nav-toggle__bar {
   display: block;
   width: var(--size-full);
-  height: var(--nav-toggle-bar-height);
+  height: var(--toggle-bar-height);
   background: var(--color-on-primary);
-  border-radius: var(--nav-toggle-bar-height);
-  transition: transform var(--nav-toggle-transform-duration) ease, opacity var(--nav-toggle-opacity-duration) ease;
+  border-radius: var(--toggle-bar-height);
+  transition: transform var(--toggle-transform-duration) ease, opacity var(--toggle-opacity-duration) ease;
 }
 
 /* ── Tablet & Mobile navbar ─────────────────────── */
@@ -157,13 +157,13 @@
   .nav-toggle__input:checked ~ .nav-list { display: flex; }
 
   .nav-toggle__input:checked ~ .nav-toggle__btn .nav-toggle__bar:nth-child(1) {
-    transform: translateY(var(--nav-toggle-bar-offset)) rotate(var(--rotation-open));
+    transform: translateY(var(--toggle-bar-offset)) rotate(var(--rotation-open));
   }
   .nav-toggle__input:checked ~ .nav-toggle__btn .nav-toggle__bar:nth-child(2) {
     opacity: var(--opacity-hidden);
   }
   .nav-toggle__input:checked ~ .nav-toggle__btn .nav-toggle__bar:nth-child(3) {
-    transform: translateY(calc(-1 * var(--nav-toggle-bar-offset))) rotate(calc(-1 * var(--rotation-open)));
+    transform: translateY(calc(-1 * var(--toggle-bar-offset))) rotate(calc(-1 * var(--rotation-open)));
   }
 }
 
@@ -251,9 +251,9 @@
   backdrop-filter: blur(var(--blur-glass));
   -webkit-backdrop-filter: blur(var(--blur-glass));
   animation:
-    slideIn var(--message-slide-in-duration) var(--message-ease-out) forwards,
-    slideOut var(--message-slide-out-duration) ease-in forwards var(--message-visible-duration);
-  max-width: var(--message-max-width);
+    slideIn var(--toast-slide-in) var(--toast-ease) forwards,
+    slideOut var(--toast-slide-out) ease-in forwards var(--toast-visible);
+  max-width: var(--toast-max-width);
 }
 
 .message--success {
@@ -279,7 +279,7 @@
 
 @keyframes slideIn {
   from {
-    transform: translateX(var(--message-slide-distance));
+    transform: translateX(var(--toast-slide-distance));
     opacity: var(--opacity-hidden);
   }
   to {
@@ -291,7 +291,7 @@
 @keyframes slideOut {
   from {
     opacity: var(--opacity-visible);
-    max-height: var(--message-max-height);
+    max-height: var(--toast-max-height);
     padding: var(--space-3) var(--space-5);
     margin-bottom: var(--space-2);
   }
@@ -308,12 +308,12 @@
   justify-content: space-between;
   align-items: center;
   gap: var(--space-8);
-  min-height: var(--page-hero-min-height);
+  min-height: var(--hero-panel-min-height);
   padding: var(--space-10) var(--space-12);
   border-radius: var(--radius-2xl);
   border: var(--border-thin);
   border-left: var(--space-0);
-  background: var(--gradient-page-hero-panel);
+  background: var(--gradient-hero-panel);
   box-shadow: var(--shadow-sm);
   margin-bottom: var(--space-8);
 }
@@ -332,13 +332,13 @@
 
 .filters-bar {
   display: grid;
-  grid-template-columns: 1.35fr repeat(4, minmax(var(--filter-control-min-width), 1fr));
+  grid-template-columns: 1.35fr repeat(4, minmax(var(--filter-min-width), 1fr));
   gap: var(--space-4);
   padding: var(--space-4);
   background: var(--color-surface-hover);
   border: var(--border-thin);
   border-radius: var(--radius-xl);
-  box-shadow: var(--filters-shadow);
+  box-shadow: var(--shadow-filters);
 }
 
 .auth-shell {
@@ -352,7 +352,7 @@
 
 .auth-card {
   align-self: center;
-  max-width: var(--auth-card-max-width);
+  max-width: var(--auth-max-width);
   width: var(--size-full);
 }
 
@@ -377,7 +377,7 @@
 
 .auth-visual__media {
   height: var(--size-full);
-  min-height: var(--auth-visual-min-height);
+  min-height: var(--auth-visual-height);
   border-radius: var(--radius-2xl);
 }
 
@@ -398,7 +398,7 @@
   }
 
   .auth-visual__media {
-    min-height: var(--auth-visual-tablet-min-height);
+    min-height: var(--auth-visual-tablet);
   }
 }
 
@@ -409,7 +409,7 @@
   }
 
   .auth-visual__media {
-    min-height: var(--auth-visual-mobile-min-height);
+    min-height: var(--auth-visual-mobile);
   }
 }
 

@@ -1,7 +1,7 @@
 /* ── Page layout: map + list ─────────────────────────────── */
 .equipment-layout {
   display: grid;
-  grid-template-columns: var(--equipment-layout-map-width) var(--grid-fluid-track);
+  grid-template-columns: var(--equipment-col-width) var(--grid-fluid-track);
   gap: var(--space-10);
   align-items: start;
   padding-block: var(--space-16);
@@ -20,7 +20,7 @@
 
 .gym-map {
   width: var(--size-full);
-  aspect-ratio: var(--equipment-map-aspect-ratio);
+  aspect-ratio: var(--equipment-map-ratio);
   display: block;
 }
 
@@ -88,15 +88,15 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--equipment-toggle-size);
-  height: var(--equipment-toggle-size);
+  width: var(--collapse-icon-size);
+  height: var(--collapse-icon-size);
   font-size: var(--text-lg);
   font-weight: var(--font-weight-light);
   line-height: var(--line-height-none);
   color: var(--color-text-muted);
   border: var(--border-thin);
   border-radius: var(--radius-pill);
-  transition: transform var(--equipment-toggle-transition), color var(--equipment-toggle-transition), border-color var(--equipment-toggle-transition);
+  transition: transform var(--collapse-transition), color var(--collapse-transition), border-color var(--collapse-transition);
   flex-shrink: var(--flex-fixed);
 }
 
@@ -218,7 +218,7 @@ details[open] .equipment-item__toggle {
 /* ≤ 1100px — mapa encolhe, lista mantém-se */
 @media (max-width: 1100px) {
   .equipment-layout {
-    grid-template-columns: var(--equipment-layout-map-tablet-width) var(--grid-fluid-track);
+    grid-template-columns: var(--equipment-col-tablet) var(--grid-fluid-track);
   }
 }
 
@@ -230,7 +230,7 @@ details[open] .equipment-item__toggle {
 
   .equipment-map {
     position: static;
-    max-width: var(--equipment-map-max-width);
+    max-width: var(--equipment-map-max);
     margin-inline: auto;
   }
 }

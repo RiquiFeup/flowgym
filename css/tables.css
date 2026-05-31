@@ -51,7 +51,7 @@
 }
 
 .schedule-table__corner {
-  width: var(--schedule-corner-width);
+  width: var(--schedule-time-col);
   padding: var(--space-6) var(--space-4);
   background: var(--color-surface-trans-84);
   font-size: var(--text-xs);
@@ -68,7 +68,7 @@
 
 .schedule-day-head.is-today {
   background: var(--color-surface-hover);
-  box-shadow: var(--schedule-today-shadow);
+  box-shadow: var(--schedule-active-shadow);
 }
 
 .schedule-day-head.is-today strong { color: var(--color-green); }
@@ -95,7 +95,7 @@
 
 .schedule-times time {
   display: block;
-  padding-top: calc(var(--space-3) + var(--schedule-time-padding-extra));
+  padding-top: calc(var(--space-3) + var(--schedule-time-pad));
   padding-left: var(--space-4);
   font-size: var(--text-sm);
   font-weight: var(--font-weight-semibold);
@@ -110,5 +110,5 @@
 }
 
 .schedule-cell.is-today {
-  background: var(--schedule-cell-today-bg);
+  background: var(--schedule-active-bg);
 }

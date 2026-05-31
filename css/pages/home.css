@@ -6,7 +6,7 @@ main {
   position: relative;
   min-height: var(--viewport-height-small);
   display: grid;
-  grid-template-columns: minmax(var(--space-0), var(--home-hero-copy-track)) minmax(var(--space-0), var(--home-hero-visual-track));
+  grid-template-columns: minmax(var(--space-0), var(--hero-copy-track)) minmax(var(--space-0), var(--hero-visual-track));
   align-items: center;
   gap: var(--space-20);
   max-width: var(--container-width);
@@ -23,20 +23,20 @@ main {
 }
 
 .hero::before {
-  inset: var(--home-hero-glow-top) var(--space-0) auto auto;
-  width: var(--home-hero-glow-size);
-  height: var(--home-hero-glow-size);
+  inset: var(--hero-glow-top) var(--space-0) auto auto;
+  width: var(--hero-glow-size);
+  height: var(--hero-glow-size);
   border-radius: var(--radius-circle);
-  background: radial-gradient(circle, var(--color-green-trans-16), transparent var(--home-hero-glow-fade-stop));
+  background: radial-gradient(circle, var(--color-green-trans-16), transparent var(--hero-glow-fade));
   filter: blur(var(--blur-glass));
 }
 
 .hero::after {
   left: var(--space-0);
-  bottom: var(--home-hero-secondary-bottom);
-  width: var(--home-hero-secondary-size);
-  height: var(--home-hero-secondary-size);
-  background: radial-gradient(circle, var(--color-dark-trans-8), transparent var(--home-hero-secondary-fade-stop));
+  bottom: var(--hero-secondary-bottom);
+  width: var(--hero-secondary-size);
+  height: var(--hero-secondary-size);
+  background: radial-gradient(circle, var(--color-dark-trans-8), transparent var(--hero-secondary-fade));
   border-radius: var(--radius-circle);
   filter: blur(var(--blur-glass));
 }
@@ -59,11 +59,11 @@ main {
   display: inline-block;
   color: var(--color-primary-hover);
   font-weight: var(--font-weight-extrabold);
-  text-shadow: var(--home-highlight-shadow);
+  text-shadow: var(--hero-highlight-shadow);
 }
 
 .hero-btn {
-  min-width: var(--home-hero-button-min-width);
+  min-width: var(--hero-btn-min-width);
 }
 
 /* ==========================================================================
@@ -75,13 +75,13 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: var(--home-hero-visual-min-height);
+  min-height: var(--hero-visual-min-height);
 }
 
 .hero-visuals::before {
   content: "";
   position: absolute;
-  inset: var(--home-hero-panel-inset);
+  inset: var(--hero-panel-inset);
   border-radius: var(--radius-2xl);
   background: var(--gradient-glass);
   box-shadow: var(--shadow-lg);
@@ -90,12 +90,12 @@ main {
 .hero-info-card {
   position: absolute;
   left: var(--space-0);
-  bottom: var(--home-hero-secondary-bottom);
+  bottom: var(--hero-secondary-bottom);
   z-index: 3;
   box-shadow: var(--shadow-heavy);
   list-style: none;
-  padding: var(--home-hero-info-padding-block) var(--home-hero-info-padding-inline);
-  border-radius: var(--home-hero-info-radius);
+  padding: var(--hero-info-pad-block) var(--hero-info-pad-inline);
+  border-radius: var(--hero-info-radius);
   font-size: var(--text-xs);
   line-height: var(--line-height-relaxed);
   text-transform: uppercase;
@@ -105,8 +105,8 @@ main {
 .hero-athlete {
   position: relative;
   z-index: 2;
-  width: var(--home-hero-athlete-width);
-  height: var(--home-hero-athlete-height);
+  width: var(--hero-athlete-width);
+  height: var(--hero-athlete-height);
   margin-left: auto;
   border-radius: var(--radius-2xl);
   overflow: hidden;
@@ -127,10 +127,10 @@ main {
   width: var(--size-full);
   height: var(--size-full);
   object-fit: cover;
-  object-position: var(--home-hero-athlete-position-x) center;
+  object-position: var(--hero-athlete-x) center;
   border-radius: calc(var(--radius-2xl) - var(--space-2));
   display: block;
-  filter: var(--home-hero-athlete-filter);
+  filter: var(--hero-athlete-filter);
 }
 
 /* ==========================================================================
@@ -139,7 +139,7 @@ main {
 
 .about-images {
   position: relative;
-  min-height: var(--home-about-images-min-height);
+  min-height: var(--about-min-height);
 }
 
 .about-img {
@@ -151,17 +151,17 @@ main {
 
 .about-img--back {
   inset: var(--space-0) auto auto var(--space-0);
-  width: var(--home-about-back-width);
-  height: var(--home-about-back-height);
+  width: var(--about-back-width);
+  height: var(--about-back-height);
   object-position: center;
 }
 
 .about-img--front {
   right: var(--space-0);
-  bottom: var(--home-about-front-bottom);
-  width: var(--home-about-front-width);
-  height: var(--home-about-front-height);
-  border: var(--home-about-front-border-width) solid var(--color-white-warm-trans-98);
+  bottom: var(--about-front-bottom);
+  width: var(--about-front-width);
+  height: var(--about-front-height);
+  border: var(--about-front-border) solid var(--color-white-warm-trans-98);
   object-position: center top;
 }
 
@@ -185,7 +185,7 @@ main {
 }
 
 .about-body {
-  max-width: var(--home-about-body-max-width);
+  max-width: var(--about-body-max-width);
 }
 
 /* ==========================================================================
@@ -200,8 +200,8 @@ main {
 
 .plans {
   display: grid;
-  grid-template-columns: minmax(var(--space-0), var(--grid-fluid-track)) minmax(var(--home-plans-middle-min), var(--home-plans-middle-max)) minmax(var(--space-0), var(--grid-fluid-track));
-  min-height: var(--home-plans-min-height);
+  grid-template-columns: minmax(var(--space-0), var(--grid-fluid-track)) minmax(var(--plans-mid-min), var(--plans-mid-max)) minmax(var(--space-0), var(--grid-fluid-track));
+  min-height: var(--plans-min-height);
 }
 
 .plans>.section-title {
@@ -231,7 +231,7 @@ main {
 
 .classes-row {
   display: grid;
-  grid-template-columns: minmax(var(--space-0), var(--home-classes-copy-track)) minmax(var(--space-0), var(--home-classes-media-track));
+  grid-template-columns: minmax(var(--space-0), var(--classes-copy-track)) minmax(var(--space-0), var(--classes-media-track));
   gap: var(--space-20);
   align-items: center;
   padding-block: var(--space-14);
@@ -242,7 +242,7 @@ main {
 }
 
 .classes-row--reverse {
-  grid-template-columns: minmax(var(--space-0), var(--home-classes-media-track)) minmax(var(--space-0), var(--home-classes-copy-track));
+  grid-template-columns: minmax(var(--space-0), var(--classes-media-track)) minmax(var(--space-0), var(--classes-copy-track));
 }
 
 .classes-body {
@@ -275,19 +275,19 @@ main {
   .hero-title           { font-size: var(--text-display-lg); max-width: none; }
   .about-title          { font-size: var(--text-display-md); }
   .classes-heading      { font-size: var(--text-display-sm); }
-  .card-plan-price strong { font-size: var(--home-plan-price-tablet-text); }
+  .card-plan-price strong { font-size: var(--text-plan-price-tablet); }
 
-  .stats .stats-value { font-size: var(--home-stats-tablet-text); }
+  .stats .stats-value { font-size: var(--text-stats-tablet); }
 
-  .hero-visuals  { min-height: var(--home-hero-visual-tablet-min-height); }
-  .about-images  { min-height: var(--home-about-images-tablet-min-height); }
+  .hero-visuals  { min-height: var(--hero-visual-tablet-height); }
+  .about-images  { min-height: var(--about-tablet-min-height); }
   .hero-athlete  { margin-inline: auto; }
 }
 
 /* ── Mobile (≤720px) ───────────────────────────────────────── */
 @media (max-width: 720px) {
   .hero {
-    padding-top: calc(var(--nav-height) + var(--home-hero-mobile-top-padding-extra));
+    padding-top: calc(var(--nav-height) + var(--hero-mobile-top-pad));
     padding-bottom: var(--space-16);
     gap: var(--space-8);
   }
@@ -296,26 +296,26 @@ main {
   .about-title          { font-size: var(--text-display-sm); }
   .classes-heading      { font-size: var(--text-2xl); }
   .card-plan-price strong { font-size: var(--text-display-sm); }
-  .stats .stats-value   { font-size: var(--home-stats-mobile-text); }
+  .stats .stats-value   { font-size: var(--text-stats-mobile); }
 
   .hero-visuals::before { inset: var(--space-0); }
 
   .hero-athlete {
     width: var(--size-full);
-    height: var(--home-hero-athlete-mobile-height);
-    padding: var(--home-hero-athlete-mobile-padding);
+    height: var(--hero-athlete-mobile-height);
+    padding: var(--hero-athlete-mobile-pad);
   }
 
-  .about-images { min-height: var(--home-about-images-mobile-min-height); }
+  .about-images { min-height: var(--about-mobile-min-height); }
 
   .about-img--back {
-    width: var(--home-about-back-mobile-width);
-    height: var(--home-about-back-mobile-height);
+    width: var(--about-back-mobile-width);
+    height: var(--about-back-mobile-height);
   }
 
   .about-img--front {
-    width: var(--home-about-front-mobile-width);
-    height: var(--home-about-front-mobile-height);
+    width: var(--about-front-mobile-width);
+    height: var(--about-front-mobile-height);
     bottom: var(--space-4);
   }
 

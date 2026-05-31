@@ -13,7 +13,7 @@
   .booking-filter--search { grid-column: 1 / -1; }
 
   .schedule-shell { overflow-x: auto; }
-  .schedule-table { min-width: var(--booking-schedule-table-min-width); }
+  .schedule-table { min-width: var(--booking-table-min-width); }
 
   .selection-strip { grid-template-columns: var(--grid-fluid-track); }
 

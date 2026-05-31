@@ -85,13 +85,13 @@
 .class-card {
   align-self: start;
   min-height: var(--class-card-min-height);
-  height: calc(var(--size-full) - var(--class-card-height-offset));
-  margin-top: var(--class-card-height-offset);
-  padding: var(--space-3) var(--space-3) var(--space-3) var(--class-card-leading-pad);
+  height: calc(var(--size-full) - var(--class-card-offset));
+  margin-top: var(--class-card-offset);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--class-card-pad);
   border-radius: var(--radius-lg);
   background: var(--color-white-trans-92);
   border: var(--border-thin);
-  box-shadow: var(--class-card-shadow);
+  box-shadow: var(--shadow-class-card);
   position: relative;
   cursor: pointer;
   display: flex;
@@ -102,29 +102,29 @@
 .class-card::before {
   content: "";
   position: absolute;
-  left: var(--class-card-rail-x);
-  top: var(--class-card-height-offset);
-  bottom: var(--class-card-height-offset);
-  width: var(--class-card-rail-width);
+  left: var(--class-rail-x);
+  top: var(--class-card-offset);
+  bottom: var(--class-card-offset);
+  width: var(--class-rail-width);
   border-radius: var(--radius-pill);
-  background: var(--class-card-rail-bg);
+  background: var(--class-rail-bg);
 }
 
-.class-card--strength::before { background: var(--class-card-rail-strength-bg); }
-.class-card--combat::before   { background: var(--class-card-rail-combat-bg); }
+.class-card--strength::before { background: var(--class-card-strength-bg); }
+.class-card--combat::before   { background: var(--class-card-combat-bg); }
 
 .class-card.is-live,
 .class-card--selected {
   background: var(--color-green-light);
-  border-color: var(--class-card-selected-border);
-  box-shadow: var(--class-card-selected-shadow);
+  border-color: var(--class-card-active-border);
+  box-shadow: var(--class-card-active-shadow);
 }
 
 .class-card.is-live::before,
 .class-card--selected::before { background: var(--color-green); }
 
 .class-card__time {
-  font-size: var(--class-card-time-text);
+  font-size: var(--text-class-time);
   font-weight: var(--font-weight-bold);
   letter-spacing: var(--letter-spacing-badge);
   text-transform: uppercase;
@@ -132,7 +132,7 @@
 }
 
 .class-card strong {
-  font-size: var(--class-card-title-text);
+  font-size: var(--text-class-title);
   line-height: var(--line-height-heading);
   color: var(--color-dark);
 }

@@ -5,7 +5,7 @@
 
 .user-profile-hero {
   display: grid;
-  grid-template-columns: var(--profile-hero-avatar-size) minmax(0, 1fr) var(--profile-hero-aside-width);
+  grid-template-columns: var(--avatar-profile-size) minmax(0, 1fr) var(--profile-aside-width);
   grid-template-areas:
     "avatar title edit"
     "avatar handle stats"
@@ -13,7 +13,7 @@
   align-items: start;
   column-gap: var(--space-12);
   row-gap: var(--space-3);
-  max-width: var(--profile-hero-max-width);
+  max-width: var(--profile-max-width);
   padding-block: var(--space-10) var(--space-16);
   text-align: left;
 }
@@ -27,8 +27,8 @@
 }
 
 .user-profile-avatar {
-  width: var(--profile-hero-avatar-size);
-  height: var(--profile-hero-avatar-size);
+  width: var(--avatar-profile-size);
+  height: var(--avatar-profile-size);
   margin: var(--space-0);
   overflow: hidden;
   border: var(--border-thick);
@@ -45,7 +45,7 @@
 
 .user-profile-hero .display-title {
   grid-area: title;
-  max-width: var(--profile-title-max-width);
+  max-width: var(--profile-title-width);
   margin: var(--space-6) var(--space-0) var(--space-0);
   font-size: var(--text-display-lg);
   line-height: var(--line-height-display-lg);
@@ -62,12 +62,12 @@
 
 .user-profile-bio {
   grid-area: bio;
-  max-width: var(--profile-bio-max-width);
+  max-width: var(--profile-bio-width);
   margin-top: var(--space-1);
   color: var(--color-text-muted);
   font-size: var(--text-sm);
-  line-height: var(--profile-bio-line-height);
-  opacity: var(--profile-bio-opacity);
+  line-height: var(--line-height-bio);
+  opacity: var(--opacity-bio);
 }
 
 .user-profile-actions {
@@ -227,7 +227,7 @@
 @media (max-width: 900px) {
   .user-profile-hero {
     display: block;
-    max-width: var(--profile-hero-tablet-max-width);
+    max-width: var(--profile-tablet-max-width);
     text-align: center;
   }
 
@@ -236,8 +236,8 @@
   }
 
   .user-profile-avatar {
-    width: var(--profile-hero-avatar-tablet-size);
-    height: var(--profile-hero-avatar-tablet-size);
+    width: var(--avatar-profile-tablet);
+    height: var(--avatar-profile-tablet);
     margin-inline: auto;
   }
 
@@ -304,8 +304,8 @@
   }
 
   .user-profile-avatar {
-    width: var(--profile-hero-avatar-mobile-size);
-    height: var(--profile-hero-avatar-mobile-size);
+    width: var(--avatar-profile-mobile);
+    height: var(--avatar-profile-mobile);
   }
 
   .user-profile-stats,

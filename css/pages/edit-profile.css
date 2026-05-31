@@ -77,7 +77,7 @@
   margin-top: var(--space-1);
 }
 
-.profile-hero__sep { opacity: var(--profile-separator-opacity); }
+.profile-hero__sep { opacity: var(--opacity-separator); }
 
 .profile-hero__plan {
   color: var(--color-green);
