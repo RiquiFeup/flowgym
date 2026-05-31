@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 function drawBookingHero(array $stats): void
 { ?>
-    <section class="container pt-nav--tight">
+    <section class="container pt-nav--tight" id="booking-hero">
         <header class="page-hero__panel">
             <hgroup>
                 <p class="eyebrow">Booking</p>
@@ -171,8 +171,9 @@ function drawSelectedClassCoach(ClassSession $s): void
         <p class="eyebrow coach-eyebrow">Coach</p>
         <div class="coach-panel">
             <?php
-            $photo = $s->trainer_photo !== null
-                ? '../assets/' . $s->trainer_photo
+            $trainerPhotoFile = $s->trainer_photo;
+            $photo = ($trainerPhotoFile !== null && file_exists(__DIR__ . '/../assets/' . $trainerPhotoFile))
+                ? '../assets/' . $trainerPhotoFile
                 : '../assets/profile-avatar.png';
             ?>
             <img src="<?= e($photo) ?>"
@@ -211,8 +212,9 @@ function drawSelectedClassReviews(array $classReviews): void
                 <?php foreach ($classReviews as $review): ?>
                     <li class="review-item">
                         <?php
-                        $rPhoto = $review['reviewer_photo'] !== null
-                            ? '../assets/' . $review['reviewer_photo']
+                        $rPhotoFile = $review['reviewer_photo'];
+                        $rPhoto = ($rPhotoFile !== null && file_exists(__DIR__ . '/../assets/' . $rPhotoFile))
+                            ? '../assets/' . $rPhotoFile
                             : '../assets/profile-avatar.png';
                         ?>
                         <img src="<?= e($rPhoto) ?>" alt="<?= e($review['reviewer_name']) ?>" class="review-item__avatar">

@@ -8,7 +8,7 @@ function drawAccountForm(?array $editing, array $plans, Session $session): void
     $role = $isEdit ? (string)$editing['role'] : 'member';
     $editingSelf = $isEdit && (int)$editing['id'] === $session->getUserId();
 ?>
-    <section class="mgmt-form-section">
+    <section class="mgmt-form-section" id="account-form-section">
         <div class="card mgmt-form-card">
             <header class="account-card-heading">
                 <div>

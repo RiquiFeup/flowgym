@@ -15,7 +15,6 @@ $fail = static function (Session $session, string $message): void {
     if (isAjaxRequest()) {
         AjaxResponse::send(false, $message, array(array('type' => 'error', 'text' => $message)));
     }
-
     $session->addMessage('error', $message);
     handleAjaxRedirect($session);
     header('Location: ../pages/classes-management.php');
@@ -26,14 +25,14 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !$session->validateCsrf($_POST['csr
     $fail($session, 'Invalid request.');
 }
 
-$id = isset($_POST['id']) ? (int)$_POST['id'] : null;
+$id            = isset($_POST['id']) ? (int)$_POST['id'] : null;
 $class_type_id = (int)($_POST['class_type_id'] ?? 0);
-$trainer_id = (int)($_POST['trainer_id'] ?? 0);
-$room_id = (int)($_POST['room_id'] ?? 0);
-$start_time = trim($_POST['start_time'] ?? '');
-$end_time = trim($_POST['end_time'] ?? '');
-$capacity = (int)($_POST['capacity'] ?? 0);
-$status = trim($_POST['status'] ?? 'scheduled');
+$trainer_id    = (int)($_POST['trainer_id'] ?? 0);
+$room_id       = (int)($_POST['room_id'] ?? 0);
+$start_time    = trim($_POST['start_time'] ?? '');
+$end_time      = trim($_POST['end_time'] ?? '');
+$capacity      = (int)($_POST['capacity'] ?? 0);
+$status        = trim($_POST['status'] ?? 'scheduled');
 
 if ($class_type_id <= 0 || $trainer_id <= 0 || $room_id <= 0 || $start_time === '' || $end_time === '' || $capacity <= 0) {
     $fail($session, 'Invalid input data.');
@@ -53,14 +52,14 @@ try {
     }
 
     $startTs = strtotime($start_time);
-    $endTs = strtotime($end_time);
+    $endTs   = strtotime($end_time);
     $actualDuration = (int)(($endTs - $startTs) / 60);
     if ($actualDuration !== (int)$expectedDuration) {
         $fail($session, 'Session duration must match the class duration of ' . (int)$expectedDuration . ' minutes.');
     }
 
     $startHour = (int)date('H', $startTs) * 60 + (int)date('i', $startTs);
-    $endHour = (int)date('H', $endTs) * 60 + (int)date('i', $endTs);
+    $endHour   = (int)date('H', $endTs)   * 60 + (int)date('i', $endTs);
     if (date('Y-m-d', $startTs) !== date('Y-m-d', $endTs) || $startHour < 7 * 60 || $endHour > 22 * 60) {
         $fail($session, 'Sessions must be scheduled inside gym hours: 07:00 to 22:00.');
     }
@@ -70,15 +69,16 @@ try {
         if ($status === 'scheduled') {
             Enrollment::promoteWaitlist($db, $id);
         }
-        $session->addMessage('success', 'Class session updated successfully.');
+        $msg = 'Class session updated successfully.';
     } else {
         ClassSession::insertClassSession($db, $class_type_id, $trainer_id, $room_id, $start_time, $end_time, $capacity, $status);
-        $session->addMessage('success', 'New class session scheduled.');
+        $msg = 'New class session scheduled.';
     }
+    $session->addMessage('success', $msg);
+    if (isAjaxRequest()) AjaxResponse::send(true, $msg);
 } catch (PDOException $e) {
     $fail($session, 'Database error: ' . $e->getMessage());
 }
 
-handleAjaxRedirect($session);
-    header('Location: ../pages/classes-management.php');
+header('Location: ../pages/classes-management.php');
 exit;

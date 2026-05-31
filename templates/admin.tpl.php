@@ -86,8 +86,9 @@ function drawAdminSidebar(Session $session, string $section = ''): void
 
             <footer class="admin-sidebar__footer">
                 <?php
-                $photo = $session->getPhoto() !== null
-                    ? '../assets/' . $session->getPhoto()
+                $photoFile = $session->getPhoto();
+                $photo = ($photoFile !== null && file_exists(__DIR__ . '/../assets/' . $photoFile))
+                    ? '../assets/' . $photoFile
                     : '../assets/profile-avatar.png';
                 ?>
                 <a href="../pages/edit-profile.php" class="admin-sidebar__user">
