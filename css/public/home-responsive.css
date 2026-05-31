@@ -1,0 +1,79 @@
+@media (max-width: 1080px) {
+  .hero,
+  .about,
+  .classes-row,
+  .classes-row--reverse {
+    grid-template-columns: var(--grid-fluid);
+  }
+
+  .hero          { gap: var(--space-12); }
+  .about         { gap: var(--space-14); }
+  .classes-row,
+  .classes-row--reverse { gap: var(--space-12); }
+
+  .plans { grid-template-columns: var(--grid-fluid); }
+
+  .plan-img {
+    display: none;
+  }
+
+  .hero-title           { font-size: var(--text-display-lg); max-width: none; }
+  .about-title          { font-size: var(--text-display-md); }
+  .classes-heading      { font-size: var(--text-display-sm); }
+  .card-plan-price strong { font-size: var(--text-plan-price-tablet); }
+
+  .stats .stats-value { font-size: var(--text-stats-tablet); }
+
+  .hero-visuals  { min-height: var(--hero-visual-tablet); }
+  .about-images  { min-height: var(--about-tablet-min); }
+  .hero-athlete  { margin-inline: auto; }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding-top: calc(var(--nav-height) + var(--hero-mobile-top-pad));
+    padding-bottom: var(--space-16);
+    gap: var(--space-8);
+  }
+
+  .hero-title           { font-size: var(--text-display-md); max-width: none; }
+  .about-title          { font-size: var(--text-display-sm); }
+  .classes-heading      { font-size: var(--text-2xl); }
+  .card-plan-price strong { font-size: var(--text-display-sm); }
+  .stats .stats-value   { font-size: var(--text-stats-mobile); }
+
+  .hero-visuals::before { inset: var(--space-0); }
+
+  .hero-athlete {
+    width: var(--size-full);
+    height: var(--hero-athlete-mobile-h);
+    padding: var(--hero-athlete-mobile-pad);
+  }
+
+  .about-images { min-height: var(--about-mobile-min); }
+
+  .about-img--back {
+    width: var(--about-back-mobile-w);
+    height: var(--about-back-mobile-h);
+  }
+
+  .about-img--front {
+    width: var(--about-front-mobile-w);
+    height: var(--about-front-mobile-h);
+    bottom: var(--space-4);
+  }
+
+  .classes-row {
+    padding-block: var(--space-10);
+    gap: var(--space-8);
+  }
+
+  .card-media { aspect-ratio: 1 / 1; }
+}
+
+@media (max-width: 480px) {
+  .hero-title  { font-size: var(--text-display-sm); max-width: none; }
+  .about-title { font-size: var(--text-2xl); }
+
+  .card-plan { padding: var(--space-8) var(--space-6); }
+}

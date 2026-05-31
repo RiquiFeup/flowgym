@@ -22,6 +22,9 @@ function drawHeader(Session $session, string $page = '', array $extraCss = array
         <?php if ($safePage !== '' && file_exists(__DIR__ . '/../../css/' . $safePage . '.css')) { ?>
             <link rel="stylesheet" href="../../css/<?= e($safePage) ?>.css">
         <?php } ?>
+        <?php if ($safePage !== '' && file_exists(__DIR__ . '/../../css/' . $safePage . '-responsive.css')) { ?>
+            <link rel="stylesheet" href="../../css/<?= e($safePage) ?>-responsive.css">
+        <?php } ?>
         <?php foreach ($safeExtraCss as $extra) {
             if (file_exists(__DIR__ . '/../../css/' . $extra . '.css')) { ?>
                 <link rel="stylesheet" href="../../css/<?= e($extra) ?>.css">

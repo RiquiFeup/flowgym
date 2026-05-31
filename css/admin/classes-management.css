@@ -1,0 +1,16 @@
+.classes-table {
+  min-width: 54rem;
+}
+
+.classes-table--sessions {
+  min-width: 64rem;
+}
+
+.classes-table--roster {
+  min-width: 44rem;
+}
+
+.classes-table td:first-child,
+.classes-table th:first-child {
+  text-align: left;
+}

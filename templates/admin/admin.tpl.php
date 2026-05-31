@@ -17,9 +17,15 @@ function drawAdminHead(string $section = '', string $pageTitle = 'Admin'): void
         <meta name="description" content="FlowGym Admin Panel">
         <title><?= e($pageTitle) ?> · FlowGym Admin</title>
         <link rel="stylesheet" href="../../css/style.css">
-        <link rel="stylesheet" href="../../css/admin.css">
+        <link rel="stylesheet" href="../../css/admin/admin.css">
+        <?php if (file_exists(__DIR__ . '/../../css/admin/admin-responsive.css')): ?>
+            <link rel="stylesheet" href="../../css/admin/admin-responsive.css">
+        <?php endif; ?>
         <?php if ($safeSection !== '' && file_exists(__DIR__ . '/../../css/admin/' . $safeSection . '.css')): ?>
             <link rel="stylesheet" href="../../css/admin/<?= e($safeSection) ?>.css">
+        <?php endif; ?>
+        <?php if ($safeSection !== '' && file_exists(__DIR__ . '/../../css/admin/' . $safeSection . '-responsive.css')): ?>
+            <link rel="stylesheet" href="../../css/admin/<?= e($safeSection) ?>-responsive.css">
         <?php endif; ?>
         <?php if ($safeSection !== '' && file_exists(__DIR__ . '/../../js/admin/' . $safeSection . '.js')): ?>
             <script type="module" src="../../js/admin/<?= e($safeSection) ?>.js?v=<?= e(filemtime(__DIR__ . '/../../js/admin/' . $safeSection . '.js')) ?>"></script>

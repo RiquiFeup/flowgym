@@ -73,7 +73,7 @@ function drawClassTypeTable(array $types, string $csrf): void
     <section class="mgmt-table-section">
         <h2 class="section-title">Class Catalog</h2>
         <div class="card card--flush">
-            <table class="table mgmt-table">
+            <table class="table mgmt-table classes-table">
                 <thead>
                     <tr>
                         <th scope="col">Name</th>
@@ -213,7 +213,7 @@ function drawClassSessionTable(array $sessions, string $csrf, int $selectedClass
     <section class="mgmt-table-section">
         <h2 class="section-title">Scheduled Sessions</h2>
         <div class="card card--flush">
-            <table class="table mgmt-table">
+            <table class="table mgmt-table classes-table classes-table--sessions">
                 <thead>
                     <tr>
                         <th scope="col">Class</th>
@@ -267,7 +267,7 @@ function drawAdminClassRoster(int $selectedClassId, array $roster): void
     <section class="mgmt-table-section" id="selected-class-roster">
         <h2 class="section-title">Class Roster</h2>
         <div class="card card--flush">
-            <table class="table mgmt-table">
+            <table class="table mgmt-table classes-table classes-table--roster">
                 <thead>
                     <tr>
                         <th scope="col">Member</th>

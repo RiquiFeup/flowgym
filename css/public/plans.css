@@ -112,13 +112,3 @@
   color: var(--color-on-primary);
   border-color: var(--color-white-trans-8);
 }
-
-@media (max-width: 860px) {
-  .plans-cards-grid { grid-template-columns: 1fr; }
-  .faq-grid { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 480px) {
-  .plans-compare-wrap { overflow-x: auto; }
-  .plans-compare-table { min-width: var(--compare-min-width); }
-}

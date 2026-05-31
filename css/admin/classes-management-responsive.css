@@ -1,0 +1,9 @@
+@media (max-width: 720px) {
+  .classes-table {
+    min-width: 42rem;
+  }
+
+  .classes-table--sessions {
+    min-width: 56rem;
+  }
+}

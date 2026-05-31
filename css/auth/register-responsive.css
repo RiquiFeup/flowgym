@@ -1,0 +1,5 @@
+@media (max-width: 640px) {
+  .auth-form__actions .btn {
+    width: var(--size-full);
+  }
+}
