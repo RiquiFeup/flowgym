@@ -22,7 +22,7 @@
 }
 
 .trainer-card__figure {
-  height: var(--trainer-card-figure-height);
+  height: var(--trainer-figure-height);
   border-radius: var(--radius-md);
 }
 

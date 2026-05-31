@@ -13,9 +13,9 @@
   .booking-filter--search { grid-column: 1 / -1; }
 
   .schedule-shell { overflow-x: auto; }
-  .schedule-table { min-width: var(--booking-schedule-table-min-width); }
+  .schedule-table { min-width: var(--booking-table-min); }
 
-  .selection-strip { grid-template-columns: var(--grid-fluid-track); }
+  .selection-strip { grid-template-columns: var(--grid-fluid); }
 
   .selection-strip__meta,
   .selection-strip__coach {
@@ -34,10 +34,10 @@
   .page-hero__stats {
     flex-direction: column;
     align-items: stretch;
-    width: var(--width-full);
+    width: var(--size-full);
   }
 
-  .filters-bar { grid-template-columns: var(--grid-fluid-track); }
+  .filters-bar { grid-template-columns: var(--grid-fluid); }
 
   .week-nav { flex-wrap: wrap; justify-content: center; }
 
@@ -49,7 +49,7 @@
   .selection-strip__meta,
   .selection-strip__coach { padding: var(--space-6); }
 
-  .coach-panel { grid-template-columns: var(--grid-fluid-track); }
+  .coach-panel { grid-template-columns: var(--grid-fluid); }
 }
 
 /* ── Small phone ──────────────────────────────────── */
@@ -61,7 +61,7 @@
   }
 
   .selection-strip__meta {
-    grid-template-columns: var(--grid-fluid-track);
+    grid-template-columns: var(--grid-fluid);
   }
 
   .filters-bar {

@@ -1,5 +1,5 @@
 .profile-page {
-  min-height: var(--viewport-height-full);
+  min-height: var(--vh);
 }
 
 .profile-page .grid-sidebar {
@@ -63,7 +63,7 @@
 
 .profile-hero__name {
   font-size: var(--text-4xl);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--fw-bold);
 }
 
 .profile-hero__meta {
@@ -76,11 +76,11 @@
   margin-top: var(--space-1);
 }
 
-.profile-hero__sep { opacity: var(--profile-separator-opacity); }
+.profile-hero__sep { opacity: var(--opacity-separator); }
 
 .profile-hero__plan {
   color: var(--color-green);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--fw-semibold);
 }
 
 .profile-stats {
@@ -130,8 +130,8 @@
 
 .avatar-editor {
   position: relative;
-  width: var(--avatar-lg-size);
-  height: var(--avatar-lg-size);
+  width: var(--avatar-lg);
+  height: var(--avatar-lg);
   display: inline-flex;
   flex-shrink: var(--flex-fixed);
   border-radius: var(--radius-lg);
@@ -140,13 +140,13 @@
 }
 
 .avatar-editor__img {
-  width: var(--width-full);
+  width: var(--size-full);
   height: var(--size-full);
   object-fit: cover;
   transition: opacity var(--transition-base);
 }
 
-.avatar-editor:hover .avatar-editor__img { opacity: var(--avatar-hover-opacity); }
+.avatar-editor:hover .avatar-editor__img { opacity: var(--avatar-opacity); }
 
 .avatar-editor__change {
   position: absolute;
@@ -156,7 +156,7 @@
   justify-content: center;
   color: var(--color-on-primary);
   opacity: var(--opacity-hidden);
-  background: var(--avatar-editor-overlay-bg);
+  background: var(--avatar-overlay);
   cursor: pointer;
   transition: opacity var(--transition-base);
 }
@@ -181,7 +181,7 @@
   }
 
   .profile-stats {
-    width: var(--width-full);
+    width: var(--size-full);
   }
 
   .profile-sidebar {
@@ -242,8 +242,8 @@
   }
 
   .avatar-editor {
-    width: var(--avatar-md-size);
-    height: var(--avatar-md-size);
+    width: var(--avatar-md);
+    height: var(--avatar-md);
   }
 
   .profile-stats {

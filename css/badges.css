@@ -4,10 +4,10 @@
 .badge--member,
 .badge--trainer,
 .badge--admin {
-  padding: var(--badge-role-padding-block) var(--badge-role-padding-inline);
+  padding: var(--badge-padding-block) var(--badge-padding-inline);
   font-size: var(--text-xs);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: var(--letter-spacing-badge);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-badge);
   text-transform: uppercase;
 }
 
@@ -52,7 +52,7 @@
   color: var(--color-green-dark);
   border: var(--border-width-sm) solid var(--color-green-trans-16);
   font-size: var(--text-xs);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--fw-semibold);
 }
 .badge--tag.badge--dark {
   background: var(--color-white-trans-8);
@@ -77,7 +77,7 @@
 .badge--status-waitlist {
   padding: var(--space-1) var(--space-3);
   font-size: var(--text-xs);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--fw-semibold);
   white-space: nowrap;
 }
 
