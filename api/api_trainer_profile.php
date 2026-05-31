@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 require_once(__DIR__ . '/../utils/session.php');
 require_once(__DIR__ . '/../utils/ajax.php');
-require_once(__DIR__ . '/../database/connection.db.php');
-require_once(__DIR__ . '/../database/trainer.class.php');
-require_once(__DIR__ . '/../database/classsession.class.php');
-require_once(__DIR__ . '/../database/personaltraining.class.php');
+require_once(__DIR__ . '/../database/core/connection.db.php');
+require_once(__DIR__ . '/../database/models/trainer.class.php');
+require_once(__DIR__ . '/../database/models/classsession.class.php');
+require_once(__DIR__ . '/../database/models/personaltraining.class.php');
 
 $session = new Session();
 $message = static fn(string $type, string $text): array => array('type' => $type, 'text' => $text);

@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 require_once(__DIR__ . '/../utils/ajax.php');
-require_once(__DIR__ . '/../database/connection.db.php');
-require_once(__DIR__ . '/../database/trainer.class.php');
+require_once(__DIR__ . '/../database/core/connection.db.php');
+require_once(__DIR__ . '/../database/models/trainer.class.php');
 
 $db = getDatabaseConnection();
 
