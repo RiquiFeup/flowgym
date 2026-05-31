@@ -59,11 +59,13 @@ foreach ($quantities as $roomId => $qty) {
     Equipment::upsertRoomQuantity($db, (int)$roomId, $savedId, (int)$qty);
 }
 
+$msg     = $photoError ?? ($id > 0 ? 'Equipment updated.' : 'Equipment added.');
+$msgType = $photoError !== null ? 'error' : 'success';
+$session->addMessage($msgType, $msg);
+
 if (isAjaxRequest()) {
-    $msg = $id > 0 ? 'Equipment updated.' : 'Equipment added.';
     AjaxResponse::send(true, $msg);
 }
 
-$session->addMessage('success', $id > 0 ? 'Equipment updated.' : 'Equipment added.');
 header('Location: ../pages/equipment-management.php');
 exit;

@@ -12,7 +12,7 @@ function drawEquipmentForm(?Equipment $editing, array $rooms, array $assignments
         $assignMap[(int)$row['id']] = (int)$row['quantity'];
     }
 ?>
-    <section class="mgmt-form-section">
+    <section class="mgmt-form-section" id="equipment-form-section">
         <div class="card mgmt-form-card">
             <h2 class="card__title"><?= e($title) ?></h2>
             <form action="<?= e($action) ?>"

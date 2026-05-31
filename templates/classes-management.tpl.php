@@ -8,7 +8,7 @@ function drawClassTypeForm(?ClassType $editing, string $csrf): void
     $action = '../actions/action_save_class_type.php';
     $title  = $isEdit ? 'Edit Class Catalog' : 'Add Class to Catalog';
 ?>
-    <section class="mgmt-form-section">
+    <section class="mgmt-form-section" id="class-type-form-section">
         <div class="card mgmt-form-card">
             <h2 class="card__title"><?= e($title) ?></h2>
             <form action="<?= e($action) ?>" method="post" class="mgmt-form">
@@ -117,7 +117,7 @@ function drawClassSessionForm(?ClassSession $editing, array $types, array $train
     $action = '../actions/action_save_class_session.php';
     $title  = $isEdit ? 'Edit Scheduled Session' : 'Schedule a Session';
 ?>
-    <section class="mgmt-form-section mt-12">
+    <section class="mgmt-form-section mt-12" id="session-form-section">
         <div class="card mgmt-form-card">
             <h2 class="card__title"><?= e($title) ?></h2>
             <form action="<?= e($action) ?>" method="post" class="mgmt-form">
