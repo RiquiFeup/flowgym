@@ -1,0 +1,73 @@
+@media (max-width: 960px) {
+  .trainer-profile-hero {
+    grid-template-columns: 14rem 1fr;
+  }
+
+  .trainer-profile-stats {
+    grid-column: 1 / -1;
+    max-width: 26rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .trainer-profile-hero,
+  .trainer-profile-grid,
+  .trainer-owner-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .trainer-profile-photo {
+    width: var(--size-full);
+  }
+
+  .trainer-profile-stats {
+    width: var(--size-full);
+  }
+
+  .trainer-profile-actions {
+    flex-wrap: wrap;
+  }
+
+  .trainer-slot-list li,
+  .trainer-booking-list li {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .trainer-slot-form {
+    width: var(--size-full);
+  }
+
+  .trainer-inline-actions {
+    width: var(--size-full);
+  }
+}
+
+@media (max-width: 520px) {
+  .trainer-profile-card,
+  .trainer-owner-card {
+    padding: var(--space-6);
+  }
+
+  .trainer-slot-form {
+    grid-template-columns: 1fr;
+    max-width: none;
+  }
+
+  .trainer-slot-form .btn,
+  .trainer-inline-actions .btn,
+  .trainer-inline-actions form {
+    width: var(--size-full);
+  }
+
+  .trainer-members-cell {
+    white-space: normal;
+  }
+
+  .trainer-members-cell .btn {
+    display: block;
+    margin-top: var(--space-2);
+    margin-left: 0;
+  }
+}

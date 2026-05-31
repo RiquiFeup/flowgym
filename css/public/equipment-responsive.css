@@ -1,0 +1,32 @@
+@media (max-width: 1100px) {
+  .equipment-layout {
+    grid-template-columns: var(--equipment-col-tablet) var(--grid-fluid);
+  }
+}
+
+@media (max-width: 860px) {
+  .equipment-layout {
+    grid-template-columns: var(--grid-fluid);
+  }
+
+  .equipment-map {
+    position: static;
+    max-width: var(--equipment-map-max);
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .equipment-layout {
+    padding-block: var(--space-10);
+    gap: var(--space-6);
+  }
+
+  .equipment-item__head {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .equipment-item__rooms {
+    padding: var(--space-3) var(--space-4);
+  }
+}
