@@ -49,3 +49,33 @@ function handleAjaxRedirect(Session $session): void
         AjaxResponse::send(true, '', $session->getMessages());
     }
 }
+
+function requireValidPostRequest(Session $session, string $errorRedirectUrl): void
+{
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !$session->validateCsrf($_POST['csrf_token'] ?? '')) {
+        $session->addMessage('error', 'Invalid request.');
+        if (isAjaxRequest()) {
+            AjaxResponse::error(403, 'Invalid request.');
+        }
+        header('Location: ' . $errorRedirectUrl);
+        exit;
+    }
+}
+
+function finishAction(Session $session, string $redirectUrl, array $refreshSelectors = array()): void
+{
+    if (isAjaxRequest()) {
+        $hasError = false;
+        $messages = $session->getMessages();
+        foreach ($messages as $msg) {
+            if ($msg['type'] === 'error') {
+                $hasError = true;
+                break;
+            }
+        }
+        AjaxResponse::send(!$hasError, '', $messages, $redirectUrl, $refreshSelectors);
+    } else {
+        header('Location: ' . $redirectUrl);
+        exit;
+    }
+}

@@ -9,8 +9,8 @@ if ($session->getRole() !== 'admin') {
     AjaxResponse::error(403, 'Forbidden');
 }
 
-require_once(__DIR__ . '/../database/connection.db.php');
-require_once(__DIR__ . '/../database/contactmessage.class.php');
+require_once(__DIR__ . '/../database/core/connection.db.php');
+require_once(__DIR__ . '/../database/models/contactmessage.class.php');
 
 $db = getDatabaseConnection();
 $messages = ContactMessage::getAll($db);
