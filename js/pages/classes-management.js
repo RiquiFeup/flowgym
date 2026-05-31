@@ -38,7 +38,6 @@ document.addEventListener('DOMContentLoaded', () => {
   deleteForms.forEach(form => {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-
       const formData = new FormData(form);
       const data = Object.fromEntries(formData.entries());
 
