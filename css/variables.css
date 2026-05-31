@@ -33,16 +33,16 @@
   --color-gray-800: #1f2937;
   --color-gray-900: #111827;
 
-  --color-equipment-flexibility:      #2e8b8b;
-  --color-equipment-flexibility-text: #1a5252;
-  --color-equipment-cardio-bg: color-mix(in srgb, var(--color-gold-accent) 14%, transparent);
-  --color-equipment-cardio-text: color-mix(in srgb, var(--color-gold-accent) 85%, var(--color-dark));
-  --color-equipment-cardio-border: color-mix(in srgb, var(--color-gold-accent) 28%, transparent);
-  --color-equipment-flexibility-bg: color-mix(in srgb, var(--color-equipment-flexibility) 12%, transparent);
-  --color-equipment-flexibility-border: color-mix(in srgb, var(--color-equipment-flexibility) 22%, transparent);
-  --color-equipment-reserved-bg: color-mix(in srgb, var(--color-gold-accent) 10%, transparent);
-  --color-equipment-reserved-text: color-mix(in srgb, var(--color-gold-accent) 80%, var(--color-dark));
-  --color-equipment-reserved-border: color-mix(in srgb, var(--color-gold-accent) 22%, transparent);
+  --equip-flex:      #2e8b8b;
+  --equip-flex-text: #1a5252;
+  --equip-cardio-bg: color-mix(in srgb, var(--color-gold-accent) 14%, transparent);
+  --equip-cardio-text: color-mix(in srgb, var(--color-gold-accent) 85%, var(--color-dark));
+  --equip-cardio-border: color-mix(in srgb, var(--color-gold-accent) 28%, transparent);
+  --equip-flex-bg: color-mix(in srgb, var(--equip-flex) 12%, transparent);
+  --equip-flex-border: color-mix(in srgb, var(--equip-flex) 22%, transparent);
+  --equip-reserved-bg: color-mix(in srgb, var(--color-gold-accent) 10%, transparent);
+  --equip-reserved-text: color-mix(in srgb, var(--color-gold-accent) 80%, var(--color-dark));
+  --equip-reserved-border: color-mix(in srgb, var(--color-gold-accent) 22%, transparent);
 
   --gradient-footer:       linear-gradient(180deg, #101814, #09100d 72%);
   --gradient-plan-dark:    linear-gradient(180deg, #16211b 0%, #0d1511 100%);
@@ -140,57 +140,57 @@
   --shadow-glass: 0 14px 40px color-mix(in srgb, #08120e 10%, transparent);
   --shadow-heavy: 0 20px 40px color-mix(in srgb, #0a0a0a 24%, transparent);
 
-  --font-weight-regular:  400;
-  --font-weight-light:    300;
-  --font-weight-medium:   500;
-  --font-weight-semibold: 600;
-  --font-weight-bold:     700;
-  --font-weight-extrabold: 800;
+  --fw-regular:  400;
+  --fw-light:    300;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+  --fw-extrabold: 800;
 
-  --letter-spacing-none: 0;
-  --letter-spacing-sm: 0.01em;
-  --letter-spacing-tight: -0.01em;
-  --letter-spacing-form-legend: 0.06em;
-  --letter-spacing-badge: 0.12em;
-  --letter-spacing-label-wide: 0.14em;
-  --letter-spacing-logo: -0.02em;
-  --letter-spacing-display-sm: -0.03em;
-  --letter-spacing-display-md: -0.04em;
-  --letter-spacing-display-lg: -0.055em;
-  --letter-spacing-eyebrow: 0.16em;
-  --letter-spacing-stats-label: 0.18em;
-  --letter-spacing-plan-meta: 0.04em;
+  --tracking-none: 0;
+  --tracking-sm: 0.01em;
+  --tracking-tight: -0.01em;
+  --tracking-legend: 0.06em;
+  --tracking-badge: 0.12em;
+  --tracking-wide: 0.14em;
+  --tracking-logo: -0.02em;
+  --tracking-display-sm: -0.03em;
+  --tracking-display-md: -0.04em;
+  --tracking-display-lg: -0.055em;
+  --tracking-eyebrow: 0.16em;
+  --tracking-stats: 0.18em;
+  --tracking-meta: 0.04em;
 
   --rotation-open: 45deg;
 
-  --line-height-none:  1;
-  --line-height-tight: 1.2;
-  --line-height-base: 1.5;
-  --line-height-heading: 1.1;
-  --line-height-copy: 1.7;
-  --line-height-relaxed: 1.8;
-  --line-height-compact: 1.4;
-  --line-height-card-subtitle: 1.65;
-  --line-height-class-meta: 1.3;
-  --line-height-stat-value: 0.96;
-  --line-height-display-xl: 0.95;
-  --line-height-display-lg: 0.98;
-  --line-height-display-sm: 1.02;
-  --line-height-display-title: 0.92;
-  --line-height-lead: 1.75;
+  --leading-none:  1;
+  --leading-tight: 1.2;
+  --leading-base: 1.5;
+  --leading-heading: 1.1;
+  --leading-copy: 1.7;
+  --leading-relaxed: 1.8;
+  --leading-compact: 1.4;
+  --leading-subtitle: 1.65;
+  --leading-meta: 1.3;
+  --leading-stat: 0.96;
+  --leading-display-xl: 0.95;
+  --leading-display-lg: 0.98;
+  --leading-display-sm: 1.02;
+  --leading-display: 0.92;
+  --leading-lead: 1.75;
 
-  --display-title-min: 3rem;
-  --display-title-fluid: 7vw;
-  --display-title-max: 6.25rem;
+  --title-min: 3rem;
+  --title-fluid: 7vw;
+  --title-max: 6.25rem;
 
   --eyebrow-line-width: 2rem;
   --eyebrow-line-opacity: 0.35;
 
-  --lead-max-width: 38rem;
-  --grid-2-min-width: 300px;
-  --grid-sidebar-width: 380px;
-  --grid-fluid-track: 1fr;
-  --schedule-grid-min-width: 250px;
+  --lead-max: 38rem;
+  --grid-2-min: 300px;
+  --grid-sidebar: 380px;
+  --grid-fluid: 1fr;
+  --schedule-col-min: 250px;
 
   --motion-raise-sm: -2px;
   --motion-raise-xs: -1px;
@@ -203,8 +203,8 @@
   --opacity-visible: 1;
 
   --size-full: 100%;
-  --viewport-height-full: 100vh;
-  --viewport-height-small: 100svh;
+  --vh: 100vh;
+  --svh: 100svh;
   --flex-fill: 1;
   --flex-fixed: 0;
 
@@ -213,15 +213,15 @@
   --z-admin-sidebar: 100;
   --z-admin-topbar: 50;
 
-  --navbar-max-width: 78rem;
+  --nav-max: 78rem;
   --blur-glass: 12px;
 
-  --avatar-sm-size: 2.8rem;
-  --avatar-md-size: 96px;
-  --avatar-lg-size: 120px;
-  --avatar-lg-ring-width: 4px;
-  --avatar-hover-opacity: 0.7;
-  --avatar-editor-overlay-bg: color-mix(in srgb, var(--color-dark) 50%, transparent);
+  --avatar-sm: 2.8rem;
+  --avatar-md: 96px;
+  --avatar-lg: 120px;
+  --avatar-ring: 4px;
+  --avatar-opacity: 0.7;
+  --avatar-overlay: color-mix(in srgb, var(--color-dark) 50%, transparent);
 
   --toggle-gap: 5px;
   --toggle-size: 2.4rem;
@@ -239,7 +239,7 @@
   --toast-visible: 4s;
   --toast-ease: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --hero-panel-min-height: 14rem;
+  --hero-panel-min: 14rem;
   --gradient-hero-panel: linear-gradient(90deg, var(--color-surface) 0%, var(--color-surface-hover) 35%, var(--color-green-dark) 100%);
 
   --track-minor: 0.92fr;
@@ -251,9 +251,9 @@
   --hero-secondary-size: 16rem;
   --hero-secondary-fade: 72%;
   --hero-highlight-shadow: 0 8px 28px var(--color-dark-trans-12);
-  --hero-btn-min-width: 11rem;
-  --hero-visual-min-height: 40rem;
-  --hero-visual-tablet-height: 34rem;
+  --hero-btn-min: 11rem;
+  --hero-visual-min: 40rem;
+  --hero-visual-tablet: 34rem;
   --hero-panel-inset: 0 0 1.5rem 3rem;
   --hero-info-pad-block: 1.15rem;
   --hero-info-pad-inline: 1.25rem;
@@ -262,16 +262,16 @@
   --hero-athlete-height: min(78vh, 46rem);
   --hero-athlete-x: 62%;
   --hero-athlete-filter: saturate(0.86) contrast(1.04);
-  --about-min-height: 42rem;
-  --about-tablet-min-height: 36rem;
-  --about-mobile-min-height: 30rem;
+  --about-min: 42rem;
+  --about-tablet-min: 36rem;
+  --about-mobile-min: 30rem;
   --about-back-width: min(72%, 28rem);
-  --about-back-height: 31rem;
+  --about-back-h: 31rem;
   --about-front-bottom: 3rem;
   --about-front-width: min(48%, 19rem);
-  --about-front-height: 24rem;
+  --about-front-h: 24rem;
   --about-front-border: 0.45rem;
-  --about-body-max-width: 46ch;
+  --about-body-max: 46ch;
   --plans-mid-min: 22rem;
   --plans-mid-max: 26rem;
   --plans-min-height: 28rem;
@@ -281,12 +281,12 @@
   --text-stats-tablet: clamp(1.8rem, 3vw, 2.6rem);
   --text-stats-mobile: clamp(1.6rem, 5vw, 2.2rem);
   --hero-mobile-top-pad: 6rem;
-  --hero-athlete-mobile-height: 31rem;
+  --hero-athlete-mobile-h: 31rem;
   --hero-athlete-mobile-pad: 0.75rem;
-  --about-back-mobile-width: 74%;
-  --about-back-mobile-height: 22rem;
-  --about-front-mobile-width: 44%;
-  --about-front-mobile-height: 16rem;
+  --about-back-mobile-w: 74%;
+  --about-back-mobile-h: 22rem;
+  --about-front-mobile-w: 44%;
+  --about-front-mobile-h: 16rem;
 
   --filter-min-width: 10rem;
   --shadow-filters: 0 14px 34px rgba(6, 22, 17, 0.07);
@@ -311,7 +311,7 @@
   --class-card-gap: 0.2rem;
   --class-rail-x: 0.6rem;
   --class-rail-width: 3px;
-  --shadow-class-card: 0 8px 20px color-mix(in srgb, var(--color-dark) 4%, transparent);
+  --class-card-shadow: 0 8px 20px color-mix(in srgb, var(--color-dark) 4%, transparent);
   --class-rail-bg: color-mix(in srgb, var(--color-green) 24%, transparent);
   --class-card-strength-bg: color-mix(in srgb, var(--color-green) 46%, transparent);
   --class-card-combat-bg: color-mix(in srgb, var(--color-dark) 76%, transparent);
@@ -335,11 +335,11 @@
 
   --input-padding-block: 0.75em;
   --input-padding-inline: 1em;
-  --input-focus-shadow: 0 0 0 3px var(--color-green-trans-8);
-  --input-prefix-padding: 1.9em;
-  --input-suffix-padding: 2.8em;
-  --input-inline-padding-block: 0.85rem;
-  --input-toggle-offset: 0.85em;
+  --input-shadow: 0 0 0 3px var(--color-green-trans-8);
+  --input-prefix-pad: 1.9em;
+  --input-suffix-pad: 2.8em;
+  --input-inline-pad: 0.85rem;
+  --toggle-offset: 0.85em;
   --textarea-height: 88px;
   --textarea-min-height: 60px;
   --room-grid-min-width: 10rem;
@@ -347,46 +347,46 @@
   --equipment-col-tablet: 380px;
   --equipment-map-max: 480px;
   --equipment-map-ratio: 360 / 230;
-  --collapse-icon-size: 1.5rem;
+  --collapse-size: 1.5rem;
   --badge-compact-padding-block: 0.15em;
   --badge-compact-padding-inline: 0.6em;
   --booking-max-width: 1500px;
-  --booking-panel-min-width: 18rem;
-  --booking-coach-min-width: 22rem;
+  --booking-panel-min: 18rem;
+  --booking-coach-min: 22rem;
   --booking-class-track: 1.1fr;
   --booking-meta-track: 1.25fr;
   --booking-coach-track: 1.4fr;
   --text-booking-title: clamp(1.75rem, 2.5vw, 2.75rem);
-  --booking-copy-width: 21rem;
+  --booking-copy: 21rem;
   --booking-coach-size: 6.8rem;
   --text-booking-coach: clamp(1.7rem, 2vw, 2.5rem);
   --booking-coach-copy: 28rem;
-  --booking-table-min-width: 82rem;
+  --booking-table-min: 82rem;
 
   --stat-gap: 0.35rem;
-  --stat-value-text: clamp(2rem, 3.4vw, 3.25rem);
+  --text-stat: clamp(2rem, 3.4vw, 3.25rem);
   --stat-label-gap: 0.4rem;
   --stat-padding-block: 1.35rem;
   --stat-radius: 1.2rem;
-  --stat-dark-height: 5.25rem;
+  --stat-dark-h: 5.25rem;
   --stat-blur: 10px;
-  --avatar-profile-size: 10rem;
+  --avatar-profile: 10rem;
   --avatar-profile-tablet: 8rem;
   --avatar-profile-mobile: 6rem;
-  --profile-aside-width: 22rem;
-  --profile-max-width: 76rem;
-  --profile-tablet-max-width: 64rem;
-  --profile-title-width: 30rem;
-  --profile-bio-width: 32rem;
-  --line-height-bio: 1.55;
+  --profile-aside: 22rem;
+  --profile-max: 76rem;
+  --profile-tablet-max: 64rem;
+  --profile-title-max: 30rem;
+  --profile-bio-max: 32rem;
+  --leading-bio: 1.55;
   --opacity-bio: 0.82;
   --opacity-separator: 0.4;
-  --stat-min-width: 7rem;
+  --stat-min: 7rem;
 
-  --schedule-time-col: 5.5rem;
-  --schedule-active-shadow: inset 0 -2px 0 var(--color-green-trans-32);
-  --schedule-time-pad: 2px;
-  --schedule-active-bg: linear-gradient(
+  --schedule-col: 5.5rem;
+  --schedule-shadow: inset 0 -2px 0 var(--color-green-trans-32);
+  --schedule-pad: 2px;
+  --schedule-bg: linear-gradient(
     180deg,
     color-mix(in srgb, var(--color-surface-hover) 78%, transparent),
     color-mix(in srgb, var(--color-surface) 45%, transparent)
@@ -394,16 +394,16 @@
 
   --sidebar-width: 240px;
   --sidebar-border: var(--border-width-sm) solid color-mix(in srgb, white 10%, transparent);
-  --opacity-nav-hover: 0.85;
-  --letter-spacing-role: 0.1em;
-  --nav-item-gap: 2px;
-  --nav-active-border: 3px;
-  --nav-active-bg: color-mix(in srgb, var(--color-gold-accent) 15%, transparent);
+  --nav-opacity: 0.85;
+  --tracking-role: 0.1em;
+  --nav-gap: 2px;
+  --nav-border: 3px;
+  --nav-bg: color-mix(in srgb, var(--color-gold-accent) 15%, transparent);
   --opacity-disabled: 0.45;
   --nav-icon-size: 18px;
-  --letter-spacing-compact: 0.07em;
-  --nav-user-hover-bg: color-mix(in srgb, white 6%, transparent);
-  --avatar-nav-size: 32px;
+  --tracking-compact: 0.07em;
+  --nav-user-bg: color-mix(in srgb, white 6%, transparent);
+  --avatar-nav: 32px;
   --avatar-nav-border: 2px solid color-mix(in srgb, white 18%, transparent);
 
   --nav-height:      72px;

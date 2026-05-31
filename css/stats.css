@@ -7,9 +7,9 @@
 .stat-box .stats-value {
   display: block;
   font-family: var(--font-display);
-  font-size: var(--stat-value-text);
-  line-height: var(--line-height-stat-value);
-  letter-spacing: var(--letter-spacing-display-md);
+  font-size: var(--text-stat);
+  line-height: var(--leading-stat);
+  letter-spacing: var(--tracking-display-md);
   color: var(--color-dark);
 }
 
@@ -17,9 +17,9 @@
   display: block;
   margin-top: var(--stat-label-gap);
   font-size: var(--text-xs);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--fw-bold);
   text-transform: uppercase;
-  letter-spacing: var(--letter-spacing-stats-label);
+  letter-spacing: var(--tracking-stats);
   color: var(--color-green-dark);
 }
 
@@ -32,7 +32,7 @@
 }
 
 .stat-box--dark {
-  min-height: var(--stat-dark-height);
+  min-height: var(--stat-dark-h);
   padding: var(--space-4) var(--space-5);
   border-radius: var(--radius-lg);
   background: var(--color-white-trans-4);
@@ -44,8 +44,8 @@
   display: block;
   margin-bottom: var(--stat-label-gap);
   font-size: var(--text-xs);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-label-wide);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
   color: var(--color-white-trans-58);
 }
@@ -55,8 +55,8 @@
   margin: var(--space-0);
   color: var(--color-on-primary);
   font-size: var(--text-lg);
-  line-height: var(--line-height-compact);
-  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-compact);
+  font-weight: var(--fw-bold);
 }
 
 .profile-stats {
@@ -75,7 +75,7 @@
 .profile-stats .stat-box {
   align-items: center;
   flex: var(--flex-fill);
-  min-width: var(--stat-min-width);
+  min-width: var(--stat-min);
   padding: var(--space-3) var(--space-5);
   text-align: center;
 }
@@ -87,13 +87,13 @@
 .profile-stats .stats-value {
   margin: var(--space-0);
   font-size: var(--text-3xl);
-  letter-spacing: var(--letter-spacing-none);
+  letter-spacing: var(--tracking-none);
 }
 
 .profile-stats .stats-label {
   margin-top: var(--space-1);
   color: var(--color-text-muted);
   font-size: var(--text-xxs);
-  letter-spacing: var(--letter-spacing-none);
+  letter-spacing: var(--tracking-none);
 }
 

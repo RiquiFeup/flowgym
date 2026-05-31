@@ -15,16 +15,16 @@
 .week-nav__label {
   flex: 1;
   text-align: center;
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--fw-semibold);
 }
 
 /* ── Selection strip ──────────────────────────────────────── */
 .selection-strip {
   display: grid;
   grid-template-columns:
-    minmax(var(--booking-panel-min-width), var(--booking-class-track))
-    minmax(var(--booking-panel-min-width), var(--booking-meta-track))
-    minmax(var(--booking-coach-min-width), var(--booking-coach-track));
+    minmax(var(--booking-panel-min), var(--booking-class-track))
+    minmax(var(--booking-panel-min), var(--booking-meta-track))
+    minmax(var(--booking-coach-min), var(--booking-coach-track));
   overflow: hidden;
   border-radius: var(--radius-2xl);
 }
@@ -47,16 +47,16 @@
 
 .selection-strip__class h2 {
   font-size: var(--text-booking-title);
-  line-height: var(--line-height-display-xl);
-  letter-spacing: var(--letter-spacing-display-md);
+  line-height: var(--leading-display-xl);
+  letter-spacing: var(--tracking-display-md);
   color: var(--color-on-primary);
 }
 
 .selection-strip__class p {
-  max-width: var(--booking-copy-width);
+  max-width: var(--booking-copy);
   margin: var(--space-6) var(--space-0) var(--space-0);
   color: var(--color-white-trans-68);
-  line-height: var(--line-height-copy);
+  line-height: var(--leading-copy);
 }
 
 .selection-strip__meta {
@@ -86,7 +86,7 @@
 
 .coach-panel {
   display: grid;
-  grid-template-columns: var(--booking-coach-size) var(--grid-fluid-track);
+  grid-template-columns: var(--booking-coach-size) var(--grid-fluid);
   gap: var(--space-6);
   align-items: center;
 }
@@ -118,12 +118,12 @@
   max-width: var(--booking-coach-copy);
   margin: var(--space-0);
   color: var(--color-text-muted);
-  line-height: var(--line-height-copy);
+  line-height: var(--leading-copy);
 }
 
 /* ── Enrollment badge ─────────────────────────────────────── */
 .enrollment-badge {
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--fw-semibold);
   color: var(--color-text-muted);
 }
 
@@ -216,7 +216,7 @@
 
 .review-item__header strong {
   font-size: var(--text-sm);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--fw-semibold);
 }
 
 .review-item__stars {
@@ -232,7 +232,7 @@
 .review-item p {
   font-size: var(--text-sm);
   color: var(--color-text-muted);
-  line-height: var(--line-height-copy);
+  line-height: var(--leading-copy);
   margin: 0;
 }
 
@@ -280,7 +280,7 @@
 
 .review-comment-label {
   font-size: var(--text-sm);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--fw-medium);
   color: var(--color-text-muted);
 }
 
@@ -293,7 +293,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--fw-semibold);
   color: var(--color-green);
 }
 
@@ -329,7 +329,7 @@
   min-width: 120px;
 }
 
-.pt-week-card__time strong { font-weight: var(--font-weight-semibold); }
+.pt-week-card__time strong { font-weight: var(--fw-semibold); }
 .pt-week-card__time span   { font-size: var(--text-sm); color: var(--color-text-muted); }
 
 .pt-week-card__info {
@@ -339,7 +339,7 @@
   gap: var(--space-3);
 }
 
-.pt-week-card__trainer { font-weight: var(--font-weight-medium); }
+.pt-week-card__trainer { font-weight: var(--fw-medium); }
 
 .pt-week-card__link { margin-left: auto; }
 
@@ -355,8 +355,8 @@
   .booking-filter--search { grid-column: 1 / -1; }
   .booking-filter--submit { grid-column: 1 / -1; }
   .schedule-shell { overflow-x: auto; }
-  .schedule-table { min-width: var(--booking-table-min-width); }
-  .selection-strip { grid-template-columns: var(--grid-fluid-track); }
+  .schedule-table { min-width: var(--booking-table-min); }
+  .selection-strip { grid-template-columns: var(--grid-fluid); }
   .selection-strip__meta,
   .selection-strip__coach { border-left: none; border-top: var(--border-thin); }
   .selection-strip__all-reviews,
@@ -366,11 +366,11 @@
 @media (max-width: 860px) {
   .booking-hero__panel { padding: var(--space-6); gap: var(--space-6); }
   .booking-hero__stats { flex-direction: column; align-items: stretch; }
-  .filters-bar { grid-template-columns: var(--grid-fluid-track); }
+  .filters-bar { grid-template-columns: var(--grid-fluid); }
   .week-nav { flex-wrap: wrap; justify-content: center; }
-  .coach-panel { grid-template-columns: var(--grid-fluid-track); }
+  .coach-panel { grid-template-columns: var(--grid-fluid); }
 }
 
 @media (max-width: 480px) {
-  .selection-strip__meta { grid-template-columns: var(--grid-fluid-track); }
+  .selection-strip__meta { grid-template-columns: var(--grid-fluid); }
 }

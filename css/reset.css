@@ -15,7 +15,7 @@ html {
 
 body {
   font-family: inherit;
-  line-height: var(--line-height-base);
+  line-height: var(--leading-base);
   -webkit-font-smoothing: antialiased;
 }
 

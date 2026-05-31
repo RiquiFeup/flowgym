@@ -4,7 +4,7 @@ main {
 
 .hero {
   position: relative;
-  min-height: var(--viewport-height-small);
+  min-height: var(--svh);
   display: grid;
   grid-template-columns: minmax(var(--space-0), var(--track-minor)) minmax(var(--space-0), var(--track-major));
   align-items: center;
@@ -58,12 +58,12 @@ main {
 .hero-title .text-highlight {
   display: inline-block;
   color: var(--color-primary-hover);
-  font-weight: var(--font-weight-extrabold);
+  font-weight: var(--fw-extrabold);
   text-shadow: var(--hero-highlight-shadow);
 }
 
 .hero-btn {
-  min-width: var(--hero-btn-min-width);
+  min-width: var(--hero-btn-min);
 }
 
 /* ==========================================================================
@@ -75,7 +75,7 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: var(--hero-visual-min-height);
+  min-height: var(--hero-visual-min);
 }
 
 .hero-visuals::before {
@@ -97,9 +97,9 @@ main {
   padding: var(--hero-info-pad-block) var(--hero-info-pad-inline);
   border-radius: var(--hero-info-radius);
   font-size: var(--text-xs);
-  line-height: var(--line-height-relaxed);
+  line-height: var(--leading-relaxed);
   text-transform: uppercase;
-  letter-spacing: var(--letter-spacing-badge);
+  letter-spacing: var(--tracking-badge);
 }
 
 .hero-athlete {
@@ -139,7 +139,7 @@ main {
 
 .about-images {
   position: relative;
-  min-height: var(--about-min-height);
+  min-height: var(--about-min);
 }
 
 .about-img {
@@ -152,7 +152,7 @@ main {
 .about-img--back {
   inset: var(--space-0) auto auto var(--space-0);
   width: var(--about-back-width);
-  height: var(--about-back-height);
+  height: var(--about-back-h);
   object-position: center;
 }
 
@@ -160,7 +160,7 @@ main {
   right: var(--space-0);
   bottom: var(--about-front-bottom);
   width: var(--about-front-width);
-  height: var(--about-front-height);
+  height: var(--about-front-h);
   border: var(--about-front-border) solid var(--color-white-warm-trans-98);
   object-position: center top;
 }
@@ -180,12 +180,12 @@ main {
 
 .about-title em {
   font-style: italic;
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--fw-regular);
   color: var(--color-green-dark);
 }
 
 .about-body {
-  max-width: var(--about-body-max-width);
+  max-width: var(--about-body-max);
 }
 
 /* ==========================================================================
@@ -200,7 +200,7 @@ main {
 
 .plans {
   display: grid;
-  grid-template-columns: minmax(var(--space-0), var(--grid-fluid-track)) minmax(var(--plans-mid-min), var(--plans-mid-max)) minmax(var(--space-0), var(--grid-fluid-track));
+  grid-template-columns: minmax(var(--space-0), var(--grid-fluid)) minmax(var(--plans-mid-min), var(--plans-mid-max)) minmax(var(--space-0), var(--grid-fluid));
   min-height: var(--plans-min-height);
 }
 
@@ -258,7 +258,7 @@ main {
   .about,
   .classes-row,
   .classes-row--reverse {
-    grid-template-columns: var(--grid-fluid-track);
+    grid-template-columns: var(--grid-fluid);
   }
 
   .hero          { gap: var(--space-12); }
@@ -266,7 +266,7 @@ main {
   .classes-row,
   .classes-row--reverse { gap: var(--space-12); }
 
-  .plans { grid-template-columns: var(--grid-fluid-track); }
+  .plans { grid-template-columns: var(--grid-fluid); }
 
   .plan-img {
     display: none;
@@ -279,8 +279,8 @@ main {
 
   .stats .stats-value { font-size: var(--text-stats-tablet); }
 
-  .hero-visuals  { min-height: var(--hero-visual-tablet-height); }
-  .about-images  { min-height: var(--about-tablet-min-height); }
+  .hero-visuals  { min-height: var(--hero-visual-tablet); }
+  .about-images  { min-height: var(--about-tablet-min); }
   .hero-athlete  { margin-inline: auto; }
 }
 
@@ -302,20 +302,20 @@ main {
 
   .hero-athlete {
     width: var(--size-full);
-    height: var(--hero-athlete-mobile-height);
+    height: var(--hero-athlete-mobile-h);
     padding: var(--hero-athlete-mobile-pad);
   }
 
-  .about-images { min-height: var(--about-mobile-min-height); }
+  .about-images { min-height: var(--about-mobile-min); }
 
   .about-img--back {
-    width: var(--about-back-mobile-width);
-    height: var(--about-back-mobile-height);
+    width: var(--about-back-mobile-w);
+    height: var(--about-back-mobile-h);
   }
 
   .about-img--front {
-    width: var(--about-front-mobile-width);
-    height: var(--about-front-mobile-height);
+    width: var(--about-front-mobile-w);
+    height: var(--about-front-mobile-h);
     bottom: var(--space-4);
   }
 

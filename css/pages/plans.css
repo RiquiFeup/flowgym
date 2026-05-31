@@ -29,7 +29,7 @@
 
 .plan-card__desc {
   font-size: var(--text-sm);
-  line-height: var(--line-height-card-subtitle);
+  line-height: var(--leading-subtitle);
   opacity: var(--opacity-description);
   flex: 1;
 }
@@ -46,7 +46,7 @@
 .plans-compare-table .col-featured {
   background: var(--color-green-trans-8);
   color: var(--color-green-dark);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--fw-medium);
 }
 
 .plans-compare-table thead .col-featured {
@@ -82,7 +82,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--fw-semibold);
   color: var(--color-dark);
 }
 
@@ -92,7 +92,7 @@
   content: "+";
   flex-shrink: 0;
   font-size: var(--text-xl);
-  font-weight: var(--font-weight-light);
+  font-weight: var(--fw-light);
   color: var(--color-green);
   transition: transform var(--transition-base);
 }
@@ -105,7 +105,7 @@
   border-top: var(--border-thin);
   font-size: var(--text-sm);
   color: var(--color-text-muted);
-  line-height: var(--line-height-relaxed);
+  line-height: var(--leading-relaxed);
 }
 
 .plan-card--premium .plan-perk {

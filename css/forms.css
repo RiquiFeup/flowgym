@@ -18,17 +18,17 @@
 }
 
 .form-legend {
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--fw-semibold);
   color: var(--color-text-muted);
   text-transform: uppercase;
-  letter-spacing: var(--letter-spacing-form-legend);
+  letter-spacing: var(--tracking-legend);
   margin-bottom: var(--space-2);
   width: var(--size-full);
 }
 
 .form-row--two {
   display: grid;
-  grid-template-columns: var(--grid-fluid-track) var(--grid-fluid-track);
+  grid-template-columns: var(--grid-fluid) var(--grid-fluid);
   gap: var(--space-8);
 }
 
@@ -49,7 +49,7 @@
 
 /* ── Labels ─────────────────────────────────────────────────── */
 .form-label {
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--fw-semibold);
   color: var(--color-text);
 
   &.form-label--highlight {
@@ -60,7 +60,7 @@
   }
 
   &__optional {
-    font-weight: var(--font-weight-regular);
+    font-weight: var(--fw-regular);
     color: var(--color-text-muted);
   }
 }
@@ -78,7 +78,7 @@
 
   &:focus {
     border-color: var(--color-green);
-    box-shadow: var(--input-focus-shadow);
+    box-shadow: var(--input-shadow);
   }
 
   &:invalid:not(:placeholder-shown) {
@@ -86,11 +86,11 @@
   }
 
   &.form-input--prefixed {
-    padding-left: var(--input-prefix-padding);
+    padding-left: var(--input-prefix-pad);
   }
 
   &.form-input--suffixed {
-    padding-right: var(--input-suffix-padding);
+    padding-right: var(--input-suffix-pad);
   }
 }
 
@@ -100,7 +100,7 @@ label.form-input--inline {
   align-items: center;
   gap: var(--space-2);
   min-height: var(--space-12);
-  padding: var(--input-inline-padding-block) var(--space-4);
+  padding: var(--input-inline-pad) var(--space-4);
   width: auto;
   background: var(--color-white-trans-72);
   border: var(--border-width-sm) solid var(--color-border);
@@ -134,7 +134,7 @@ label.form-input--inline {
 
 .form-input-toggle {
   position: absolute;
-  right: var(--input-toggle-offset);
+  right: var(--toggle-offset);
   display: flex;
   align-items: center;
   font-size: var(--text-xs);
