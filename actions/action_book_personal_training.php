@@ -41,8 +41,11 @@ if (strlen($notes) > 180) {
     exit;
 }
 
+$db = getDatabaseConnection();
+PersonalTraining::syncAutomaticStatuses($db);
+
 $result = $slotId > 0
-    ? PersonalTraining::bookSlot(getDatabaseConnection(), $session->getUserId(), $slotId, $notes !== '' ? $notes : null)
+    ? PersonalTraining::bookSlot($db, $session->getUserId(), $slotId, $notes !== '' ? $notes : null)
     : 'unavailable';
 
 $messages = array(

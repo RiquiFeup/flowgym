@@ -45,8 +45,6 @@ document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('form[action*="action_delete_equipment"]').forEach(function (form) {
         form.addEventListener('submit', function (e) {
             e.preventDefault();
-            if (!confirm('Delete this equipment? This cannot be undone.')) return;
-
             var btn = form.querySelector('button[type="submit"]');
             if (btn) btn.disabled = true;
 

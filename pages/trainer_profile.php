@@ -12,6 +12,9 @@ require_once(__DIR__ . '/../templates/trainer-profile.tpl.php');
 
 $session = new Session();
 $db = getDatabaseConnection();
+ClassSession::syncAutomaticStatuses($db);
+PersonalTraining::syncAutomaticStatuses($db);
+
 $trainerId = isset($_GET['id']) && ctype_digit((string)$_GET['id']) ? (int)$_GET['id'] : 0;
 $trainer = $trainerId > 0 ? Trainer::getById($db, $trainerId) : null;
 

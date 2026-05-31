@@ -3,8 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/userprofile.class.php';
-require_once __DIR__ . '/userclassbooking.class.php';
-require_once __DIR__ . '/usertrainingbooking.class.php';
+require_once __DIR__ . '/trainer.class.php';
 
 class User
 {
@@ -220,7 +219,7 @@ class User
             $id = (int)$db->lastInsertId();
 
             if ($role === 'trainer') {
-                self::saveTrainerDetails(
+                Trainer::saveDetails(
                     $db,
                     $id,
                     $bio,
@@ -291,7 +290,7 @@ class User
             $stmt->execute($values);
 
             if ($role === 'trainer') {
-                self::saveTrainerDetails(
+                Trainer::saveDetails(
                     $db,
                     $id,
                     $bio,
@@ -319,26 +318,6 @@ class User
         $stmt = $db->prepare('UPDATE users SET is_active = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?');
         $stmt->execute(array($isActive, $id));
         return $stmt->rowCount() === 1;
-    }
-
-    private static function saveTrainerDetails(
-        PDO $db,
-        int $id,
-        ?string $bio,
-        ?string $specializations,
-        ?string $certifications,
-        int $yearsExperience
-    ): void {
-        $stmt = $db->prepare('
-            INSERT INTO trainers (user_id, bio, specializations, certifications, years_experience)
-            VALUES (?, ?, ?, ?, ?)
-            ON CONFLICT(user_id) DO UPDATE SET
-                bio = excluded.bio,
-                specializations = excluded.specializations,
-                certifications = excluded.certifications,
-                years_experience = excluded.years_experience
-        ');
-        $stmt->execute(array($id, $bio, $specializations, $certifications, $yearsExperience));
     }
 
     private static function replaceActiveMembership(
@@ -495,76 +474,4 @@ class User
         );
     }
 
-    public static function getUpcomingClassBookings(PDO $db, int $id): array
-    {
-        $stmt = $db->prepare('
-            SELECT
-                ce.id,
-                ct.name AS class_name,
-                trainer.name AS trainer_name,
-                r.name AS room_name,
-                cs.start_time,
-                cs.end_time,
-                ce.status
-            FROM class_enrollments ce
-            JOIN class_sessions cs ON cs.id = ce.class_session_id
-            JOIN class_types ct ON ct.id = cs.class_type_id
-            JOIN users trainer ON trainer.id = cs.trainer_id
-            JOIN rooms r ON r.id = cs.room_id
-            WHERE ce.member_id = ?
-              AND ce.status IN (\'enrolled\', \'waitlist\')
-              AND cs.status IN (\'scheduled\', \'ongoing\')
-            ORDER BY cs.start_time ASC
-            LIMIT 4
-        ');
-        $stmt->execute(array($id));
-
-        $bookings = array();
-        while ($row = $stmt->fetch()) {
-            $bookings[] = new UserClassBooking(
-                (int)$row['id'],
-                $row['class_name'],
-                $row['trainer_name'],
-                $row['room_name'],
-                $row['start_time'],
-                $row['end_time'],
-                $row['status']
-            );
-        }
-
-        return $bookings;
-    }
-
-    public static function getTrainingBookings(PDO $db, int $id): array
-    {
-        $stmt = $db->prepare('
-            SELECT
-                ptb.id,
-                trainer.name AS trainer_name,
-                ptb.start_time,
-                ptb.end_time,
-                ptb.status,
-                ptb.notes
-            FROM personal_training_bookings ptb
-            JOIN users trainer ON trainer.id = ptb.trainer_id
-            WHERE ptb.member_id = ?
-            ORDER BY ptb.start_time DESC
-            LIMIT 3
-        ');
-        $stmt->execute(array($id));
-
-        $bookings = array();
-        while ($row = $stmt->fetch()) {
-            $bookings[] = new UserTrainingBooking(
-                (int)$row['id'],
-                $row['trainer_name'],
-                $row['start_time'],
-                $row['end_time'],
-                $row['status'],
-                $row['notes']
-            );
-        }
-
-        return $bookings;
-    }
 }

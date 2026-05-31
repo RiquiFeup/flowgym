@@ -33,8 +33,11 @@ if (!$session->validateCsrf($_POST['csrf_token'] ?? '')) {
 }
 
 $bookingId = (int)($_POST['booking_id'] ?? 0);
+$db = getDatabaseConnection();
+PersonalTraining::syncAutomaticStatuses($db);
+
 $cancelled = $bookingId > 0
-    && PersonalTraining::cancelMemberBooking(getDatabaseConnection(), $session->getUserId(), $bookingId);
+    && PersonalTraining::cancelMemberBooking($db, $session->getUserId(), $bookingId);
 
 $session->addMessage(
     $cancelled ? 'success' : 'error',

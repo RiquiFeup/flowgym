@@ -165,6 +165,11 @@
   gap: var(--space-2);
 }
 
+.trainer-inline-actions .trainer-cancel-fill {
+  min-width: 8rem;
+  width: var(--width-full);
+}
+
 .trainer-members-cell {
   white-space: nowrap;
 }

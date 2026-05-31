@@ -66,6 +66,26 @@ class ClassSession
         $this->room_name = $room_name;
     }
 
+    public static function syncAutomaticStatuses(PDO $db): void
+    {
+        $stmt = $db->prepare('
+            UPDATE class_sessions
+            SET status = \'completed\'
+            WHERE status IN (\'scheduled\', \'ongoing\')
+              AND end_time <= CURRENT_TIMESTAMP
+        ');
+        $stmt->execute();
+
+        $stmt = $db->prepare('
+            UPDATE class_sessions
+            SET status = \'ongoing\'
+            WHERE status = \'scheduled\'
+              AND start_time <= CURRENT_TIMESTAMP
+              AND end_time > CURRENT_TIMESTAMP
+        ');
+        $stmt->execute();
+    }
+
     /**
      * @return ClassSession[]
      */
@@ -478,4 +498,3 @@ class ClassSession
         return $stmt->fetchAll();
     }
 }
-

@@ -34,8 +34,11 @@ if (!$session->validateCsrf($_POST['csrf_token'] ?? '')) {
 
 $bookingId = (int)($_POST['booking_id'] ?? 0);
 $status = trim($_POST['status'] ?? '');
+$db = getDatabaseConnection();
+PersonalTraining::syncAutomaticStatuses($db);
+
 $changed = $bookingId > 0
-    && PersonalTraining::manageTrainerBooking(getDatabaseConnection(), $trainerId, $bookingId, $status);
+    && PersonalTraining::manageTrainerBooking($db, $trainerId, $bookingId, $status);
 
 $session->addMessage(
     $changed ? 'success' : 'error',

@@ -3,7 +3,6 @@
 declare(strict_types=1);
 require_once __DIR__ . '/../utils/session.php';
 require_once __DIR__ . '/../utils/ajax.php';
-require_once __DIR__ . '/../utils/imageupload.class.php';
 $session = new Session();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -55,34 +54,16 @@ if ($id > 0) {
     $savedId = Equipment::create($db, $name, $type, $description, $status);
 }
 
-$photoError = null;
-if (isset($_FILES['photo']) && $_FILES['photo']['error'] !== UPLOAD_ERR_NO_FILE) {
-    if ($_FILES['photo']['error'] !== UPLOAD_ERR_OK) {
-        $photoError = 'Equipment saved, but the photo upload failed.';
-    } else {
-        $photo = ImageUpload::saveEquipmentPhoto($savedId);
-        if ($photo === null) {
-            $photoError = 'Equipment saved, but the photo must be a valid JPEG, PNG or GIF.';
-        } else {
-            Equipment::updatePhoto($db, $savedId, $photo);
-        }
-    }
-}
-
 $quantities = is_array($_POST['quantities'] ?? null) ? $_POST['quantities'] : array();
 foreach ($quantities as $roomId => $qty) {
     Equipment::upsertRoomQuantity($db, (int)$roomId, $savedId, (int)$qty);
 }
 
 if (isAjaxRequest()) {
-    $msg = $photoError ?? ($id > 0 ? 'Equipment updated.' : 'Equipment added.');
+    $msg = $id > 0 ? 'Equipment updated.' : 'Equipment added.';
     AjaxResponse::send(true, $msg);
 }
 
-if ($photoError !== null) {
-    $session->addMessage('error', $photoError);
-} else {
-    $session->addMessage('success', $id > 0 ? 'Equipment updated.' : 'Equipment added.');
-}
+$session->addMessage('success', $id > 0 ? 'Equipment updated.' : 'Equipment added.');
 header('Location: ../pages/equipment-management.php');
 exit;

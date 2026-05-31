@@ -4,6 +4,17 @@ declare(strict_types=1);
 
 class PersonalTraining
 {
+    public static function syncAutomaticStatuses(PDO $db): void
+    {
+        $stmt = $db->prepare('
+            UPDATE personal_training_bookings
+            SET status = \'completed\'
+            WHERE status IN (\'pending\', \'confirmed\')
+              AND end_time <= CURRENT_TIMESTAMP
+        ');
+        $stmt->execute();
+    }
+
     public static function normalizeDateTimeInput(string $value): string
     {
         return str_replace('T', ' ', trim($value));

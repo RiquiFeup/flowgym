@@ -163,7 +163,7 @@ function drawProfileForm(UserProfile $profile, Session $session): void
             <fieldset class="form-fieldset">
                 <legend class="form-legend">Personal details</legend>
 
-                <fieldset class="form-row form-row--two" aria-label="Name">
+                <fieldset class="form-row form-row--two">
                     <label class="form-group" for="first-name">
                         <span class="form-label">First name</span>
                         <input
@@ -251,13 +251,12 @@ function drawProfileForm(UserProfile $profile, Session $session): void
                             name="current_password"
                             autocomplete="current-password"
                             placeholder="Password"
-                            aria-label="Current password"
                         />
-                        <button type="button" class="form-input-toggle" aria-controls="current-password" aria-label="Show current password">Show</button>
+                        <button type="button" class="form-input-toggle" aria-controls="current-password">Show</button>
                     </span>
                 </fieldset>
 
-                <fieldset class="form-row form-row--two" aria-label="New password">
+                <fieldset class="form-row form-row--two">
                     <fieldset class="form-group">
                         <legend class="form-label">New password</legend>
                         <span class="form-input-wrap">
@@ -268,9 +267,8 @@ function drawProfileForm(UserProfile $profile, Session $session): void
                                 name="new_password"
                                 autocomplete="new-password"
                                 placeholder="New password"
-                                aria-label="New password"
                             />
-                            <button type="button" class="form-input-toggle" aria-controls="new-password" aria-label="Show new password">Show</button>
+                            <button type="button" class="form-input-toggle" aria-controls="new-password">Show</button>
                         </span>
                     </fieldset>
                     <fieldset class="form-group">
@@ -283,9 +281,8 @@ function drawProfileForm(UserProfile $profile, Session $session): void
                                 name="confirm_password"
                                 autocomplete="new-password"
                                 placeholder="Confirm password"
-                                aria-label="Confirm new password"
                             />
-                            <button type="button" class="form-input-toggle" aria-controls="confirm-password" aria-label="Show confirm new password">Show</button>
+                            <button type="button" class="form-input-toggle" aria-controls="confirm-password">Show</button>
                         </span>
                     </fieldset>
                 </fieldset>
@@ -347,7 +344,7 @@ function drawPhysicalStatsForm(UserProfile $profile, Session $session): void
             <input type="hidden" name="action" value="update_physical_stats" />
             <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>" />
 
-            <fieldset class="form-row form-row--two" aria-label="Body measurements">
+            <fieldset class="form-row form-row--two">
                 <label class="form-group" for="weight">
                     <span class="form-label">Weight (kg)</span>
                     <input

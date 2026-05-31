@@ -58,6 +58,7 @@ function drawSelectedClassMeta(ClassSession $s, int $spotsLeft, ?int $monthlyLim
 {
     $startDt  = new DateTime($s->start_time);
     $dayLabel = array('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday')[(int)$startDt->format('N') - 1];
+    $canBook = $canBook && $s->status === 'scheduled' && strtotime($s->start_time) > time();
 ?>
     <div class="selection-strip__meta">
         <dl class="stat-box stat-box--inline">
@@ -202,7 +203,7 @@ function drawSelectedClassReviews(array $classReviews): void
                         <div class="review-item__body">
                             <header class="review-item__header">
                                 <strong><?= e($review['reviewer_name']) ?></strong>
-                                <span class="review-item__stars" aria-label="<?= e($review['rating']) ?> out of 5">
+                                <span class="review-item__stars">
                                     <?php for ($i = 1; $i <= 5; $i++): ?>
                                         <span class="<?= $i <= $review['rating'] ? 'star--filled' : 'star--empty' ?>">&#9733;</span>
                                     <?php endfor; ?>
@@ -229,7 +230,7 @@ function drawSelectedClassReviewForm(ClassSession $s, ?array $existingReview, st
         <form id="review-form" action="../actions/action_save_review.php" method="post" class="review-form">
             <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
             <input type="hidden" name="session_id" value="<?= e($s->id) ?>">
-            <fieldset class="review-stars" aria-label="Rating">
+            <fieldset class="review-stars">
                 <?php for ($star = 5; $star >= 1; $star--): ?>
                     <input type="radio" id="star<?= e($star) ?>_<?= e($s->id) ?>"
                            name="rating" value="<?= e($star) ?>"

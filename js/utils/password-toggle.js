@@ -10,11 +10,9 @@ export function setupPasswordToggles() {
       return;
     }
 
-    const passwordName = toggle.getAttribute('aria-label')?.replace(/^Show /, '') ?? 'password';
     const setVisibility = (visible) => {
       input.type = visible ? 'text' : 'password';
       toggle.textContent = visible ? 'Hide' : 'Show';
-      toggle.setAttribute('aria-label', `${visible ? 'Hide' : 'Show'} ${passwordName}`);
     };
 
     toggle.addEventListener('click', () => {

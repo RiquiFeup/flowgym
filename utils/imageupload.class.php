@@ -14,12 +14,6 @@ class ImageUpload
         return self::saveUploadedImage('photo', __DIR__ . '/../assets/', 'profile-admin-');
     }
 
-    public static function saveEquipmentPhoto(int $equipmentId): ?string
-    {
-        $filename = self::saveUploadedImage('photo', __DIR__ . '/../assets/equipment/', 'equip_' . $equipmentId . '-');
-        return $filename !== null ? 'equipment/' . $filename : null;
-    }
-
     public static function getUploadError(string $field, ?string $photo, string $label): ?string
     {
         if (!isset($_FILES[$field])) {

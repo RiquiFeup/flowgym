@@ -21,9 +21,11 @@ if (!$session->isLoggedIn()) {
 }
 
 require_once __DIR__ . '/../database/connection.db.php';
+require_once __DIR__ . '/../database/classsession.class.php';
 require_once __DIR__ . '/../database/enrollment.class.php';
 
 $db        = getDatabaseConnection();
+ClassSession::syncAutomaticStatuses($db);
 $sessionId = (int)($_POST['session_id'] ?? 0);
 $week      = preg_match('/^\d{4}-\d{2}-\d{2}$/', $_POST['week'] ?? '') ? $_POST['week'] : '';
 
