@@ -35,6 +35,7 @@ if (!$session->validateCsrf($_POST['csrf_token'] ?? '')) {
 $sessionId = (int)($_POST['session_id'] ?? 0);
 $status = trim($_POST['status'] ?? '');
 $db = getDatabaseConnection();
+ClassSession::syncAutomaticStatuses($db);
 
 if ($sessionId <= 0 || !ClassSession::updateTrainerOwnedStatus($db, $trainerId, $sessionId, $status)) {
     $session->addMessage('error', 'That class status change is not permitted.');

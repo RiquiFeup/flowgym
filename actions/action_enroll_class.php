@@ -21,9 +21,11 @@ if (!$session->isLoggedIn()) {
 }
 
 require_once __DIR__ . '/../database/connection.db.php';
+require_once __DIR__ . '/../database/classsession.class.php';
 require_once __DIR__ . '/../database/enrollment.class.php';
 
 $db        = getDatabaseConnection();
+ClassSession::syncAutomaticStatuses($db);
 $sessionId = (int)($_POST['session_id'] ?? 0);
 $week      = preg_match('/^\d{4}-\d{2}-\d{2}$/', $_POST['week'] ?? '') ? $_POST['week'] : '';
 
@@ -39,9 +41,15 @@ $status = Enrollment::enroll($db, $session->getUserId(), $sessionId);
 if (isAjaxRequest()) {
     $spotsLeft = Enrollment::getSpotsLeft($db, $sessionId);
     $used      = Enrollment::getMonthlyEnrolledCount($db, $session->getUserId());
+    $ajaxMessages = array(
+        'limit_reached' => 'You have reached your monthly class limit.',
+        'no_active_plan' => 'You need an active membership plan to book classes.',
+        'unavailable' => 'This class is no longer available for booking.',
+        'error' => 'Unable to book this class.',
+    );
     AjaxResponse::send(
-        $status !== 'error',
-        '',
+        !in_array($status, array('error', 'unavailable', 'no_active_plan', 'limit_reached'), true),
+        $ajaxMessages[$status] ?? '',
         array(),
         null,
         array('status' => $status, 'spots_left' => $spotsLeft, 'monthly_used' => $used)
@@ -54,6 +62,10 @@ if ($status === 'enrolled') {
     $session->addMessage('success', 'Added to waitlist.');
 } elseif ($status === 'limit_reached') {
     $session->addMessage('error', 'You have reached your monthly class limit. Upgrade to Premium for unlimited classes.');
+} elseif ($status === 'no_active_plan') {
+    $session->addMessage('error', 'You need an active membership plan to book classes.');
+} elseif ($status === 'unavailable') {
+    $session->addMessage('error', 'This class is no longer available for booking.');
 } else {
     $session->addMessage('info', 'Already enrolled in this class.');
 }

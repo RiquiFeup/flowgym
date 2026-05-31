@@ -20,6 +20,7 @@ if (!$session->isLoggedIn() || $session->getRole() !== 'admin') {
 }
 
 $db = getDatabaseConnection();
+ClassSession::syncAutomaticStatuses($db);
 
 $types    = ClassType::getAllClassTypes($db);
 $sessions = ClassSession::getAllClassSessions($db);
@@ -36,6 +37,10 @@ if (isset($_GET['edit_session']) && is_numeric($_GET['edit_session'])) {
     $editingSession = ClassSession::getClassSession($db, (int)$_GET['edit_session']);
 }
 
+$selectedClassId = isset($_GET['class_session_id']) && ctype_digit((string)$_GET['class_session_id'])
+    ? (int)$_GET['class_session_id']
+    : 0;
+$selectedRoster = $selectedClassId > 0 ? ClassSession::getRosterForAdmin($db, $selectedClassId) : array();
 
 $csrf = $session->getCsrf();
 
@@ -45,7 +50,8 @@ drawClassTypeForm($editingType, $csrf);
 drawClassTypeTable($types, $csrf);
 
 drawClassSessionForm($editingSession, $types, $trainers, $rooms, $csrf);
-drawClassSessionTable($sessions, $csrf);
+drawClassSessionTable($sessions, $csrf, $selectedClassId);
+drawAdminClassRoster($selectedClassId, $selectedRoster);
 
 
 closeAdminPage();

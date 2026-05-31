@@ -12,12 +12,11 @@ function drawEquipmentForm(?Equipment $editing, array $rooms, array $assignments
         $assignMap[(int)$row['id']] = (int)$row['quantity'];
     }
 ?>
-    <section class="mgmt-form-section">
+    <section class="mgmt-form-section" id="equipment-form-section">
         <div class="card mgmt-form-card">
             <h2 class="card__title"><?= e($title) ?></h2>
             <form action="<?= e($action) ?>"
                   method="post"
-                  enctype="multipart/form-data"
                   class="mgmt-form">
                 <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
                 <?php if ($isEdit): ?>
@@ -56,13 +55,6 @@ function drawEquipmentForm(?Equipment $editing, array $rooms, array $assignments
                     <div class="form-group mgmt-form__full">
                         <label class="form-label" for="description">Description</label>
                         <textarea class="form-input mgmt-textarea" id="description" name="description"><?= e($isEdit ? ($editing->description ?? '') : '') ?></textarea>
-                    </div>
-
-                    <div class="form-group mgmt-form__full">
-                        <label class="form-label" for="photo">
-                            Photo <?= e(($isEdit && $editing->photo) ? '(leave blank to keep current)' : '(optional)') ?>
-                        </label>
-                        <input class="form-input" id="photo" type="file" name="photo" accept="image/jpeg,image/png,image/gif">
                     </div>
                 </div>
 

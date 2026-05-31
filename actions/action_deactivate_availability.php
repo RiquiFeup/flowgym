@@ -33,8 +33,11 @@ if (!$session->validateCsrf($_POST['csrf_token'] ?? '')) {
 }
 
 $slotId = (int)($_POST['slot_id'] ?? 0);
+$db = getDatabaseConnection();
+PersonalTraining::syncAutomaticStatuses($db);
+
 $removed = $slotId > 0
-    && PersonalTraining::deactivateSlot(getDatabaseConnection(), $trainerId, $slotId);
+    && PersonalTraining::deactivateSlot($db, $trainerId, $slotId);
 
 $session->addMessage(
     $removed ? 'success' : 'error',

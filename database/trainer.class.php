@@ -145,6 +145,26 @@ class Trainer
         $stmt->execute(array($bio, $specializations, $certifications, $yearsExperience, $trainerId));
     }
 
+    public static function saveDetails(
+        PDO $db,
+        int $trainerId,
+        ?string $bio,
+        ?string $specializations,
+        ?string $certifications,
+        int $yearsExperience
+    ): void {
+        $stmt = $db->prepare('
+            INSERT INTO trainers (user_id, bio, specializations, certifications, years_experience)
+            VALUES (?, ?, ?, ?, ?)
+            ON CONFLICT(user_id) DO UPDATE SET
+                bio = excluded.bio,
+                specializations = excluded.specializations,
+                certifications = excluded.certifications,
+                years_experience = excluded.years_experience
+        ');
+        $stmt->execute(array($trainerId, $bio, $specializations, $certifications, $yearsExperience));
+    }
+
     public static function getTaughtClasses(PDO $db, int $trainerId): array
     {
         $stmt = $db->prepare('

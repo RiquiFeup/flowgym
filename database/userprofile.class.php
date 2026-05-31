@@ -144,6 +144,10 @@ class UserProfile
     public function getBio(): string
     {
         $memberSince = $this->formatDate($this->created_at, 'F Y');
+        if ($this->plan_name === null || $this->subscription_status !== 'active') {
+            return 'FlowGym member since ' . $memberSince
+                . '. Choose a membership plan when you are ready to book classes or personal training.';
+        }
 
         return 'FlowGym member since ' . $memberSince . '. Training with the ' . $this->getPlanDisplayName()
             . ' plan and keeping progress, classes, and personal sessions in one place.';

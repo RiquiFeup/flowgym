@@ -3,8 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/userprofile.class.php';
-require_once __DIR__ . '/userclassbooking.class.php';
-require_once __DIR__ . '/usertrainingbooking.class.php';
+require_once __DIR__ . '/trainer.class.php';
 
 class User
 {
@@ -220,7 +219,7 @@ class User
             $id = (int)$db->lastInsertId();
 
             if ($role === 'trainer') {
-                self::saveTrainerDetails(
+                Trainer::saveDetails(
                     $db,
                     $id,
                     $bio,
@@ -291,7 +290,7 @@ class User
             $stmt->execute($values);
 
             if ($role === 'trainer') {
-                self::saveTrainerDetails(
+                Trainer::saveDetails(
                     $db,
                     $id,
                     $bio,
@@ -319,26 +318,6 @@ class User
         $stmt = $db->prepare('UPDATE users SET is_active = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?');
         $stmt->execute(array($isActive, $id));
         return $stmt->rowCount() === 1;
-    }
-
-    private static function saveTrainerDetails(
-        PDO $db,
-        int $id,
-        ?string $bio,
-        ?string $specializations,
-        ?string $certifications,
-        int $yearsExperience
-    ): void {
-        $stmt = $db->prepare('
-            INSERT INTO trainers (user_id, bio, specializations, certifications, years_experience)
-            VALUES (?, ?, ?, ?, ?)
-            ON CONFLICT(user_id) DO UPDATE SET
-                bio = excluded.bio,
-                specializations = excluded.specializations,
-                certifications = excluded.certifications,
-                years_experience = excluded.years_experience
-        ');
-        $stmt->execute(array($id, $bio, $specializations, $certifications, $yearsExperience));
     }
 
     private static function replaceActiveMembership(

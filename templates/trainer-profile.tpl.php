@@ -19,13 +19,13 @@ function drawTrainerProfile(
     <section class="trainer-profile-page pt-nav--compact">
         <?php drawTrainerProfileHero($trainer, $isOwner, $session); ?>
 
-        <section class="container trainer-profile-grid" aria-label="Trainer information and availability">
+        <section class="container trainer-profile-grid">
             <?php drawTrainerAbout($trainer, $taughtClasses); ?>
             <?php drawTrainerOpenSlots($trainer, $openSlots, $memberBookings, $session, $isMember); ?>
         </section>
 
         <?php if ($isOwner) { ?>
-            <section class="container trainer-owner stack-lg" aria-label="Trainer management">
+            <section class="container trainer-owner stack-lg">
                 <header class="trainer-owner__header">
                     <p class="eyebrow">Trainer workspace</p>
                     <h2 class="section-title">Manage your sessions</h2>
@@ -226,12 +226,7 @@ function drawTrainerAssignedSchedule(
                                         <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>">
                                         <input type="hidden" name="trainer_id" value="<?= e($trainer->id) ?>">
                                         <input type="hidden" name="session_id" value="<?= e($class['id']) ?>">
-                                        <?php if ($class['status'] === 'scheduled') { ?>
-                                            <button class="btn small" type="submit" name="status" value="ongoing">Start</button>
-                                        <?php } else { ?>
-                                            <button class="btn small" type="submit" name="status" value="completed">Complete</button>
-                                        <?php } ?>
-                                        <button class="btn outline small" type="submit" name="status" value="cancelled">Cancel</button>
+                                        <button class="btn outline small trainer-cancel-fill" type="submit" name="status" value="cancelled">Cancel</button>
                                     </form>
                                 <?php } ?>
                             </td>
@@ -326,8 +321,6 @@ function drawTrainerRequests(Trainer $trainer, array $bookings, Session $session
                             <input type="hidden" name="booking_id" value="<?= e($booking['id']) ?>">
                             <?php if ($booking['status'] === 'pending') { ?>
                                 <button type="submit" name="status" value="confirmed" class="btn small">Confirm</button>
-                            <?php } else { ?>
-                                <button type="submit" name="status" value="completed" class="btn small">Complete</button>
                             <?php } ?>
                             <button type="submit" name="status" value="cancelled" class="btn outline small">Cancel</button>
                         </form>

@@ -6,6 +6,10 @@ $session = new Session();
 
 require_once(__DIR__ . '/../database/connection.db.php');
 require_once(__DIR__ . '/../database/user.class.php');
+require_once(__DIR__ . '/../database/classsession.class.php');
+require_once(__DIR__ . '/../database/personaltraining.class.php');
+require_once(__DIR__ . '/../database/userclassbooking.class.php');
+require_once(__DIR__ . '/../database/usertrainingbooking.class.php');
 require_once(__DIR__ . '/../templates/common.tpl.php');
 require_once(__DIR__ . '/../templates/profile.tpl.php');
 
@@ -15,6 +19,9 @@ if (!$session->isLoggedIn()) {
 }
 
 $db = getDatabaseConnection();
+ClassSession::syncAutomaticStatuses($db);
+PersonalTraining::syncAutomaticStatuses($db);
+
 $profile = User::getProfile($db, $session->getUserId());
 
 if ($profile === null) {
@@ -22,8 +29,8 @@ if ($profile === null) {
     exit;
 }
 
-$classBookings = User::getUpcomingClassBookings($db, $session->getUserId());
-$trainingBookings = User::getTrainingBookings($db, $session->getUserId());
+$classBookings = UserClassBooking::getUpcomingForMember($db, $session->getUserId());
+$trainingBookings = UserTrainingBooking::getRecentForMember($db, $session->getUserId());
 
 drawHeader($session, 'profile');
 drawUserProfile($profile, $classBookings, $trainingBookings, $session->getCsrf());

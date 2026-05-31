@@ -236,12 +236,6 @@ class Equipment
         $stmt->execute(array($name, $type, $description, $status, $id));
     }
 
-    public static function updatePhoto(PDO $db, int $id, string $photo): void
-    {
-        $stmt = $db->prepare('UPDATE equipment SET photo = ? WHERE id = ?');
-        $stmt->execute(array($photo, $id));
-    }
-
     public static function delete(PDO $db, int $id): void
     {
         $stmt = $db->prepare('DELETE FROM equipment WHERE id = ?');

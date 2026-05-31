@@ -117,8 +117,9 @@ function drawJoinButton(): void
 
 function drawUserProfileButton(Session $session): void
 {
-    $photo = $session->getPhoto() !== null
-        ? '../assets/' . $session->getPhoto()
+    $photoFile = $session->getPhoto();
+    $photo = ($photoFile !== null && file_exists(__DIR__ . '/../assets/' . $photoFile))
+        ? '../assets/' . $photoFile
         : '../assets/profile-avatar.png';
     if ($session->getRole() === 'admin') {
         $profileHref = '../pages/account-management.php';
