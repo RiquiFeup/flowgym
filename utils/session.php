@@ -47,7 +47,7 @@ class Session
     {
         if ($this->getRole() !== 'admin') {
             $this->addMessage('error', 'Acesso negado: privilégios insuficientes.');
-            header('Location: ../pages/home.php');
+            header('Location: /pages/public/home.php');
             exit;
         }
     }
