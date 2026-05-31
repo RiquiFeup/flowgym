@@ -64,10 +64,15 @@
 }
 
 /* ── FAQ ─────────────────────────────────────────────────────── */
+.faq-item {
+  padding: var(--space-5) var(--space-6);
+}
+
 .faq-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-5);
+  align-items: start;
 }
 
 .faq-item summary {
