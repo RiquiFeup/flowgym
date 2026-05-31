@@ -252,7 +252,7 @@ function drawProfileForm(UserProfile $profile, Session $session): void
                             autocomplete="current-password"
                             placeholder="Password"
                         />
-                        <button type="button" class="form-input-toggle" aria-controls="current-password">Show</button>
+                        <button type="button" class="form-input-toggle">Show</button>
                     </span>
                 </fieldset>
 
@@ -268,7 +268,7 @@ function drawProfileForm(UserProfile $profile, Session $session): void
                                 autocomplete="new-password"
                                 placeholder="New password"
                             />
-                            <button type="button" class="form-input-toggle" aria-controls="new-password">Show</button>
+                            <button type="button" class="form-input-toggle">Show</button>
                         </span>
                     </fieldset>
                     <fieldset class="form-group">
@@ -282,13 +282,13 @@ function drawProfileForm(UserProfile $profile, Session $session): void
                                 autocomplete="new-password"
                                 placeholder="Confirm password"
                             />
-                            <button type="button" class="form-input-toggle" aria-controls="confirm-password">Show</button>
+                            <button type="button" class="form-input-toggle">Show</button>
                         </span>
                     </fieldset>
                 </fieldset>
             </fieldset>
 
-            <output class="form-feedback" id="profile-form-feedback" role="alert" aria-live="polite"></output>
+            <output class="form-feedback" id="profile-form-feedback" role="alert"></output>
 
             <footer class="form-actions">
                 <button type="reset" class="btn ghost" id="profile-reset-btn">

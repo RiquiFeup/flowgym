@@ -33,16 +33,6 @@ function drawBookingHero(array $stats): void
     </section>
 <?php }
 
-function _bookingWeekUrl(string $week, int $coach, string $level, string $category, string $search): string
-{
-    $params = array('week' => $week);
-    if ($coach > 0)        $params['coach']    = $coach;
-    if ($level !== '')     $params['level']    = $level;
-    if ($category !== '')  $params['category'] = $category;
-    if ($search !== '')    $params['search']   = $search;
-    return 'booking.php?' . http_build_query($params);
-}
-
 function drawSelectedClassSummary(ClassSession $s): void
 { ?>
     <div class="selection-strip__class">
@@ -98,22 +88,22 @@ function drawSelectedClassMeta(ClassSession $s, int $spotsLeft, ?int $monthlyLim
                 </span>
                 <?php if ($monthlyLimit !== null): ?>
                     <meter class="class-limit-bar__track<?= $atClassLimit ? ' class-limit-bar__fill--full' : '' ?>"
-                           id="limit-fill"
-                           min="0"
-                           max="<?= e($monthlyLimit) ?>"
-                           value="<?= e($monthlyUsed) ?>"></meter>
+                        id="limit-fill"
+                        min="0"
+                        max="<?= e($monthlyLimit) ?>"
+                        value="<?= e($monthlyUsed) ?>"></meter>
                 <?php endif; ?>
             </div>
         <?php endif; ?>
 
         <div class="selection-strip__actions"
-             id="booking-actions"
-             data-session-id="<?= e($s->id) ?>"
-             data-spots-left="<?= e($spotsLeft) ?>"
-             data-at-limit="<?= $atClassLimit ? '1' : '0' ?>"
+            id="booking-actions"
+            data-session-id="<?= e($s->id) ?>"
+            data-spots-left="<?= e($spotsLeft) ?>"
+            data-at-limit="<?= $atClassLimit ? '1' : '0' ?>"
             data-monthly-limit="<?= e($monthlyLimit ?? '') ?>"
             data-monthly-used="<?= e($monthlyUsed) ?>"
-             data-has-active-plan="<?= $hasActivePlan ? '1' : '0' ?>"
+            data-has-active-plan="<?= $hasActivePlan ? '1' : '0' ?>"
             data-csrf="<?= e($csrf) ?>"
             data-week="<?= e($weekStart) ?>">
             <?php if (!$isLoggedIn): ?>
@@ -251,14 +241,14 @@ function drawSelectedClassReviewForm(ClassSession $s, ?array $existingReview, st
             <fieldset class="review-stars">
                 <?php for ($star = 5; $star >= 1; $star--): ?>
                     <input type="radio" id="star<?= e($star) ?>_<?= e($s->id) ?>"
-                           name="rating" value="<?= e($star) ?>"
-                           <?= ($existingReview !== null && $existingReview['rating'] === $star) ? 'checked' : '' ?>>
+                        name="rating" value="<?= e($star) ?>"
+                        <?= ($existingReview !== null && $existingReview['rating'] === $star) ? 'checked' : '' ?>>
                     <label for="star<?= e($star) ?>_<?= e($s->id) ?>">&#9733;</label>
                 <?php endfor; ?>
             </fieldset>
             <label class="review-comment-label" for="review-comment">Comment (optional)</label>
             <textarea id="review-comment" name="comment" class="form-input review-comment"
-                      placeholder="Share your experience..."><?= e($existingReview['comment'] ?? '') ?></textarea>
+                placeholder="Share your experience..."><?= e($existingReview['comment'] ?? '') ?></textarea>
             <button type="submit" class="btn dark review-submit">
                 <?= $existingReview !== null ? 'Update review' : 'Submit review' ?>
             </button>
@@ -342,14 +332,20 @@ function drawBookingSchedule(
                 <button type="submit" class="btn booking-filter--submit">Filter</button>
             </form>
 
+            <?php
+            $filterQuery = '';
+            if ($filterCoach > 0)       $filterQuery .= '&coach=' . urlencode((string)$filterCoach);
+            if ($filterLevel !== '')    $filterQuery .= '&level=' . urlencode($filterLevel);
+            if ($filterCategory !== '') $filterQuery .= '&category=' . urlencode($filterCategory);
+            if ($filterSearch !== '')   $filterQuery .= '&search=' . urlencode($filterSearch);
+            ?>
+
             <nav class="week-nav">
-                <a href="<?= e(_bookingWeekUrl($prevWeek, $filterCoach, $filterLevel, $filterCategory, $filterSearch)) ?>"
-                    class="btn outline">&larr; Previous</a>
+                <a href="booking.php?week=<?= e(urlencode($prevWeek)) ?><?= $filterQuery ?>" class="btn outline">&larr; Previous</a>
                 <span class="week-nav__label">
                     <?= e(date('M j', strtotime($days[0]))) ?> &ndash; <?= e(date('M j, Y', strtotime($days[6]))) ?>
                 </span>
-                <a href="<?= e(_bookingWeekUrl($nextWeek, $filterCoach, $filterLevel, $filterCategory, $filterSearch)) ?>"
-                    class="btn outline">Next &rarr;</a>
+                <a href="booking.php?week=<?= e(urlencode($nextWeek)) ?><?= $filterQuery ?>" class="btn outline">Next &rarr;</a>
             </nav>
 
             <div class="schedule-shell card card--bare">
@@ -398,19 +394,9 @@ function drawBookingSchedule(
                                         if ($s->category === 'combat')      $cardClass .= ' class-card--combat';
                                         if ($isSelected)                    $cardClass .= ' class-card--selected';
                                         if ($isLive)                        $cardClass .= ' is-live';
-
-                                        $cardParams = array_filter(array(
-                                            'session_id' => $s->id,
-                                            'week'       => $weekStart,
-                                            'coach'      => $filterCoach ?: null,
-                                            'level'      => $filterLevel ?: null,
-                                            'category'   => $filterCategory ?: null,
-                                            'search'     => $filterSearch ?: null,
-                                        ), fn($v) => $v !== null && $v !== '');
-                                        $cardUrl = 'booking.php?' . http_build_query($cardParams);
                                     ?>
                                         <td rowspan="<?= e($rowspan) ?>" class="schedule-cell<?= $todayCls ?>">
-                                            <a href="<?= e($cardUrl) ?>" class="<?= e($cardClass) ?>">
+                                            <a href="booking.php?session_id=<?= e($s->id) ?>&week=<?= e(urlencode($weekStart)) ?><?= $filterQuery ?>" class="<?= e($cardClass) ?>">
                                                 <time class="class-card__time" datetime="<?= e(substr($s->start_time, 11, 5)) ?>">
                                                     <?= e(date('H:i', strtotime($s->start_time))) ?>
                                                 </time>
@@ -460,7 +446,7 @@ function drawBookingSchedule(
                         <?php foreach ($ptBookings as $pt):
                             $ptStart = new DateTime($pt['start_time']);
                             $ptEnd   = new DateTime($pt['end_time']);
-                            $ptDay   = array('Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday')[(int)$ptStart->format('N') - 1];
+                            $ptDay   = array('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday')[(int)$ptStart->format('N') - 1];
                         ?>
                             <li class="pt-week-card card">
                                 <div class="pt-week-card__time">
@@ -474,7 +460,7 @@ function drawBookingSchedule(
                                     </span>
                                 </div>
                                 <a href="trainer_profile.php?id=<?= e($pt['trainer_id']) ?>"
-                                   class="btn small outline dark pt-week-card__link">View trainer</a>
+                                    class="btn small outline dark pt-week-card__link">View trainer</a>
                             </li>
                         <?php endforeach; ?>
                     </ul>
