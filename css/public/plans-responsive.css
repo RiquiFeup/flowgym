@@ -1,9 +1,52 @@
+@media (max-width: 1320px) {
+  .page-hero__panel {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .page-hero__copy {
+    max-width: none;
+  }
+
+  .page-hero__stats {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    width: var(--size-full);
+  }
+
+  .page-hero__stats .stat-box {
+    flex: 1 1 11rem;
+    min-width: var(--space-0);
+  }
+}
+
 @media (max-width: 860px) {
+  .page-hero__panel {
+    padding: var(--space-6);
+    gap: var(--space-6);
+  }
+
+  .page-hero__stats {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .page-hero__stats .stat-box {
+    flex: 0 1 auto;
+    width: var(--size-full);
+  }
+
   .plans-cards-grid { grid-template-columns: 1fr; }
   .faq-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 480px) {
+  .page-hero__panel {
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-lg);
+    border-left: var(--border-thin);
+  }
+
   .plans-compare-wrap { overflow-x: auto; }
   .plans-compare-table { min-width: var(--compare-min-width); }
 }

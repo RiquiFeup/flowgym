@@ -21,7 +21,7 @@ if (isset($_GET['edit']) && is_numeric($_GET['edit'])) {
     $editing = User::getManagedAccount($db, (int)$_GET['edit']);
     if ($editing === null) {
         $session->addMessage('error', 'Account not found.');
-        header('Location: ../admin/account-management.php');
+        header('Location: /pages/admin/account-management.php');
         exit;
     }
 }

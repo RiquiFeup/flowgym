@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   async function fetchLiveMessages() {
     try {
-      const response = await fetch('../../api/api_messages.php', {
+      const response = await fetch('/api/api_messages.php', {
         headers: {
           'X-Ajax-Request': 'true'
         }

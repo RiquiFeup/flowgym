@@ -18,12 +18,12 @@ function drawAccountForm(?array $editing, array $plans, Session $session): void
                     </p>
                 </div>
                 <?php if ($isEdit): ?>
-                    <a href="../../pages/admin/account-management.php" class="btn small outline dark">Cancel</a>
+                    <a href="/pages/admin/account-management.php" class="btn small outline dark">Cancel</a>
                 <?php endif; ?>
             </header>
 
-            <form action="../../actions/admin/action_save_account.php" method="post" enctype="multipart/form-data"
-                class="mgmt-form" data-ajax-form data-api-url="../../api/api_accounts.php" data-ajax-reset="<?= e($isEdit ? 'false' : 'true') ?>">
+            <form action="/actions/admin/action_save_account.php" method="post" enctype="multipart/form-data"
+                class="mgmt-form" data-ajax-form data-api-url="/api/api_accounts.php" data-ajax-reset="<?= e($isEdit ? 'false' : 'true') ?>">
                 <input type="hidden" name="action" value="save_account">
                 <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>">
                 <?php if ($isEdit): ?>
@@ -213,11 +213,11 @@ function drawAccountsTable(array $accounts, Session $session): void
                                 </span>
                             </td>
                             <td class="mgmt-actions">
-                                <a href="../../pages/admin/account-management.php?edit=<?= e($account['id']) ?>"
+                                <a href="/pages/admin/account-management.php?edit=<?= e($account['id']) ?>"
                                     class="btn small outline dark">Edit</a>
                                 <?php if ((int)$account['id'] !== $session->getUserId()): ?>
-                                    <form action="../../actions/admin/action_toggle_account_status.php" method="post"
-                                        data-ajax-form data-api-url="../../api/api_accounts.php" data-refresh-selector=".account-table-section">
+                                    <form action="/actions/admin/action_toggle_account_status.php" method="post"
+                                        data-ajax-form data-api-url="/api/api_accounts.php" data-refresh-selector=".account-table-section">
                                         <input type="hidden" name="action" value="toggle_account_status">
                                         <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>">
                                         <input type="hidden" name="id" value="<?= e($account['id']) ?>">

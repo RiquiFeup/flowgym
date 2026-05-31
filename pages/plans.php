@@ -3,5 +3,5 @@
 declare(strict_types=1);
 
 $query = $_SERVER['QUERY_STRING'] ?? '';
-header('Location: public/plans.php' . ($query !== '' ? '?' . $query : ''));
+header('Location: /pages/public/plans.php' . ($query !== '' ? '?' . $query : ''));
 exit;

@@ -9,7 +9,7 @@ require_once(__DIR__ . '/../../database/models/contactmessage.class.php');
 
 $session = new Session();
 
-requireValidPostRequest($session, '../../pages/public/contact.php');
+requireValidPostRequest($session, '/pages/public/contact.php');
 
 $name    = trim($_POST['name'] ?? '');
 $email   = trim($_POST['email'] ?? '');
@@ -18,12 +18,12 @@ $message = trim($_POST['message'] ?? '');
 
 if (empty($name) || empty($email) || empty($message)) {
     $session->addMessage('error', 'Please fill in all required fields.');
-    finishAction($session, '../../pages/public/contact.php');
+    finishAction($session, '/pages/public/contact.php');
 }
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $session->addMessage('error', 'Invalid email address.');
-    finishAction($session, '../../pages/public/contact.php');
+    finishAction($session, '/pages/public/contact.php');
 }
 
 try {
@@ -34,4 +34,4 @@ try {
     $session->addMessage('error', 'Failed to send message. Please try again later.');
 }
 
-finishAction($session, '../../pages/public/contact.php');
+finishAction($session, '/pages/public/contact.php');

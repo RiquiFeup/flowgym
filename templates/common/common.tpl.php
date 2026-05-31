@@ -18,19 +18,19 @@ function drawHeader(Session $session, string $page = '', array $extraCss = array
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="description" content="FlowGym - book classes, meet trainers, find your plan.">
         <title>FlowGym</title>
-        <link rel="stylesheet" href="../../css/style.css">
+        <link rel="stylesheet" href="/css/style.css">
         <?php if ($safePage !== '' && file_exists(__DIR__ . '/../../css/' . $safePage . '.css')) { ?>
-            <link rel="stylesheet" href="../../css/<?= e($safePage) ?>.css">
+            <link rel="stylesheet" href="/css/<?= e($safePage) ?>.css">
         <?php } ?>
         <?php if ($safePage !== '' && file_exists(__DIR__ . '/../../css/' . $safePage . '-responsive.css')) { ?>
-            <link rel="stylesheet" href="../../css/<?= e($safePage) ?>-responsive.css">
+            <link rel="stylesheet" href="/css/<?= e($safePage) ?>-responsive.css">
         <?php } ?>
         <?php foreach ($safeExtraCss as $extra) {
             if (file_exists(__DIR__ . '/../../css/' . $extra . '.css')) { ?>
-                <link rel="stylesheet" href="../../css/<?= e($extra) ?>.css">
+                <link rel="stylesheet" href="/css/<?= e($extra) ?>.css">
         <?php } } ?>
         <?php if ($safePage !== '' && file_exists(__DIR__ . '/../../js/' . $safePage . '.js')) { ?>
-            <script type="module" src="../../js/<?= e($safePage) ?>.js?v=<?= e(filemtime(__DIR__ . '/../../js/' . $safePage . '.js')) ?>"></script>
+            <script type="module" src="/js/<?= e($safePage) ?>.js?v=<?= e(filemtime(__DIR__ . '/../../js/' . $safePage . '.js')) ?>"></script>
         <?php } ?>
     </head>
 
@@ -38,7 +38,7 @@ function drawHeader(Session $session, string $page = '', array $extraCss = array
         <header class="header">
             <nav class="navbar">
                 <input type="checkbox" id="nav-toggle" class="nav-toggle__input">
-                <a href="../../pages/public/home.php" class="logo">FlowGym</a>
+                <a href="/pages/public/home.php" class="logo">FlowGym</a>
                 <label for="nav-toggle" class="nav-toggle__btn">
                     <span class="nav-toggle__bar"></span>
                     <span class="nav-toggle__bar"></span>
@@ -46,12 +46,12 @@ function drawHeader(Session $session, string $page = '', array $extraCss = array
                 </label>
 
                 <ul class="nav-list">
-                    <li><a href="../../pages/public/home.php">Home</a></li>
-                    <li><a href="../../pages/member/booking.php">Booking</a></li>
-                    <li><a href="../../pages/public/equipment.php">Equipment</a></li>
-                    <li><a href="../../pages/public/trainers.php">Trainers</a></li>
-                    <li><a href="../../pages/public/plans.php">Plans</a></li>
-                    <li><a href="../../pages/public/contact.php">Contact</a></li>
+                    <li><a href="/pages/public/home.php">Home</a></li>
+                    <li><a href="/pages/member/booking.php">Booking</a></li>
+                    <li><a href="/pages/public/equipment.php">Equipment</a></li>
+                    <li><a href="/pages/public/trainers.php">Trainers</a></li>
+                    <li><a href="/pages/public/plans.php">Plans</a></li>
+                    <li><a href="/pages/public/contact.php">Contact</a></li>
                 </ul>
 
                 <?php
@@ -84,15 +84,15 @@ function drawFooter(): void
         <footer class="footer" id="contact">
             <div class="footer-inner">
                 <section class="footer-brand">
-                    <a href="../../pages/public/home.php" class="logo logo--light">FlowGym</a>
+                    <a href="/pages/public/home.php" class="logo logo--light">FlowGym</a>
                     <p class="footer-tagline">Move Better. Live Better.</p>
                 </section>
 
                 <nav>
                     <ul class="footer-nav">
-                        <li><a href="../../pages/member/booking.php">Booking</a></li>
-                        <li><a href="../../pages/public/trainers.php">Trainers</a></li>
-                        <li><a href="../../pages/public/plans.php">Plans</a></li>
+                        <li><a href="/pages/member/booking.php">Booking</a></li>
+                        <li><a href="/pages/public/trainers.php">Trainers</a></li>
+                        <li><a href="/pages/public/plans.php">Plans</a></li>
                     </ul>
                 </nav>
 
@@ -114,7 +114,7 @@ function drawFooter(): void
 function drawJoinButton(): void
 {
 ?>
-    <a href="../../pages/auth/register.php" class="btn secondary nav-cta">Join Now</a>
+    <a href="/pages/auth/register.php" class="btn secondary nav-cta">Join Now</a>
 <?php
 }
 
@@ -122,14 +122,14 @@ function drawUserProfileButton(Session $session): void
 {
     $photoFile = $session->getPhoto();
     $photo = ($photoFile !== null && file_exists(__DIR__ . '/../../assets/' . $photoFile))
-        ? '../../assets/' . $photoFile
-        : '../../assets/profile-avatar.png';
+        ? '/assets/' . $photoFile
+        : '/assets/profile-avatar.png';
     if ($session->getRole() === 'admin') {
-        $profileHref = '../../pages/admin/account-management.php';
+        $profileHref = '/pages/admin/account-management.php';
     } elseif ($session->getRole() === 'trainer') {
-        $profileHref = '../../pages/trainer/trainer_profile.php?id=' . $session->getUserId();
+        $profileHref = '/pages/trainer/trainer_profile.php?id=' . $session->getUserId();
     } else {
-        $profileHref = '../../pages/member/profile.php';
+        $profileHref = '/pages/member/profile.php';
     }
 ?>
     <a href="<?= e($profileHref) ?>" class="avatar avatar--sm nav-profile-avatar">

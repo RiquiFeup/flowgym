@@ -10,13 +10,13 @@ require_once(__DIR__ . '/../../database/models/personaltraining.class.php');
 
 $session = new Session();
 $trainerId = $session->getUserId() ?? 0;
-$redirect = '../../pages/trainer/trainer_profile.php?id=' . $trainerId;
+$redirect = '/pages/trainer/trainer_profile.php?id=' . $trainerId;
 
 requireValidPostRequest($session, '' . $redirect . '');
 
 if (!$session->isLoggedIn() || $session->getRole() !== 'trainer') {
     $session->addMessage('error', 'Only trainers can publish availability.');
-    finishAction($session, '../../pages/public/home.php');
+    finishAction($session, '/pages/public/home.php');
 }
 
 if (!$session->validateCsrf($_POST['csrf_token'] ?? '')) {

@@ -11,7 +11,7 @@ require_once(__DIR__ . '/../../templates/common/common.tpl.php');
 require_once(__DIR__ . '/../../templates/member/edit-profile.tpl.php');
 
 if (!$session->isLoggedIn()) {
-    header('Location: ../public/home.php');
+    header('Location: /pages/public/home.php');
     exit;
 }
 
@@ -20,7 +20,7 @@ $profile = User::getProfile($db, $session->getUserId());
 $trainer = $session->getRole() === 'trainer' ? Trainer::getById($db, $session->getUserId()) : null;
 
 if ($profile === null) {
-    header('Location: ../public/home.php');
+    header('Location: /pages/public/home.php');
     exit;
 }
 

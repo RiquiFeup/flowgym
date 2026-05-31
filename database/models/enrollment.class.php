@@ -53,12 +53,33 @@ class Enrollment
     public static function cancel(PDO $db, int $memberId, int $sessionId): array
     {
         $stmt = $db->prepare('
-            SELECT status
-            FROM class_enrollments
-            WHERE member_id = ? AND class_session_id = ? AND status != \'cancelled\'
+            SELECT ce.status, cs.status AS session_status, cs.start_time
+            FROM class_enrollments ce
+            JOIN class_sessions cs ON cs.id = ce.class_session_id
+            WHERE ce.member_id = ? AND ce.class_session_id = ? AND ce.status != \'cancelled\'
         ');
         $stmt->execute(array($memberId, $sessionId));
-        $previousStatus = $stmt->fetchColumn();
+        $enrollment = $stmt->fetch();
+
+        if (!$enrollment) {
+            return array(
+                'cancelled' => false,
+                'reason' => 'not_found',
+                'promoted' => null,
+                'spots_left' => self::getSpotsLeft($db, $sessionId),
+            );
+        }
+
+        if ($enrollment['session_status'] !== 'scheduled' || strtotime($enrollment['start_time']) <= time()) {
+            return array(
+                'cancelled' => false,
+                'reason' => 'class_started',
+                'promoted' => null,
+                'spots_left' => self::getSpotsLeft($db, $sessionId),
+            );
+        }
+
+        $previousStatus = $enrollment['status'];
 
         $stmt = $db->prepare('
             UPDATE class_enrollments
@@ -78,6 +99,7 @@ class Enrollment
 
         return array(
             'cancelled' => $cancelled,
+            'reason' => $cancelled ? null : 'not_found',
             'promoted' => $promoted,
             'spots_left' => self::getSpotsLeft($db, $sessionId),
         );

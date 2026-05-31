@@ -12,7 +12,7 @@ $session = new Session();
 
 if ($session->getRole() !== 'admin') {
     $session->addMessage('error', 'Access denied.');
-    header('Location: ../public/home.php');
+    header('Location: /pages/public/home.php');
     exit;
 }
 

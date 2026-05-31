@@ -6,11 +6,11 @@ require_once __DIR__ . '/../../utils/session.php';
 require_once __DIR__ . '/../../utils/ajax.php';
 $session = new Session();
 
-requireValidPostRequest($session, '../../pages/member/booking.php');
+requireValidPostRequest($session, '/pages/member/booking.php');
 
 if (!$session->isLoggedIn()) {
     $session->addMessage('error', 'Please log in.');
-    finishAction($session, '../../pages/auth/login.php');
+    finishAction($session, '/pages/auth/login.php');
 }
 
 require_once __DIR__ . '/../../database/core/connection.db.php';
@@ -24,7 +24,7 @@ $week      = preg_match('/^\d{4}-\d{2}-\d{2}$/', $_POST['week'] ?? '') ? $_POST[
 
 if ($sessionId <= 0) {
     $session->addMessage('error', 'Invalid session.');
-    finishAction($session, '../../pages/member/booking.php');
+    finishAction($session, '/pages/member/booking.php');
 }
 
 try {
@@ -39,13 +39,18 @@ if (isAjaxRequest()) {
     if ($result === null) {
         AjaxResponse::error(500, $errorMessage ?? 'A database error occurred.');
     }
+    $message = match ($result['reason'] ?? null) {
+        'class_started' => 'This class has already started and can no longer be cancelled.',
+        'not_found' => 'Booking could not be cancelled.',
+        default => $result['cancelled'] ? 'Booking cancelled.' : 'Booking could not be cancelled.',
+    };
     AjaxResponse::send(
         $result['cancelled'],
-        '',
-        array(),
+        $message,
+        array(array('type' => $result['cancelled'] ? 'success' : 'error', 'text' => $message)),
         null,
         array(
-            'status' => 'cancelled',
+            'status' => $result['cancelled'] ? 'cancelled' : ($result['reason'] ?? 'error'),
             'spots_left' => $result['spots_left'],
             'monthly_used' => $used,
             'promoted' => $result['promoted'],
@@ -56,9 +61,14 @@ if (isAjaxRequest()) {
 if ($result === null) {
     $session->addMessage('error', $errorMessage ?? 'A database error occurred.');
 } else {
-    $session->addMessage($result['cancelled'] ? 'success' : 'error', $result['cancelled'] ? 'Booking cancelled.' : 'Booking could not be cancelled.');
+    $message = match ($result['reason'] ?? null) {
+        'class_started' => 'This class has already started and can no longer be cancelled.',
+        'not_found' => 'Booking could not be cancelled.',
+        default => $result['cancelled'] ? 'Booking cancelled.' : 'Booking could not be cancelled.',
+    };
+    $session->addMessage($result['cancelled'] ? 'success' : 'error', $message);
 }
 
-$url = '../../pages/member/booking.php?session_id=' . $sessionId;
+$url = '/pages/member/booking.php?session_id=' . $sessionId;
 if ($week !== '') $url .= '&week=' . urlencode($week);
 finishAction($session, '' . $url . '');

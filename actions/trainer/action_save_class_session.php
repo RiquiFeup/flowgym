@@ -13,7 +13,7 @@ $session = new Session();
 $session->requireAdmin();
 $fail = static function (Session $session, string $message): void {
     $session->addMessage('error', $message);
-    finishAction($session, '../../pages/admin/classes-management.php');
+    finishAction($session, '/pages/admin/classes-management.php');
 };
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !$session->validateCsrf($_POST['csrf_token'] ?? '')) {
@@ -74,4 +74,4 @@ try {
     $fail($session, 'Database error: ' . $e->getMessage());
 }
 
-finishAction($session, '../../pages/admin/classes-management.php');
+finishAction($session, '/pages/admin/classes-management.php');

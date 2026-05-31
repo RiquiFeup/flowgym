@@ -11,7 +11,7 @@ $session = new Session();
 
 $session->requireAdmin();
 
-requireValidPostRequest($session, '../../pages/admin/classes-management.php');
+requireValidPostRequest($session, '/pages/admin/classes-management.php');
 
 $id                       = isset($_POST['id']) ? (int)$_POST['id'] : null;
 $name                     = trim($_POST['name'] ?? '');
@@ -22,7 +22,7 @@ $default_duration_minutes = (int)($_POST['default_duration_minutes'] ?? 60);
 
 if ($name === '' || $default_duration_minutes <= 0) {
     $session->addMessage('error', 'Invalid input data.');
-    finishAction($session, '../../pages/admin/classes-management.php');
+    finishAction($session, '/pages/admin/classes-management.php');
 }
 
 try {
@@ -39,4 +39,4 @@ try {
     $session->addMessage('error', 'Database error: ' . $e->getMessage());
 }
 
-finishAction($session, '../../pages/admin/classes-management.php');
+finishAction($session, '/pages/admin/classes-management.php');

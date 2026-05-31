@@ -11,13 +11,13 @@ $session = new Session();
 
 $session->requireAdmin();
 
-requireValidPostRequest($session, '../../pages/admin/classes-management.php');
+requireValidPostRequest($session, '/pages/admin/classes-management.php');
 
 $id = isset($_POST['id']) ? (int)$_POST['id'] : null;
 
 if (!$id) {
     $session->addMessage('error', 'Invalid session ID.');
-    finishAction($session, '../../pages/admin/classes-management.php');
+    finishAction($session, '/pages/admin/classes-management.php');
 }
 
 try {
@@ -28,4 +28,4 @@ try {
     $session->addMessage('error', 'Database error: ' . $e->getMessage());
 }
 
-finishAction($session, '../../pages/admin/classes-management.php');
+finishAction($session, '/pages/admin/classes-management.php');

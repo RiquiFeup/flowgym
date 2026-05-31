@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var search = searchInput.value.trim();
         var type   = typeFilter.value;
 
-        var url = '../../api/api_equipment.php'
+        var url = '/api/api_equipment.php'
             + '?search=' + encodeURIComponent(search)
             + '&type='   + encodeURIComponent(type);
 

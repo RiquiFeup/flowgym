@@ -12,9 +12,9 @@ function drawHero(bool $isLoggedIn)
                 <span class="text-highlight">built for people</span>
             </h1>
             <?php if ($isLoggedIn) { ?>
-                <a href="../../pages/member/booking.php" class="btn outline dark">Book a Class</a>
+                <a href="/pages/member/booking.php" class="btn outline dark">Book a Class</a>
             <?php } else { ?>
-                <a href="../../pages/auth/register.php" class="btn outline dark">Join Now</a>
+                <a href="/pages/auth/register.php" class="btn outline dark">Join Now</a>
             <?php } ?>
         </header>
 
@@ -26,7 +26,7 @@ function drawHero(bool $isLoggedIn)
             </ul>
 
             <figure class="hero-athlete">
-                <img src="../../assets/img_2.png" alt="Female athlete training with dumbbells" />
+                <img src="/assets/img_2.png" alt="Female athlete training with dumbbells" />
             </figure>
         </aside>
     </section>
@@ -36,8 +36,8 @@ function drawHero(bool $isLoggedIn)
 { ?>
     <section class="about container grid-2">
         <figure class="about-images">
-            <img class="about-img about-img--back" src="../../assets/img_1.jpg" alt="People training in the gym" />
-            <img class="about-img about-img--front" src="../../assets/img_3.jpg" alt="Athlete performing rows" />
+            <img class="about-img about-img--back" src="/assets/img_1.jpg" alt="People training in the gym" />
+            <img class="about-img about-img--front" src="/assets/img_3.jpg" alt="Athlete performing rows" />
         </figure>
 
         <article class="about-content">
@@ -68,7 +68,7 @@ function drawHero(bool $isLoggedIn)
                 </li>
             </ul>
 
-            <a href="../../pages/member/booking.php" class="btn">View Our Services</a>
+            <a href="/pages/member/booking.php" class="btn">View Our Services</a>
         </article>
     </section>
 <?php } ?>
@@ -83,7 +83,7 @@ function drawHero(bool $isLoggedIn)
             $planType = $plan->access_level === 'premium' ? 'premium' : 'normal';
 
             if ($index === 1) { ?>
-                <img src="../../assets/img_5.png" alt="Athlete training with heavy dumbbells" class="plan-img" />
+                <img src="/assets/img_5.png" alt="Athlete training with heavy dumbbells" class="plan-img" />
             <?php } ?>
 
             <article class="plan-card plan-card--<?= e($planType) ?>">
@@ -95,7 +95,7 @@ function drawHero(bool $isLoggedIn)
                     <strong>$<?= e(number_format($plan->getPricePerMonth(), 2)) ?></strong>
                     <span>per/mo</span>
                 </p>
-                <a href="../../pages/auth/register.php?plan=<?= e($plan->id) ?>" class="btn small">
+                <a href="/pages/auth/register.php?plan=<?= e($plan->id) ?>" class="btn small">
                     Start 1 Month Free
                 </a>
             </article>
@@ -111,7 +111,7 @@ function drawHero(bool $isLoggedIn)
         <article class="classes-row">
             <figure class="card--media">
                 <span class="badge badge--overlay">Book / Train / Progress</span>
-                <img src="../../assets/img_4.avif" alt="Gym internal classes" />
+                <img src="/assets/img_4.avif" alt="Gym internal classes" />
             </figure>
 
             <div class="classes-body">
@@ -121,7 +121,7 @@ function drawHero(bool $isLoggedIn)
                     <strong>functional strength</strong> and
                     <strong>recovery</strong>.
                 </p>
-                <a href="../../pages/member/booking.php" class="btn">Book Your Spot</a>
+                <a href="/pages/member/booking.php" class="btn">Book Your Spot</a>
             </div>
         </article>
 
@@ -131,10 +131,10 @@ function drawHero(bool $isLoggedIn)
                     Our <strong>dedicated coaches</strong> are athletes themselves,
                     committed to helping you <strong>break barriers</strong>.
                 </p>
-                <a href="../../pages/public/trainers.php" class="btn">Meet All Trainers</a>
+                <a href="/pages/public/trainers.php" class="btn">Meet All Trainers</a>
             </div>
             <figure class="card--media">
-                <img src="../../assets/img_1.jpg" alt="Our trainers and facilities" />
+                <img src="/assets/img_1.jpg" alt="Our trainers and facilities" />
             </figure>
         </article>
 </section>

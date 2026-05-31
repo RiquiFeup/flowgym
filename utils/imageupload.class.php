@@ -107,7 +107,6 @@ class ImageUpload
         if (function_exists('finfo_file')) {
             $finfo = finfo_open(FILEINFO_MIME_TYPE);
             $mime  = $finfo ? finfo_file($finfo, $path) : false;
-            if ($finfo) finfo_close($finfo);
             $allowed = array('image/jpeg', 'image/png', 'image/gif');
             if ($mime === false || !in_array($mime, $allowed, true)) {
                 return null;

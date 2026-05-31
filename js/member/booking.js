@@ -16,7 +16,7 @@ function bindScheduleEvents() {
         filterForm.addEventListener('submit', function (e) {
             e.preventDefault();
             var params = new URLSearchParams(new FormData(filterForm));
-            loadSchedule('booking.php?' + params.toString());
+            loadSchedule('/pages/member/booking.php?' + params.toString());
         });
     }
 

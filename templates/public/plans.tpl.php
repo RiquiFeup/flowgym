@@ -70,7 +70,7 @@ function drawPlanCards(?Plan $normal, ?Plan $premium): void
                     </li>
                 </ul>
 
-                <a href="../../pages/auth/register.php?plan=<?= e($normal->id) ?>" class="btn dark full">
+                <a href="/pages/auth/register.php?plan=<?= e($normal->id) ?>" class="btn dark full">
                     Get Started
                 </a>
             </article>
@@ -109,7 +109,7 @@ function drawPlanCards(?Plan $normal, ?Plan $premium): void
                     </li>
                 </ul>
 
-                <a href="../../pages/auth/register.php?plan=<?= e($premium->id) ?>" class="btn outline dark full">
+                <a href="/pages/auth/register.php?plan=<?= e($premium->id) ?>" class="btn outline dark full">
                     Get Started
                 </a>
             </article>

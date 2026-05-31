@@ -12,7 +12,7 @@ require_once(__DIR__ . '/../../database/models/plan.class.php');
 $session = new Session();
 $session->requireAdmin();
 
-requireValidPostRequest($session, '../../pages/admin/account-management.php');
+requireValidPostRequest($session, '/pages/admin/account-management.php');
 
 $db = getDatabaseConnection();
 $id = (int)($_POST['id'] ?? 0);
@@ -20,7 +20,7 @@ $existing = $id > 0 ? User::getManagedAccount($db, $id) : null;
 
 if ($id > 0 && $existing === null) {
     $session->addMessage('error', 'Account not found.');
-    finishAction($session, '../../pages/admin/account-management.php');
+    finishAction($session, '/pages/admin/account-management.php');
 }
 
 $isEdit = $existing !== null;
@@ -33,7 +33,7 @@ $dateOfBirth = trim((string)($_POST['date_of_birth'] ?? ''));
 $password = (string)($_POST['password'] ?? '');
 $passwordConfirm = (string)($_POST['password_confirm'] ?? '');
 $isActive = (int)($_POST['is_active'] ?? 1) === 1 ? 1 : 0;
-$redirect = '../../pages/admin/account-management.php' . ($id > 0 ? '?edit=' . $id : '');
+$redirect = '/pages/admin/account-management.php' . ($id > 0 ? '?edit=' . $id : '');
 
 if ((!$isEdit && !in_array($role, array('member', 'trainer', 'admin'), true))
     || $name === ''
@@ -160,4 +160,4 @@ try {
     finishAction($session, '' . $redirect . '');
 }
 
-finishAction($session, '../../pages/admin/account-management.php');
+finishAction($session, '/pages/admin/account-management.php');

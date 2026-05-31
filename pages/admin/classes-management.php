@@ -15,7 +15,7 @@ $session = new Session();
 
 if (!$session->isLoggedIn() || $session->getRole() !== 'admin') {
     $session->addMessage('error', 'Please log in as an administrator to access this page.');
-    header('Location: ../auth/login.php');
+    header('Location: /pages/auth/login.php');
     exit;
 }
 

@@ -11,13 +11,13 @@ $session = new Session();
 
 $session->requireAdmin();
 
-requireValidPostRequest($session, '../../pages/admin/classes-management.php');
+requireValidPostRequest($session, '/pages/admin/classes-management.php');
 
 $id = isset($_POST['id']) ? (int)$_POST['id'] : null;
 
 if (!$id) {
     $session->addMessage('error', 'Invalid class type ID.');
-    finishAction($session, '../../pages/admin/classes-management.php');
+    finishAction($session, '/pages/admin/classes-management.php');
 }
 
 try {
@@ -28,4 +28,4 @@ try {
     $session->addMessage('error', 'Cannot delete this class type as it might be used in scheduled sessions.');
 }
 
-finishAction($session, '../../pages/admin/classes-management.php');
+finishAction($session, '/pages/admin/classes-management.php');

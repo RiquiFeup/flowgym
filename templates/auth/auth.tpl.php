@@ -11,7 +11,7 @@ function drawLoginForm(Session $session): void
                 <p class="card__subtitle">Log in to manage your classes, bookings, and profile.</p>
             </header>
 
-            <form class="form" action="../../actions/auth/action_login.php" method="post">
+            <form class="form" action="/actions/auth/action_login.php" method="post">
                 <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>">
 
                 <fieldset class="form-fieldset">
@@ -52,13 +52,13 @@ function drawLoginForm(Session $session): void
 
             <p class="card__subtitle card__subtitle--right">
                 New to FlowGym?
-                <a href="../../pages/auth/register.php"><strong>Create your account</strong></a>
+                <a href="/pages/auth/register.php"><strong>Create your account</strong></a>
             </p>
         </article>
 
         <aside class="auth-visual">
             <figure class="card--media auth-visual__media">
-                <img src="../../assets/login.png" alt="Athlete training at FlowGym">
+                <img src="/assets/login.png" alt="Athlete training at FlowGym">
                 <figcaption class="badge badge--overlay">Move Better. Live Better.</figcaption>
             </figure>
         </aside>
@@ -74,7 +74,7 @@ function drawLoginForm(Session $session): void
                 <p class="card__subtitle">Join FlowGym to book classes, track your plan, and manage your profile.</p>
             </header>
 
-            <form class="form" action="../../actions/auth/action_register.php" method="post">
+            <form class="form" action="/actions/auth/action_register.php" method="post">
                 <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>">
 
                 <fieldset class="form-fieldset">
@@ -122,26 +122,32 @@ function drawLoginForm(Session $session): void
                     <div class="form-row form-row--two">
                         <div class="form-group">
                             <label class="form-label" for="password">Password</label>
-                            <input
-                                class="form-input"
-                                type="password"
-                                id="password"
-                                name="password"
-                                autocomplete="new-password"
-                                minlength="8"
-                                required>
+                            <div class="form-input-wrap form-input--suffixed">
+                                <input
+                                    class="form-input"
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    autocomplete="new-password"
+                                    minlength="8"
+                                    required>
+                                <button type="button" class="form-input-toggle">Show</button>
+                            </div>
                         </div>
 
                         <div class="form-group">
                             <label class="form-label" for="password_confirm">Confirm password</label>
-                            <input
-                                class="form-input"
-                                type="password"
-                                id="password_confirm"
-                                name="password_confirm"
-                                autocomplete="new-password"
-                                minlength="8"
-                                required>
+                            <div class="form-input-wrap form-input--suffixed">
+                                <input
+                                    class="form-input"
+                                    type="password"
+                                    id="password_confirm"
+                                    name="password_confirm"
+                                    autocomplete="new-password"
+                                    minlength="8"
+                                    required>
+                                <button type="button" class="form-input-toggle">Show</button>
+                            </div>
                         </div>
                     </div>
                 </fieldset>
@@ -153,13 +159,13 @@ function drawLoginForm(Session $session): void
 
             <p class="card__subtitle card__subtitle--right">
                 Already have an account?
-                <a href="../../pages/auth/login.php"><strong>Log in</strong></a>
+                <a href="/pages/auth/login.php"><strong>Log in</strong></a>
             </p>
         </article>
 
         <aside class="auth-visual">
             <figure class="card--media auth-visual__media">
-                <img src="../../assets/login.png" alt="Athlete training at FlowGym">
+                <img src="/assets/login.png" alt="Athlete training at FlowGym">
                 <figcaption class="badge badge--overlay">Move Better. Live Better.</figcaption>
             </figure>
         </aside>

@@ -5,7 +5,7 @@ declare(strict_types=1);
 function drawEquipmentForm(?Equipment $editing, array $rooms, array $assignments, string $csrf): void
 {
     $isEdit    = $editing !== null;
-    $action    = '../actions/admin/action_save_equipment.php';
+    $action    = '/actions/admin/action_save_equipment.php';
     $title     = $isEdit ? 'Edit Equipment' : 'Add Equipment';
     $assignMap = array();
     foreach ($assignments as $row) {
@@ -81,7 +81,7 @@ function drawEquipmentForm(?Equipment $editing, array $rooms, array $assignments
                         <?= e($isEdit ? 'Save Changes' : 'Add Equipment') ?>
                     </button>
                     <?php if ($isEdit): ?>
-                        <a href="../../pages/admin/equipment-management.php" class="btn outline dark">Cancel</a>
+                        <a href="/pages/admin/equipment-management.php" class="btn outline dark">Cancel</a>
                     <?php endif; ?>
                 </footer>
             </form>
@@ -120,9 +120,9 @@ function drawEquipmentTable(array $items, string $csrf): void
                             </td>
                             <td><?= e($item->total_quantity) ?></td>
                             <td class="mgmt-actions">
-                                <a href="../../pages/admin/equipment-management.php?edit=<?= e($item->id) ?>"
+                                <a href="/pages/admin/equipment-management.php?edit=<?= e($item->id) ?>"
                                    class="btn small outline dark">Edit</a>
-                                <form action="../../actions/admin/action_delete_equipment.php" method="post"
+                                <form action="/actions/admin/action_delete_equipment.php" method="post"
                                       >
                                     <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
                                     <input type="hidden" name="id" value="<?= e($item->id) ?>">

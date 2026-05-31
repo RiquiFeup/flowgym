@@ -18,7 +18,7 @@ function drawContactForm(string $csrf): void
 
     <section class="auth-shell contact-section container">
         <article class="card auth-card">
-            <form action="../../actions/public/action_contact.php" method="post" class="form">
+            <form action="/actions/public/action_contact.php" method="post" class="form">
                 <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
 
                 <div class="form-row--two">
@@ -51,7 +51,7 @@ function drawContactForm(string $csrf): void
 
         <aside class="auth-visual">
             <figure class="card--media auth-visual__media">
-                <img src="../../assets/login.png" alt="Athlete training at FlowGym">
+                <img src="/assets/login.png" alt="Athlete training at FlowGym">
             </figure>
         </aside>
     </section>

@@ -34,7 +34,7 @@ function drawTrainersHero(): void
 function drawTrainersFilters(array $specialties, string $filterSearch, string $filterSpecialty): void
 { ?>
     <search class="container">
-        <form class="filters-bar trainers-filters" method="get" action="trainers.php">
+        <form class="filters-bar trainers-filters" method="get" action="/pages/public/trainers.php">
             <label class="form-input form-input--inline" for="filter-search">
                 <span>Search</span>
                 <input id="filter-search" name="search" type="search" placeholder="Search coach name" value="<?= e($filterSearch) ?>">
@@ -63,12 +63,12 @@ function drawTrainersList(array $trainers): void
         <ul class="trainers-grid grid-3">
             <?php foreach ($trainers as $trainer) {
                 $photoSrc = $trainer->photo
-                    ? '../../assets/' . $trainer->photo
-                    : '../../assets/profile-avatar.png';
+                    ? '/assets/' . $trainer->photo
+                    : '/assets/profile-avatar.png';
             ?>
                 <li>
                     <article class="trainer-card card card--bare">
-                        <a href="../../pages/trainer/trainer_profile.php?id=<?= e($trainer->id) ?>">
+                        <a href="/pages/trainer/trainer_profile.php?id=<?= e($trainer->id) ?>">
                             <figure class="trainer-card__figure card--media">
                                 <img
                                     src="<?= e($photoSrc) ?>"

@@ -9,13 +9,13 @@ require_once(__DIR__ . '/../../database/models/personaltraining.class.php');
 
 $session = new Session();
 $trainerId = (int)($_POST['trainer_id'] ?? 0);
-$redirect = '../../pages/trainer/trainer_profile.php?id=' . $trainerId;
+$redirect = '/pages/trainer/trainer_profile.php?id=' . $trainerId;
 
 requireValidPostRequest($session, '' . $redirect . '');
 
 if (!$session->isLoggedIn() || $session->getRole() !== 'member') {
     $session->addMessage('error', 'Please log in as a member to request training.');
-    finishAction($session, '../../pages/auth/login.php');
+    finishAction($session, '/pages/auth/login.php');
 }
 
 if (!$session->validateCsrf($_POST['csrf_token'] ?? '')) {

@@ -51,6 +51,7 @@ function drawSelectedClassMeta(ClassSession $s, int $spotsLeft, ?int $monthlyLim
     $isMember = $isLoggedIn && $role === 'member';
     $hasActivePlan = $activePlan !== null;
     $canBook = $canBook && $hasActivePlan && $s->status === 'scheduled' && strtotime($s->start_time) > time() && !$atClassLimit;
+    $canCancel = $isMember && $s->status === 'scheduled' && strtotime($s->start_time) > time();
 ?>
     <div class="selection-strip__meta">
         <dl class="stat-box stat-box--inline">
@@ -107,36 +108,40 @@ function drawSelectedClassMeta(ClassSession $s, int $spotsLeft, ?int $monthlyLim
             data-csrf="<?= e($csrf) ?>"
             data-week="<?= e($weekStart) ?>">
             <?php if (!$isLoggedIn): ?>
-                <a href="../../pages/auth/login.php" class="btn outline">Sign in to book</a>
+                <a href="/pages/auth/login.php" class="btn outline">Sign in to book</a>
 
             <?php elseif ($enrollmentStatus === 'enrolled'): ?>
                 <p class="enrollment-badge enrollment-badge--enrolled">&#10003; You&rsquo;re booked in</p>
-                <form action="../../actions/member/action_cancel_enrollment.php" method="post">
-                    <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
-                    <input type="hidden" name="session_id" value="<?= e($s->id) ?>">
-                    <input type="hidden" name="week" value="<?= e($weekStart) ?>">
-                    <button type="submit" class="btn outline">Cancel booking</button>
-                </form>
+                <?php if ($canCancel): ?>
+                    <form action="/actions/member/action_cancel_enrollment.php" method="post">
+                        <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
+                        <input type="hidden" name="session_id" value="<?= e($s->id) ?>">
+                        <input type="hidden" name="week" value="<?= e($weekStart) ?>">
+                        <button type="submit" class="btn outline">Cancel booking</button>
+                    </form>
+                <?php endif; ?>
 
             <?php elseif ($enrollmentStatus === 'waitlist'): ?>
                 <p class="enrollment-badge">On waitlist</p>
-                <form action="../../actions/member/action_cancel_enrollment.php" method="post">
-                    <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
-                    <input type="hidden" name="session_id" value="<?= e($s->id) ?>">
-                    <input type="hidden" name="week" value="<?= e($weekStart) ?>">
-                    <button type="submit" class="btn outline">Leave waitlist</button>
-                </form>
+                <?php if ($canCancel): ?>
+                    <form action="/actions/member/action_cancel_enrollment.php" method="post">
+                        <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
+                        <input type="hidden" name="session_id" value="<?= e($s->id) ?>">
+                        <input type="hidden" name="week" value="<?= e($weekStart) ?>">
+                        <button type="submit" class="btn outline">Leave waitlist</button>
+                    </form>
+                <?php endif; ?>
 
             <?php elseif ($isMember && !$hasActivePlan): ?>
                 <p class="enrollment-badge enrollment-badge--limit">Active plan required.</p>
-                <a href="../../pages/public/plans.php" class="btn outline">Choose a plan</a>
+                <a href="/pages/public/plans.php" class="btn outline">Choose a plan</a>
 
             <?php elseif ($isMember && $atClassLimit): ?>
                 <p class="enrollment-badge enrollment-badge--limit">Monthly limit reached.</p>
-                <a href="../../pages/public/plans.php" class="btn outline">Upgrade to Premium</a>
+                <a href="/pages/public/plans.php" class="btn outline">Upgrade to Premium</a>
 
             <?php elseif ($canBook && $spotsLeft > 0): ?>
-                <form action="../../actions/member/action_enroll_class.php" method="post">
+                <form action="/actions/member/action_enroll_class.php" method="post">
                     <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
                     <input type="hidden" name="session_id" value="<?= e($s->id) ?>">
                     <input type="hidden" name="week" value="<?= e($weekStart) ?>">
@@ -144,7 +149,7 @@ function drawSelectedClassMeta(ClassSession $s, int $spotsLeft, ?int $monthlyLim
                 </form>
 
             <?php elseif ($canBook): ?>
-                <form action="../../actions/member/action_enroll_class.php" method="post">
+                <form action="/actions/member/action_enroll_class.php" method="post">
                     <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
                     <input type="hidden" name="session_id" value="<?= e($s->id) ?>">
                     <input type="hidden" name="week" value="<?= e($weekStart) ?>">
@@ -163,8 +168,8 @@ function drawSelectedClassCoach(ClassSession $s): void
             <?php
             $trainerPhotoFile = $s->trainer_photo;
             $photo = ($trainerPhotoFile !== null && file_exists(__DIR__ . '/../../assets/' . $trainerPhotoFile))
-                ? '../../assets/' . $trainerPhotoFile
-                : '../../assets/profile-avatar.png';
+                ? '/assets/' . $trainerPhotoFile
+                : '/assets/profile-avatar.png';
             ?>
             <img src="<?= e($photo) ?>"
                 alt="<?= e($s->trainer_name) ?>"
@@ -204,8 +209,8 @@ function drawSelectedClassReviews(array $classReviews): void
                         <?php
                         $rPhotoFile = $review['reviewer_photo'];
                         $rPhoto = ($rPhotoFile !== null && file_exists(__DIR__ . '/../../assets/' . $rPhotoFile))
-                            ? '../../assets/' . $rPhotoFile
-                            : '../../assets/profile-avatar.png';
+                            ? '/assets/' . $rPhotoFile
+                            : '/assets/profile-avatar.png';
                         ?>
                         <img src="<?= e($rPhoto) ?>" alt="<?= e($review['reviewer_name']) ?>" class="review-item__avatar">
                         <div class="review-item__body">
@@ -235,7 +240,7 @@ function drawSelectedClassReviewForm(ClassSession $s, ?array $existingReview, st
         <?php if ($existingReview !== null): ?>
             <p class="review-saved-note">You rated this class <?= e($existingReview['rating']) ?>/5. Update below.</p>
         <?php endif; ?>
-        <form id="review-form" action="../../actions/member/action_save_review.php" method="post" class="review-form">
+        <form id="review-form" action="/actions/member/action_save_review.php" method="post" class="review-form">
             <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
             <input type="hidden" name="session_id" value="<?= e($s->id) ?>">
             <fieldset class="review-stars">
@@ -288,7 +293,7 @@ function drawBookingSchedule(
     <section class="section-shell section-shell--tight" id="schedule">
         <div class="container stack-lg">
 
-            <form class="filters-bar" method="get" action="booking.php">
+            <form class="filters-bar" method="get" action="/pages/member/booking.php">
                 <input type="hidden" name="week" value="<?= e($weekStart) ?>">
                 <label class="form-input form-input--inline booking-filter--search" for="filter-search">
                     <span>Search</span>
@@ -341,11 +346,11 @@ function drawBookingSchedule(
             ?>
 
             <nav class="week-nav">
-                <a href="../../pages/member/booking.php?week=<?= e(urlencode($prevWeek)) ?><?= e($filterQuery) ?>" class="btn outline">&larr; Previous</a>
+                <a href="/pages/member/booking.php?week=<?= e(urlencode($prevWeek)) ?><?= e($filterQuery) ?>" class="btn outline">&larr; Previous</a>
                 <span class="week-nav__label">
                     <?= e(date('M j', strtotime($days[0]))) ?> &ndash; <?= e(date('M j, Y', strtotime($days[6]))) ?>
                 </span>
-                <a href="../../pages/member/booking.php?week=<?= e(urlencode($nextWeek)) ?><?= e($filterQuery) ?>" class="btn outline">Next &rarr;</a>
+                <a href="/pages/member/booking.php?week=<?= e(urlencode($nextWeek)) ?><?= e($filterQuery) ?>" class="btn outline">Next &rarr;</a>
             </nav>
 
             <div class="schedule-shell card card--bare">
@@ -396,7 +401,7 @@ function drawBookingSchedule(
                                         if ($isLive)                        $cardClass .= ' is-live';
                                     ?>
                                         <td rowspan="<?= e($rowspan) ?>" class="schedule-cell<?= e($todayCls) ?>">
-                                            <a href="../../pages/member/booking.php?session_id=<?= e($s->id) ?>&week=<?= e(urlencode($weekStart)) ?><?= e($filterQuery) ?>" class="<?= e($cardClass) ?>">
+                                            <a href="/pages/member/booking.php?session_id=<?= e($s->id) ?>&week=<?= e(urlencode($weekStart)) ?><?= e($filterQuery) ?>" class="<?= e($cardClass) ?>">
                                                 <time class="class-card__time" datetime="<?= e(substr($s->start_time, 11, 5)) ?>">
                                                     <?= e(date('H:i', strtotime($s->start_time))) ?>
                                                 </time>
@@ -459,7 +464,7 @@ function drawBookingSchedule(
                                         <?= e(ucfirst($pt['status'])) ?>
                                     </span>
                                 </div>
-                                <a href="../../pages/trainer/trainer_profile.php?id=<?= e($pt['trainer_id']) ?>"
+                                <a href="/pages/trainer/trainer_profile.php?id=<?= e($pt['trainer_id']) ?>"
                                     class="btn small outline dark pt-week-card__link">View trainer</a>
                             </li>
                         <?php endforeach; ?>

@@ -54,6 +54,20 @@
   .selection-strip__coach { padding: var(--space-6); }
 
   .coach-panel { grid-template-columns: var(--grid-fluid); }
+
+  .pt-week-section {
+    padding: var(--space-5) var(--space-6);
+  }
+
+  .pt-week-card {
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .pt-week-card__link {
+    width: var(--size-full);
+    margin-left: var(--space-0);
+  }
 }
 
 /* ── Small phone ──────────────────────────────────── */
@@ -71,5 +85,27 @@
   .filters-bar {
     padding: var(--space-3);
     border-radius: var(--radius-lg);
+  }
+
+  .pt-week-section {
+    padding: var(--space-4);
+  }
+
+  .pt-week-section__title {
+    font-size: var(--text-2xl);
+  }
+
+  .pt-week-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-4);
+  }
+
+  .pt-week-card__time {
+    min-width: var(--space-0);
+  }
+
+  .pt-week-card__info {
+    align-items: flex-start;
   }
 }

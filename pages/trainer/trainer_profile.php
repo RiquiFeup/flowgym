@@ -20,7 +20,7 @@ $trainer = $trainerId > 0 ? Trainer::getById($db, $trainerId) : null;
 
 if ($trainer === null) {
     $session->addMessage('error', 'Trainer not found.');
-    header('Location: ../public/trainers.php');
+    header('Location: /pages/public/trainers.php');
     exit;
 }
 

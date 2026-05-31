@@ -5,7 +5,7 @@ declare(strict_types=1);
 function drawClassTypeForm(?ClassType $editing, string $csrf): void
 {
     $isEdit = $editing !== null;
-    $action = '../actions/admin/action_save_class_type.php';
+    $action = '/actions/admin/action_save_class_type.php';
     $title  = $isEdit ? 'Edit Class Catalog' : 'Add Class to Catalog';
 ?>
     <section class="mgmt-form-section" id="class-type-form-section">
@@ -58,7 +58,7 @@ function drawClassTypeForm(?ClassType $editing, string $csrf): void
                         <?= e($isEdit ? 'Save Changes' : 'Add Class Type') ?>
                     </button>
                     <?php if ($isEdit): ?>
-                        <a href="../../pages/admin/classes-management.php" class="btn outline dark">Cancel</a>
+                        <a href="/pages/admin/classes-management.php" class="btn outline dark">Cancel</a>
                     <?php endif; ?>
                 </footer>
             </form>
@@ -95,8 +95,8 @@ function drawClassTypeTable(array $types, string $csrf): void
                             </td>
                             <td><?= e($t->default_duration_minutes) ?> mins</td>
                             <td class="mgmt-actions">
-                                <a href="../../pages/admin/classes-management.php?edit_type=<?= e($t->id) ?>" class="btn small outline dark">Edit</a>
-                                <form action="../../actions/admin/action_delete_class_type.php" method="post">
+                                <a href="/pages/admin/classes-management.php?edit_type=<?= e($t->id) ?>" class="btn small outline dark">Edit</a>
+                                <form action="/actions/admin/action_delete_class_type.php" method="post">
                                     <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
                                     <input type="hidden" name="id" value="<?= e($t->id) ?>">
                                     <button type="submit" class="btn small dark">Delete</button>
@@ -114,7 +114,7 @@ function drawClassTypeTable(array $types, string $csrf): void
 function drawClassSessionForm(?ClassSession $editing, array $types, array $trainers, array $rooms, string $csrf): void
 {
     $isEdit = $editing !== null;
-    $action = '../actions/trainer/action_save_class_session.php';
+    $action = '/actions/trainer/action_save_class_session.php';
     $title  = $isEdit ? 'Edit Scheduled Session' : 'Schedule a Session';
 ?>
     <section class="mgmt-form-section mt-12" id="session-form-section">
@@ -198,7 +198,7 @@ function drawClassSessionForm(?ClassSession $editing, array $types, array $train
                         <?= e($isEdit ? 'Save Session' : 'Schedule Session') ?>
                     </button>
                     <?php if ($isEdit): ?>
-                        <a href="../../pages/admin/classes-management.php" class="btn outline dark">Cancel</a>
+                        <a href="/pages/admin/classes-management.php" class="btn outline dark">Cancel</a>
                     <?php endif; ?>
                 </footer>
             </form>
@@ -240,10 +240,10 @@ function drawClassSessionTable(array $sessions, string $csrf, int $selectedClass
                                 </span>
                             </td>
                             <td class="mgmt-actions">
-                                <a href="../../pages/admin/classes-management.php?class_session_id=<?= e($s->id) ?>#selected-class-roster"
+                                <a href="/pages/admin/classes-management.php?class_session_id=<?= e($s->id) ?>#selected-class-roster"
                                    class="btn small outline dark<?= $selectedClassId === $s->id ? ' is-active' : '' ?>">View</a>
-                                <a href="../../pages/admin/classes-management.php?edit_session=<?= e($s->id) ?>" class="btn small outline dark">Edit</a>
-                                <form action="../../actions/trainer/action_delete_class_session.php" method="post">
+                                <a href="/pages/admin/classes-management.php?edit_session=<?= e($s->id) ?>" class="btn small outline dark">Edit</a>
+                                <form action="/actions/trainer/action_delete_class_session.php" method="post">
                                     <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
                                     <input type="hidden" name="id" value="<?= e($s->id) ?>">
                                     <button type="submit" class="btn small dark">Delete</button>

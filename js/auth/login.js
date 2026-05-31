@@ -40,10 +40,14 @@ document.addEventListener('DOMContentLoaded', () => {
           if (result.success) {
             const hasSuccess = result.messages && result.messages.some(m => m.type === 'success');
             if (hasSuccess) {
-                window.location.href = result.redirect || '../../pages/public/home.php';
+                window.location.href = result.redirect || '/pages/public/home.php';
             } else {
                 result.messages.forEach(msg => showFlashMessage(msg.type, msg.text));
             }
+          } else if (result.messages) {
+            result.messages.forEach(msg => showFlashMessage(msg.type, msg.text));
+          } else {
+            showFlashMessage('error', result.error || 'Invalid credentials. Please try again.');
           }
         }
       } catch (error) {

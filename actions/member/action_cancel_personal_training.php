@@ -9,13 +9,13 @@ require_once(__DIR__ . '/../../database/models/personaltraining.class.php');
 
 $session = new Session();
 $trainerId = (int)($_POST['trainer_id'] ?? 0);
-$redirect = $trainerId > 0 ? '../../pages/trainer/trainer_profile.php?id=' . $trainerId : '../../pages/member/profile.php';
+$redirect = $trainerId > 0 ? '/pages/trainer/trainer_profile.php?id=' . $trainerId : '/pages/member/profile.php';
 
 requireValidPostRequest($session, '' . $redirect . '');
 
 if (!$session->isLoggedIn() || $session->getRole() !== 'member') {
     $session->addMessage('error', 'Only members can cancel their training sessions.');
-    finishAction($session, '../../pages/auth/login.php');
+    finishAction($session, '/pages/auth/login.php');
 }
 
 if (!$session->validateCsrf($_POST['csrf_token'] ?? '')) {

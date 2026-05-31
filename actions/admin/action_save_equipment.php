@@ -5,16 +5,16 @@ require_once __DIR__ . '/../../utils/session.php';
 require_once __DIR__ . '/../../utils/ajax.php';
 $session = new Session();
 
-requireValidPostRequest($session, '../../pages/admin/equipment-management.php');
+requireValidPostRequest($session, '/pages/admin/equipment-management.php');
 
 if (!$session->isLoggedIn() || $session->getRole() !== 'admin') {
     $session->addMessage('error', 'Access denied.');
-    finishAction($session, '../../pages/public/home.php');
+    finishAction($session, '/pages/public/home.php');
 }
 
 if (!$session->validateCsrf($_POST['csrf_token'] ?? '')) {
     $session->addMessage('error', 'Invalid request.');
-    finishAction($session, '../../pages/admin/equipment-management.php');
+    finishAction($session, '/pages/admin/equipment-management.php');
 }
 
 require_once __DIR__ . '/../../database/core/connection.db.php';
@@ -31,7 +31,7 @@ $validStatuses = array('available', 'reserved', 'maintenance');
 
 if ($name === '' || !in_array($type, $validTypes, true) || !in_array($status, $validStatuses, true)) {
     $session->addMessage('error', 'Invalid input. Check name, type and status.');
-    header('Location: ../../pages/admin/equipment-management.php' . ($id > 0 ? '?edit=' . $id : ''));
+    header('Location: /pages/admin/equipment-management.php' . ($id > 0 ? '?edit=' . $id : ''));
     exit;
 }
 
@@ -53,4 +53,4 @@ $msg     = $photoError ?? ($id > 0 ? 'Equipment updated.' : 'Equipment added.');
 $msgType = $photoError !== null ? 'error' : 'success';
 $session->addMessage($msgType, $msg);
 
-finishAction($session, '../../pages/admin/equipment-management.php');
+finishAction($session, '/pages/admin/equipment-management.php');

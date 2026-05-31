@@ -32,10 +32,10 @@ function drawTrainerPublicProfileForm(Trainer $trainer, Session $session): void
     <section class="card">
         <header class="card__header">
             <h2 class="card__title">Trainer Profile</h2>
-            <a href="../../pages/trainer/trainer_profile.php?id=<?= e($trainer->id) ?>" class="btn ghost small">View page</a>
+            <a href="/pages/trainer/trainer_profile.php?id=<?= e($trainer->id) ?>" class="btn ghost small">View page</a>
         </header>
-        <form class="form" action="../../actions/trainer/action_update_trainer_profile.php" method="post"
-            data-ajax-form data-api-url="../../api/api_trainer_profile.php" data-refresh-selector=".profile-page">
+        <form class="form" action="/actions/trainer/action_update_trainer_profile.php" method="post"
+            data-ajax-form data-api-url="/api/api_trainer_profile.php" data-refresh-selector=".profile-page">
             <input type="hidden" name="action" value="update_trainer_profile">
             <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>">
             <label class="form-group" for="trainer-bio">
@@ -67,7 +67,7 @@ function drawTrainerPublicProfileForm(Trainer $trainer, Session $session): void
 function drawProfileHero(UserProfile $profile, ?Trainer $trainer): void
 {
     $isTrainer = $trainer !== null;
-    $photo = $profile->photo !== null ? '../../assets/' . $profile->photo : '../../assets/profile-avatar.png';
+    $photo = $profile->photo !== null ? '/assets/' . $profile->photo : '/assets/profile-avatar.png';
 ?>
     <section class="profile-hero">
         <header class="profile-hero__inner container<?= $isTrainer ? ' profile-hero__inner--trainer' : '' ?>">
@@ -154,8 +154,8 @@ function drawProfileForm(UserProfile $profile, Session $session): void
             <p class="card__subtitle">Update your personal information</p>
         </header>
 
-        <form class="form" id="profile-edit-form" action="../../actions/member/action_update_profile.php" method="post"
-            enctype="multipart/form-data" novalidate data-ajax-form data-api-url="../../api/api_profile.php"
+        <form class="form" id="profile-edit-form" action="/actions/member/action_update_profile.php" method="post"
+            enctype="multipart/form-data" novalidate data-ajax-form data-api-url="/api/api_profile.php"
             data-refresh-selector=".profile-page">
             <input type="hidden" name="action" value="update_profile" />
             <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>" />
@@ -327,7 +327,7 @@ function drawMembershipPanel(UserProfile $profile): void
             <?php } ?>
         </ul>
 
-        <a href="../../pages/public/home.php#plans" class="btn dark full" id="manage-plan-btn">Manage plan</a>
+        <a href="/pages/public/home.php#plans" class="btn dark full" id="manage-plan-btn">Manage plan</a>
     </section>
 <?php }
 
@@ -339,8 +339,8 @@ function drawPhysicalStatsForm(UserProfile $profile, Session $session): void
             <p class="card__subtitle card__subtitle--right">Edit your physical stats</p>
         </header>
 
-        <form class="form" id="physical-stats-form" action="../../actions/member/action_update_physical_stats.php" method="post"
-            novalidate data-ajax-form data-api-url="../../api/api_profile.php" data-refresh-selector=".profile-page">
+        <form class="form" id="physical-stats-form" action="/actions/member/action_update_physical_stats.php" method="post"
+            novalidate data-ajax-form data-api-url="/api/api_profile.php" data-refresh-selector=".profile-page">
             <input type="hidden" name="action" value="update_physical_stats" />
             <input type="hidden" name="csrf_token" value="<?= e($session->getCsrf()) ?>" />
 

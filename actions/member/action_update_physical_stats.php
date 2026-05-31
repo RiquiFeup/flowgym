@@ -8,12 +8,12 @@ require_once(__DIR__ . '/../../database/models/user.class.php');
 
 $session = new Session();
 
-requireValidPostRequest($session, '../../pages/public/home.php');
-if (!$session->isLoggedIn()) { finishAction($session, '../../pages/public/home.php'); }
+requireValidPostRequest($session, '/pages/public/home.php');
+if (!$session->isLoggedIn()) { finishAction($session, '/pages/public/home.php'); }
 
 if (!$session->validateCsrf($_POST['csrf_token'] ?? '')) {
     $session->addMessage('error', 'Invalid request. Please try again.');
-    finishAction($session, '../../pages/member/edit-profile.php');
+    finishAction($session, '/pages/member/edit-profile.php');
 }
 
 $weightKg = UserProfile::parseOptionalMeasurement($_POST['weight'] ?? '');
@@ -29,11 +29,11 @@ if (
     ($bodyFatPct !== null && ($bodyFatPct < 0 || $bodyFatPct > 100))
 ) {
     $session->addMessage('error', 'Please enter valid physical stats.');
-    finishAction($session, '../../pages/member/edit-profile.php');
+    finishAction($session, '/pages/member/edit-profile.php');
 }
 
 $db = getDatabaseConnection();
 User::updatePhysicalStats($db, $session->getUserId(), $weightKg, $heightCm, $bodyFatPct);
 $session->addMessage('success', 'Physical stats updated successfully.');
 
-finishAction($session, '../../pages/member/edit-profile.php');
+finishAction($session, '/pages/member/edit-profile.php');

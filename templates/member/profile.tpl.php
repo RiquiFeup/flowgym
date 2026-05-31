@@ -18,7 +18,7 @@ function drawUserProfile(UserProfile $profile, array $classBookings, array $trai
 
 function drawUserProfileHero(UserProfile $profile, string $csrf): void
 {
-    $photo = $profile->photo !== null ? '../../assets/' . $profile->photo : '../../assets/profile-avatar.png';
+    $photo = $profile->photo !== null ? '/assets/' . $profile->photo : '/assets/profile-avatar.png';
 ?>
     <section class="container user-profile-hero">
         <section class="user-profile-avatar-block">
@@ -28,7 +28,7 @@ function drawUserProfileHero(UserProfile $profile, string $csrf): void
                     alt="Profile photo of <?= e($profile->name) ?>"
                 >
             </figure>
-            <a href="../../pages/member/edit-profile.php" class="btn dark user-profile-edit">Edit profile</a>
+            <a href="/pages/member/edit-profile.php" class="btn dark user-profile-edit">Edit profile</a>
         </section>
 
         <h1 class="display-title"><?= e($profile->name) ?></h1>
@@ -39,7 +39,7 @@ function drawUserProfileHero(UserProfile $profile, string $csrf): void
         </p>
 
         <div class="user-profile-actions">
-            <form action="../../actions/auth/action_logout.php" method="post">
+            <form action="/actions/auth/action_logout.php" method="post">
                 <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
                 <button type="submit" class="btn outline">Logout</button>
             </form>
@@ -74,7 +74,7 @@ function drawUserMembershipSummary(UserProfile $profile): void
         <div class="user-profile-card__body">
             <p class="user-profile-plan"><?= e($profile->getPlanTier()) ?></p>
             <p class="card__subtitle"><?= e($profile->getSubscriptionEndDate()) ?></p>
-            <a href="../../pages/public/plans.php" class="btn ghost full">View plans</a>
+            <a href="/pages/public/plans.php" class="btn ghost full">View plans</a>
         </div>
     </article>
 <?php }
@@ -84,7 +84,7 @@ function drawUserPhysicalStatsSummary(UserProfile $profile): void
     <article class="card user-profile-card">
         <header class="card__header">
             <h2 class="card__title">Physical Stats</h2>
-            <a href="../../pages/member/edit-profile.php" class="btn ghost">Edit stats</a>
+            <a href="/pages/member/edit-profile.php" class="btn ghost">Edit stats</a>
         </header>
         <section class="user-profile-card__body">
             <ul class="profile-stat-grid">
@@ -114,7 +114,7 @@ function drawUserTrainingOverview(UserProfile $profile, array $trainingBookings,
     <article class="card user-profile-card user-profile-card--wide">
         <header class="card__header">
             <h2 class="card__title" id="training-heading">Training</h2>
-            <a href="../../pages/public/trainers.php" class="btn ghost">Find trainer</a>
+            <a href="/pages/public/trainers.php" class="btn ghost">Find trainer</a>
         </header>
 
         <div class="user-profile-card__body">
@@ -128,7 +128,7 @@ function drawUserClassBookings(UserProfile $profile, array $bookings): void
     <article class="card user-profile-card user-profile-card--wide">
         <header class="card__header">
             <h2 class="card__title" id="classes-heading">Class Bookings</h2>
-            <a href="../../pages/member/booking.php" class="btn ghost">Book class</a>
+            <a href="/pages/member/booking.php" class="btn ghost">Book class</a>
         </header>
 
         <div class="user-profile-card__body">
@@ -186,8 +186,8 @@ function drawUserTrainingBookingsList(UserProfile $profile, array $bookings, str
                     </p>
                     <?php if (in_array($booking->status, array('pending', 'confirmed'), true)
                         && strtotime($booking->end_time) > time()) { ?>
-                        <form action="../../actions/member/action_cancel_personal_training.php" method="post"
-                            data-ajax-form data-api-url="../../api/api_profile.php" data-refresh-selector=".user-profile-page">
+                        <form action="/actions/member/action_cancel_personal_training.php" method="post"
+                            data-ajax-form data-api-url="/api/api_profile.php" data-refresh-selector=".user-profile-page">
                             <input type="hidden" name="action" value="cancel_personal_training">
                             <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
                             <input type="hidden" name="booking_id" value="<?= e($booking->id) ?>">

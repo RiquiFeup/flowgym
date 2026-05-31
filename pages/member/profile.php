@@ -14,7 +14,7 @@ require_once(__DIR__ . '/../../templates/common/common.tpl.php');
 require_once(__DIR__ . '/../../templates/member/profile.tpl.php');
 
 if (!$session->isLoggedIn()) {
-    header('Location: ../public/home.php');
+    header('Location: /pages/public/home.php');
     exit;
 }
 
@@ -25,7 +25,7 @@ PersonalTraining::syncAutomaticStatuses($db);
 $profile = User::getProfile($db, $session->getUserId());
 
 if ($profile === null) {
-    header('Location: ../public/home.php');
+    header('Location: /pages/public/home.php');
     exit;
 }
 

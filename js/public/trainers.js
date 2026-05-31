@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     try {
       const response = await fetch(
-        `../../api/api_trainers.php?search=${encodeURIComponent(searchVal)}&specialty=${encodeURIComponent(specialtyVal)}`
+        `/api/api_trainers.php?search=${encodeURIComponent(searchVal)}&specialty=${encodeURIComponent(specialtyVal)}`
       );
       if (!response.ok) throw new Error('Network response was not ok');
 
@@ -30,13 +30,13 @@ document.addEventListener('DOMContentLoaded', () => {
         article.className = 'trainer-card card card--bare';
 
         const a = document.createElement('a');
-        a.href = `trainer_profile.php?id=${trainer.id}`;
+        a.href = `/pages/trainer/trainer_profile.php?id=${trainer.id}`;
 
         const figure = document.createElement('figure');
         figure.className = 'trainer-card__figure card--media';
 
         const img = document.createElement('img');
-        img.src = trainer.photo ? `../assets/${trainer.photo}` : '../assets/profile-avatar.png';
+        img.src = trainer.photo ? `/assets/${trainer.photo}` : '/assets/profile-avatar.png';
         img.alt = `Photo of ${trainer.name}`;
         img.className = 'trainer-card__img';
 
