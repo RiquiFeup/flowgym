@@ -183,7 +183,7 @@ details[open] .equipment-item__toggle {
   background: var(--color-green-trans-12);
   color: var(--color-green-dark);
   border: var(--border-width-sm) solid var(--color-green-trans-16);
-  padding: var(--equipment-badge-padding-block) var(--equipment-badge-padding-inline);
+  padding: var(--badge-compact-padding-block) var(--badge-compact-padding-inline);
   font-size: var(--text-xs);
   font-weight: var(--font-weight-bold);
   letter-spacing: var(--letter-spacing-form-legend);
@@ -195,7 +195,7 @@ details[open] .equipment-item__toggle {
   background: var(--color-error-trans-7);
   color: var(--color-error);
   border: var(--border-width-sm) solid var(--color-error-trans-18);
-  padding: var(--equipment-badge-padding-block) var(--equipment-badge-padding-inline);
+  padding: var(--badge-compact-padding-block) var(--badge-compact-padding-inline);
   font-size: var(--text-xs);
   font-weight: var(--font-weight-bold);
   letter-spacing: var(--letter-spacing-form-legend);
@@ -207,7 +207,7 @@ details[open] .equipment-item__toggle {
   background: var(--color-equipment-reserved-bg);
   color: var(--color-equipment-reserved-text);
   border: var(--border-width-sm) solid var(--color-equipment-reserved-border);
-  padding: var(--equipment-badge-padding-block) var(--equipment-badge-padding-inline);
+  padding: var(--badge-compact-padding-block) var(--badge-compact-padding-inline);
   font-size: var(--text-xs);
   font-weight: var(--font-weight-bold);
   letter-spacing: var(--letter-spacing-form-legend);

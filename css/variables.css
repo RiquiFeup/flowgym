@@ -320,8 +320,8 @@
   --class-card-time-text: 0.7rem;
   --class-card-title-text: 1.03rem;
 
-  --badge-role-padding-block: 0.2em;
-  --badge-role-padding-inline: 0.75em;
+  --badge-padding-block: 0.2em;
+  --badge-padding-inline: 0.75em;
   --badge-overlay-offset: 1.35rem;
   --badge-tag-min-height: 2.25rem;
   --badge-tag-padding-inline: 0.85rem;
@@ -333,13 +333,13 @@
   --badge-admin-border: color-mix(in srgb, var(--color-dark) 14%, transparent);
   --badge-dark-text: color-mix(in srgb, var(--color-on-primary) 88%, transparent);
 
-  --form-input-padding-block: 0.75em;
-  --form-input-padding-inline: 1em;
-  --form-input-focus-shadow: 0 0 0 3px var(--color-green-trans-8);
-  --form-input-prefixed-padding: 1.9em;
-  --form-input-suffixed-padding: 2.8em;
-  --form-inline-padding-block: 0.85rem;
-  --form-toggle-offset: 0.85em;
+  --input-padding-block: 0.75em;
+  --input-padding-inline: 1em;
+  --input-focus-shadow: 0 0 0 3px var(--color-green-trans-8);
+  --input-prefix-padding: 1.9em;
+  --input-suffix-padding: 2.8em;
+  --input-inline-padding-block: 0.85rem;
+  --input-toggle-offset: 0.85em;
   --mgmt-textarea-height: 88px;
   --mgmt-textarea-min-height: 60px;
   --mgmt-room-grid-min-width: 10rem;
@@ -349,8 +349,8 @@
   --equipment-map-aspect-ratio: 360 / 230;
   --equipment-toggle-size: 1.5rem;
   --equipment-toggle-transition: 0.2s;
-  --equipment-badge-padding-block: 0.15em;
-  --equipment-badge-padding-inline: 0.6em;
+  --badge-compact-padding-block: 0.15em;
+  --badge-compact-padding-inline: 0.6em;
   --booking-container-max-width: 1500px;
   --booking-selection-min-width: 18rem;
   --booking-selection-coach-min-width: 22rem;
