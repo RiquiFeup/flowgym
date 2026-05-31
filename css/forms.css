@@ -23,7 +23,7 @@
   text-transform: uppercase;
   letter-spacing: var(--letter-spacing-form-legend);
   margin-bottom: var(--space-2);
-  width: var(--size-full);
+  width: var(--width-full);
 }
 
 .form-row--two {
@@ -67,7 +67,7 @@
 
 /* ── Inputs ─────────────────────────────────────────────────── */
 .form-input {
-  width: var(--size-full);
+  width: var(--width-full);
   padding: var(--form-input-padding-block) var(--form-input-padding-inline);
   background: var(--color-white-trans-98);
   border: var(--border-width-md) solid var(--color-border-strong);
@@ -112,7 +112,7 @@ label.form-input--inline {
     border: none;
     outline: none;
     background: transparent;
-    width: var(--size-full);
+    width: var(--width-full);
     box-shadow: none;
   }
 }

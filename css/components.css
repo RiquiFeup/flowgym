@@ -14,8 +14,8 @@
 
 /* ── Navbar ───────────────────────────────────────────────── */
 .navbar {
-  width: var(--size-full);
-  max-width: min(var(--size-full), var(--navbar-max-width));
+  width: var(--width-full);
+  max-width: min(var(--width-full), var(--navbar-max-width));
   margin-inline: auto;
   display: flex;
   align-items: center;
@@ -74,7 +74,7 @@
 }
 
 .avatar img {
-  width: var(--size-full);
+  width: var(--width-full);
   height: var(--size-full);
   object-fit: cover;
 }
@@ -119,7 +119,7 @@
 
 .nav-toggle__bar {
   display: block;
-  width: var(--size-full);
+  width: var(--width-full);
   height: var(--nav-toggle-bar-height);
   background: var(--color-on-primary);
   border-radius: var(--nav-toggle-bar-height);
@@ -139,7 +139,7 @@
 
   .nav-list {
     display: none;
-    width: var(--size-full);
+    width: var(--width-full);
     flex-direction: column;
     align-items: stretch;
     gap: var(--space-0);
@@ -157,13 +157,13 @@
   .nav-toggle__input:checked ~ .nav-list { display: flex; }
 
   .nav-toggle__input:checked ~ .nav-toggle__btn .nav-toggle__bar:nth-child(1) {
-    transform: translateY(var(--nav-toggle-bar-offset)) rotate(var(--rotation-open));
+    transform: translateY(var(--nav-toggle-bar-offset)) rotate(var(--nav-toggle-bar-rotation));
   }
   .nav-toggle__input:checked ~ .nav-toggle__btn .nav-toggle__bar:nth-child(2) {
     opacity: var(--opacity-hidden);
   }
   .nav-toggle__input:checked ~ .nav-toggle__btn .nav-toggle__bar:nth-child(3) {
-    transform: translateY(calc(-1 * var(--nav-toggle-bar-offset))) rotate(calc(-1 * var(--rotation-open)));
+    transform: translateY(calc(-1 * var(--nav-toggle-bar-offset))) rotate(calc(-1 * var(--nav-toggle-bar-rotation)));
   }
 }
 
@@ -212,7 +212,7 @@
 .footer-nav a:hover { color: var(--color-green-muted); }
 
 .footer > p:last-child {
-  width: var(--size-full);
+  width: var(--width-full);
   font-size: var(--text-xs);
   color: var(--color-white-trans-38);
   text-align: center;
@@ -247,7 +247,7 @@
   font-family: var(--font-body);
   font-size: var(--text-sm);
   font-weight: var(--font-weight-medium);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-surface);
   backdrop-filter: blur(var(--blur-glass));
   -webkit-backdrop-filter: blur(var(--blur-glass));
   animation:
@@ -353,7 +353,7 @@
 .auth-card {
   align-self: center;
   max-width: var(--auth-card-max-width);
-  width: var(--size-full);
+  width: var(--width-full);
 }
 
 .auth-card__header {
@@ -368,7 +368,7 @@
 }
 
 .auth-form__actions .btn {
-  width: var(--size-full);
+  width: var(--width-full);
 }
 
 .auth-visual {
@@ -382,7 +382,7 @@
 }
 
 .auth-visual__media img {
-  width: var(--size-full);
+  width: var(--width-full);
   height: var(--size-full);
   object-fit: cover;
 }

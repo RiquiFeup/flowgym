@@ -90,10 +90,10 @@
   --font-display: 'Source Serif 4', serif;
   --font-body:    'Inter', sans-serif;
 
-  --text-xxs:  0.65rem;
   --text-xs:   0.75rem;
   --text-sm:   0.875rem;
   --text-base: 1rem;
+  --text-md:   var(--text-base);
   --text-lg:   1.125rem;
   --text-xl:   1.25rem;
   --text-2xl:  1.5rem;
@@ -134,11 +134,12 @@
   --border-width-md: 1.5px;
   --border-width-sm: 1px;
 
-  --shadow-sm:    0 8px 24px color-mix(in srgb, var(--color-dark) 6%, transparent);
-  --shadow-md:    0 18px 40px color-mix(in srgb, var(--color-dark) 10%, transparent);
-  --shadow-lg:    0 30px 80px color-mix(in srgb, var(--color-dark) 14%, transparent);
-  --shadow-glass: 0 14px 40px color-mix(in srgb, #08120e 10%, transparent);
-  --shadow-heavy: 0 20px 40px color-mix(in srgb, #0a0a0a 24%, transparent);
+  --shadow-sm:      0 8px 24px color-mix(in srgb, var(--color-dark) 6%, transparent);
+  --shadow-md:      0 18px 40px color-mix(in srgb, var(--color-dark) 10%, transparent);
+  --shadow-lg:      0 30px 80px color-mix(in srgb, var(--color-dark) 14%, transparent);
+  --shadow-glass:   0 14px 40px color-mix(in srgb, #08120e 10%, transparent);
+  --shadow-heavy:   0 20px 40px color-mix(in srgb, #0a0a0a 24%, transparent);
+  --shadow-surface: var(--shadow-sm);
 
   --font-weight-regular:  400;
   --font-weight-light:    300;
@@ -161,8 +162,6 @@
   --letter-spacing-stats-label: 0.18em;
   --letter-spacing-plan-meta: 0.04em;
 
-  --rotation-open: 45deg;
-
   --line-height-none:  1;
   --line-height-tight: 1.2;
   --line-height-base: 1.5;
@@ -171,8 +170,10 @@
   --line-height-relaxed: 1.8;
   --line-height-compact: 1.4;
   --line-height-card-subtitle: 1.65;
+  --line-height-class-title: 1.1;
   --line-height-class-meta: 1.3;
   --line-height-stat-value: 0.96;
+  --line-height-stat-detail: 1.4;
   --line-height-display-xl: 0.95;
   --line-height-display-lg: 0.98;
   --line-height-display-sm: 1.02;
@@ -203,6 +204,7 @@
   --opacity-visible: 1;
 
   --size-full: 100%;
+  --width-full: var(--size-full);
   --viewport-height-full: 100vh;
   --viewport-height-small: 100svh;
   --flex-fill: 1;
@@ -228,6 +230,7 @@
   --nav-toggle-padding: 0.3rem;
   --nav-toggle-bar-height: 2px;
   --nav-toggle-bar-offset: 7px;
+  --nav-toggle-bar-rotation: 45deg;
   --nav-toggle-transform-duration: 0.28s;
   --nav-toggle-opacity-duration: 0.2s;
 
@@ -258,7 +261,7 @@
   --home-hero-info-padding-block: 1.15rem;
   --home-hero-info-padding-inline: 1.25rem;
   --home-hero-info-radius: 1.25rem;
-  --home-hero-athlete-width: min(var(--size-full), 39rem);
+  --home-hero-athlete-width: min(var(--width-full), 39rem);
   --home-hero-athlete-height: min(78vh, 46rem);
   --home-hero-athlete-position-x: 62%;
   --home-hero-athlete-filter: saturate(0.86) contrast(1.04);
@@ -304,6 +307,8 @@
                          var(--gradient-plan-dark);
   --plan-card-monthly-bg: radial-gradient(circle at bottom right, var(--color-primary-trans-12), transparent 28%),
                           var(--gradient-plan-light);
+  --faq-icon-open-rotation: 45deg;
+
   --card-dark-bg: color-mix(in srgb, var(--color-dark) 94%, transparent);
   --class-card-min-height: 5.85rem;
   --class-card-height-offset: 0.85rem;
@@ -318,6 +323,7 @@
   --class-card-selected-border: color-mix(in srgb, var(--color-green) 28%, transparent);
   --class-card-selected-shadow: 0 16px 32px color-mix(in srgb, var(--color-green) 14%, transparent);
   --class-card-time-text: 0.7rem;
+  --class-card-time-letter-spacing: 0.12em;
   --class-card-title-text: 1.03rem;
 
   --badge-role-padding-block: 0.2em;
@@ -349,6 +355,7 @@
   --equipment-map-aspect-ratio: 360 / 230;
   --equipment-toggle-size: 1.5rem;
   --equipment-toggle-transition: 0.2s;
+  --equipment-toggle-rotation: 45deg;
   --equipment-badge-padding-block: 0.15em;
   --equipment-badge-padding-inline: 0.6em;
   --booking-container-max-width: 1500px;
@@ -371,6 +378,7 @@
   --stat-card-radius: 1.2rem;
   --stat-dark-min-height: 5.25rem;
   --stat-dark-blur: 10px;
+  --stat-flex-fill: 1;
   --profile-hero-avatar-size: 10rem;
   --profile-hero-avatar-tablet-size: 8rem;
   --profile-hero-avatar-mobile-size: 6rem;
@@ -383,6 +391,7 @@
   --profile-bio-opacity: 0.82;
   --profile-separator-opacity: 0.4;
   --profile-stat-min-width: 7rem;
+  --profile-stat-label-text: 0.65rem;
 
   --schedule-corner-width: 5.5rem;
   --schedule-today-shadow: inset 0 -2px 0 var(--color-green-trans-32);
@@ -399,10 +408,14 @@
   --admin-role-letter-spacing: 0.1em;
   --admin-nav-gap: 2px;
   --admin-nav-border-width: 3px;
+  --admin-nav-hover-bg: color-mix(in srgb, white 8%, transparent);
   --admin-nav-active-bg: color-mix(in srgb, var(--color-gold-accent) 15%, transparent);
   --admin-disabled-opacity: 0.45;
   --admin-nav-icon-size: 18px;
+  --admin-soon-text: 0.65rem;
   --admin-soon-letter-spacing: 0.07em;
+  --admin-soon-padding-block: 0.15em;
+  --admin-soon-padding-inline: 0.6em;
   --admin-user-hover-bg: color-mix(in srgb, white 6%, transparent);
   --admin-avatar-size: 32px;
   --admin-avatar-border: 2px solid color-mix(in srgb, white 18%, transparent);

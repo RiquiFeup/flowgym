@@ -9,7 +9,7 @@
   --table-head-bg:      var(--color-surface-trans-78);
   --table-head-color:   var(--color-text-muted);
 
-  width: var(--size-full);
+  width: var(--width-full);
   border-collapse: collapse;
   border-spacing: var(--space-0);
   border-radius: var(--table-radius);
@@ -35,7 +35,7 @@
 .schedule-shell { padding: var(--space-4); overflow: hidden; }
 
 .schedule-table {
-  width: var(--size-full);
+  width: var(--width-full);
   border-collapse: collapse;
   border-spacing: var(--space-0);
   border-radius: calc(var(--radius-xl) - var(--space-1));

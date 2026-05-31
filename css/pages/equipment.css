@@ -19,7 +19,7 @@
 }
 
 .gym-map {
-  width: var(--size-full);
+  width: var(--width-full);
   aspect-ratio: var(--equipment-map-aspect-ratio);
   display: block;
 }
@@ -101,7 +101,7 @@
 }
 
 details[open] .equipment-item__toggle {
-  transform: rotate(var(--rotation-open));
+  transform: rotate(var(--equipment-toggle-rotation));
   color: var(--color-green-dark);
   border-color: var(--color-green-dark);
 }

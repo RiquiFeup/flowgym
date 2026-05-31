@@ -39,7 +39,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-self: center;
-  width: var(--size-full);
+  width: var(--width-full);
   padding: var(--space-2);
   border-radius: var(--radius-2xl);
   background: var(--color-surface);
@@ -167,7 +167,7 @@
 
 .trainer-inline-actions .trainer-cancel-fill {
   min-width: 8rem;
-  width: var(--size-full);
+  width: var(--width-full);
 }
 
 .trainer-members-cell {
@@ -216,11 +216,11 @@
   }
 
   .trainer-profile-photo {
-    width: var(--size-full);
+    width: var(--width-full);
   }
 
   .trainer-profile-stats {
-    width: var(--size-full);
+    width: var(--width-full);
   }
 
   .trainer-profile-actions {
@@ -234,6 +234,6 @@
   }
 
   .trainer-slot-form {
-    width: var(--size-full);
+    width: var(--width-full);
   }
 }

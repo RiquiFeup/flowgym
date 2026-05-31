@@ -55,7 +55,7 @@
   margin: var(--space-0);
   color: var(--color-on-primary);
   font-size: var(--text-lg);
-  line-height: var(--line-height-compact);
+  line-height: var(--line-height-stat-detail);
   font-weight: var(--font-weight-bold);
 }
 
@@ -74,7 +74,7 @@
 
 .profile-stats .stat-box {
   align-items: center;
-  flex: var(--flex-fill);
+  flex: var(--stat-flex-fill);
   min-width: var(--profile-stat-min-width);
   padding: var(--space-3) var(--space-5);
   text-align: center;
@@ -93,7 +93,7 @@
 .profile-stats .stats-label {
   margin-top: var(--space-1);
   color: var(--color-text-muted);
-  font-size: var(--text-xxs);
+  font-size: var(--profile-stat-label-text);
   letter-spacing: var(--letter-spacing-none);
 }
 

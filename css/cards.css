@@ -126,14 +126,14 @@
 .class-card__time {
   font-size: var(--class-card-time-text);
   font-weight: var(--font-weight-bold);
-  letter-spacing: var(--letter-spacing-badge);
+  letter-spacing: var(--class-card-time-letter-spacing);
   text-transform: uppercase;
   color: var(--color-green-dark);
 }
 
 .class-card strong {
   font-size: var(--class-card-title-text);
-  line-height: var(--line-height-heading);
+  line-height: var(--line-height-class-title);
   color: var(--color-dark);
 }
 
