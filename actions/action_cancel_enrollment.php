@@ -36,10 +36,18 @@ if ($sessionId <= 0) {
     exit;
 }
 
-$result = Enrollment::cancel($db, $session->getUserId(), $sessionId);
+try {
+    $result = Enrollment::cancel($db, $session->getUserId(), $sessionId);
+} catch (PDOException $e) {
+    $result = null;
+    $errorMessage = 'Database error: ' . $e->getMessage();
+}
 
 if (isAjaxRequest()) {
     $used      = Enrollment::getMonthlyEnrolledCount($db, $session->getUserId());
+    if ($result === null) {
+        AjaxResponse::error(500, $errorMessage ?? 'A database error occurred.');
+    }
     AjaxResponse::send(
         $result['cancelled'],
         '',
@@ -54,7 +62,11 @@ if (isAjaxRequest()) {
     );
 }
 
-$session->addMessage($result['cancelled'] ? 'success' : 'error', $result['cancelled'] ? 'Booking cancelled.' : 'Booking could not be cancelled.');
+if ($result === null) {
+    $session->addMessage('error', $errorMessage ?? 'A database error occurred.');
+} else {
+    $session->addMessage($result['cancelled'] ? 'success' : 'error', $result['cancelled'] ? 'Booking cancelled.' : 'Booking could not be cancelled.');
+}
 
 $params = array('session_id' => $sessionId);
 if ($week !== '') $params['week'] = $week;
