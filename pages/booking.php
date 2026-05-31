@@ -47,14 +47,14 @@ $enrollments      = array();
 $ptBookings       = array();
 $monthlyLimit     = null;
 $monthlyUsed      = 0;
+$activePlan       = null;
 if ($session->isLoggedIn()) {
     $enrollments = Enrollment::getStatusForWeek($db, $session->getUserId(), $weekStart);
     if ($session->getRole() === 'member') {
+        $activePlan   = Enrollment::getActivePlan($db, $session->getUserId());
         $ptBookings   = PersonalTraining::getMemberBookingsForWeek($db, $session->getUserId(), $weekStart);
         $monthlyLimit = Enrollment::getMemberClassLimit($db, $session->getUserId());
-        if ($monthlyLimit !== null) {
-            $monthlyUsed = Enrollment::getMonthlyEnrolledCount($db, $session->getUserId());
-        }
+        $monthlyUsed  = Enrollment::getMonthlyEnrolledCount($db, $session->getUserId());
     }
 }
 
@@ -116,6 +116,6 @@ drawBookingSchedule(
     $filterOptions, $filterCoach, $filterLevel, $filterCategory, $filterSearch,
     $weekStart, $prevWeek, $nextWeek,
     $session->isLoggedIn(), $session->getRole(), $session->getCsrf(),
-    $ptBookings, $existingReview, $monthlyLimit, $monthlyUsed, $classReviews
+    $ptBookings, $existingReview, $monthlyLimit, $monthlyUsed, $classReviews, $activePlan
 );
 drawFooter();

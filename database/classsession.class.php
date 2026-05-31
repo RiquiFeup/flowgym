@@ -497,4 +497,32 @@ class ClassSession
         $stmt->execute(array($classSessionId, $trainerId));
         return $stmt->fetchAll();
     }
+
+    public static function getRosterForAdmin(PDO $db, int $classSessionId): array
+    {
+        $stmt = $db->prepare('
+            SELECT ce.status, ce.waitlist_position, u.name, u.email,
+                   mp.name AS plan_name, mp.access_level
+            FROM class_enrollments ce
+            JOIN users u ON u.id = ce.member_id
+            LEFT JOIN subscriptions s ON s.id = (
+                SELECT id
+                FROM subscriptions
+                WHERE member_id = u.id
+                  AND status = \'active\'
+                  AND start_date <= DATE(\'now\')
+                  AND end_date >= DATE(\'now\')
+                ORDER BY end_date DESC
+                LIMIT 1
+            )
+            LEFT JOIN membership_plans mp ON mp.id = s.membership_plan_id
+            WHERE ce.class_session_id = ?
+              AND ce.status IN (\'enrolled\', \'waitlist\')
+            ORDER BY CASE ce.status WHEN \'enrolled\' THEN 0 ELSE 1 END,
+                     ce.waitlist_position ASC,
+                     u.name ASC
+        ');
+        $stmt->execute(array($classSessionId));
+        return $stmt->fetchAll();
+    }
 }

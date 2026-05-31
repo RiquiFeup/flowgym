@@ -52,6 +52,9 @@ $messages = array(
     'booked' => array('success', 'Personal training request sent for approval.'),
     'unavailable' => array('error', 'That training slot is no longer available.'),
     'member_conflict' => array('error', 'You already have a personal session during that time.'),
+    'no_active_plan' => array('error', 'You need an active Premium plan to request personal training.'),
+    'pt_not_in_plan' => array('error', 'Personal training is only included in the Premium plan.'),
+    'pt_limit_reached' => array('error', 'You have already used your personal training session for this month.'),
 );
 $message = $messages[$result] ?? array('error', 'Unable to request that session.');
 $session->addMessage($message[0], $message[1]);

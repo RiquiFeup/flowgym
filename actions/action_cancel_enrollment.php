@@ -36,21 +36,25 @@ if ($sessionId <= 0) {
     exit;
 }
 
-Enrollment::cancel($db, $session->getUserId(), $sessionId);
+$result = Enrollment::cancel($db, $session->getUserId(), $sessionId);
 
 if (isAjaxRequest()) {
-    $spotsLeft = Enrollment::getSpotsLeft($db, $sessionId);
     $used      = Enrollment::getMonthlyEnrolledCount($db, $session->getUserId());
     AjaxResponse::send(
-        true,
+        $result['cancelled'],
         '',
         array(),
         null,
-        array('status' => 'cancelled', 'spots_left' => $spotsLeft, 'monthly_used' => $used)
+        array(
+            'status' => 'cancelled',
+            'spots_left' => $result['spots_left'],
+            'monthly_used' => $used,
+            'promoted' => $result['promoted'],
+        )
     );
 }
 
-$session->addMessage('success', 'Booking cancelled.');
+$session->addMessage($result['cancelled'] ? 'success' : 'error', $result['cancelled'] ? 'Booking cancelled.' : 'Booking could not be cancelled.');
 
 $params = array('session_id' => $sessionId);
 if ($week !== '') $params['week'] = $week;

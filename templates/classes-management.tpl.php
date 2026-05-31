@@ -207,7 +207,7 @@ function drawClassSessionForm(?ClassSession $editing, array $types, array $train
 <?php
 }
 
-function drawClassSessionTable(array $sessions, string $csrf): void
+function drawClassSessionTable(array $sessions, string $csrf, int $selectedClassId = 0): void
 {
 ?>
     <section class="mgmt-table-section">
@@ -240,6 +240,8 @@ function drawClassSessionTable(array $sessions, string $csrf): void
                                 </span>
                             </td>
                             <td class="mgmt-actions">
+                                <a href="../pages/classes-management.php?class_session_id=<?= e($s->id) ?>#selected-class-roster"
+                                   class="btn small outline dark<?= $selectedClassId === $s->id ? ' is-active' : '' ?>">View</a>
                                 <a href="../pages/classes-management.php?edit_session=<?= e($s->id) ?>" class="btn small outline dark">Edit</a>
                                 <form action="../actions/action_delete_class_session.php" method="post">
                                     <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
@@ -256,3 +258,43 @@ function drawClassSessionTable(array $sessions, string $csrf): void
 <?php
 }
 
+function drawAdminClassRoster(int $selectedClassId, array $roster): void
+{
+    if ($selectedClassId <= 0) {
+        return;
+    }
+?>
+    <section class="mgmt-table-section" id="selected-class-roster">
+        <h2 class="section-title">Class Roster</h2>
+        <div class="card card--flush">
+            <table class="table mgmt-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Member</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Plan</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Waitlist</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($roster as $member): ?>
+                        <tr>
+                            <td><strong><?= e($member['name']) ?></strong></td>
+                            <td><?= e($member['email']) ?></td>
+                            <td><?= e($member['plan_name'] ?? 'No active plan') ?></td>
+                            <td><span class="badge badge--tag"><?= e(ucfirst($member['status'])) ?></span></td>
+                            <td><?= $member['status'] === 'waitlist' ? e($member['waitlist_position'] ?? '-') : '-' ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                    <?php if (count($roster) === 0): ?>
+                        <tr>
+                            <td colspan="5">No enrolled or waitlisted members for this class.</td>
+                        </tr>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+    </section>
+<?php
+}

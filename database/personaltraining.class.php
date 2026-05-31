@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/enrollment.class.php';
+
 class PersonalTraining
 {
     public static function syncAutomaticStatuses(PDO $db): void
@@ -124,6 +126,15 @@ class PersonalTraining
 
     public static function bookSlot(PDO $db, int $memberId, int $slotId, ?string $notes): string
     {
+        $plan = Enrollment::getActivePlan($db, $memberId);
+        if ($plan === null) {
+            return 'no_active_plan';
+        }
+
+        if ($plan['access_level'] !== 'premium' && $plan['access_level'] !== 'vip') {
+            return 'pt_not_in_plan';
+        }
+
         $stmt = $db->prepare('
             SELECT s.trainer_id, s.start_time, s.end_time
             FROM trainer_availability_slots s
@@ -149,6 +160,18 @@ class PersonalTraining
         $stmt->execute(array($memberId, $slot['end_time'], $slot['start_time']));
         if ($stmt->fetch()) {
             return 'member_conflict';
+        }
+
+        $stmt = $db->prepare('
+            SELECT COUNT(*)
+            FROM personal_training_bookings
+            WHERE member_id = ?
+              AND status IN (\'pending\', \'confirmed\', \'completed\')
+              AND strftime(\'%Y-%m\', start_time) = strftime(\'%Y-%m\', ?)
+        ');
+        $stmt->execute(array($memberId, $slot['start_time']));
+        if ((int)$stmt->fetchColumn() >= 1) {
+            return 'pt_limit_reached';
         }
 
         $stmt = $db->prepare('

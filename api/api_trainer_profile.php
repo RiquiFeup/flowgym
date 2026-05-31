@@ -51,6 +51,9 @@ if ($action === 'book_personal_training') {
         'booked' => array(true, 'Personal training request sent for approval.'),
         'unavailable' => array(false, 'That training slot is no longer available.'),
         'member_conflict' => array(false, 'You already have a personal session during that time.'),
+        'no_active_plan' => array(false, 'You need an active Premium plan to request personal training.'),
+        'pt_not_in_plan' => array(false, 'Personal training is only included in the Premium plan.'),
+        'pt_limit_reached' => array(false, 'You have already used your personal training session for this month.'),
     );
     $response = $messages[$result] ?? array(false, 'Unable to request that session.');
     $send($response[0], $response[1]);

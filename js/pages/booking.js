@@ -56,9 +56,9 @@ document.addEventListener('DOMContentLoaded', function () {
         .then(function (r) { return r.json(); })
         .then(function (json) {
             var data = json.refresh || json;
-            if (!json.success && data.status !== 'limit_reached') {
+            if (!json.success && data.status !== 'limit_reached' && data.status !== 'no_active_plan') {
                 if (btn) btn.disabled = false;
-                showFlashMessage('error', json.error || 'Something went wrong.');
+                showFlashMessage('error', json.error || json.message || 'Something went wrong.');
                 return;
             }
             updateBookingUI(data.status, data.spots_left, data.monthly_used);
@@ -130,6 +130,17 @@ function updateBookingUI(status, spotsLeft, monthlyUsed) {
         waitlistBadge.textContent = 'On waitlist';
         actionsDiv.appendChild(waitlistBadge);
         actionsDiv.appendChild(makeCancelForm(csrf, sessionId, week, 'Leave waitlist'));
+
+    } else if (status === 'no_active_plan') {
+        var planBadge = document.createElement('p');
+        planBadge.className = 'enrollment-badge enrollment-badge--limit';
+        planBadge.textContent = 'Active plan required.';
+        actionsDiv.appendChild(planBadge);
+        var planLink = document.createElement('a');
+        planLink.href = '../pages/plans.php';
+        planLink.className = 'btn outline';
+        planLink.textContent = 'Choose a plan';
+        actionsDiv.appendChild(planLink);
 
     } else if (status === 'limit_reached' || (status === 'cancelled' && atLimit)) {
         var limitBadge = document.createElement('p');
