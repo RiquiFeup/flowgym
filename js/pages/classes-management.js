@@ -5,6 +5,21 @@ document.addEventListener('DOMContentLoaded', () => {
     ).join('&')
   }
 
+  function showAdminMessages(messages, fallback) {
+    const container = document.querySelector('.admin-messages');
+    if (!container) return;
+    container.innerHTML = '';
+    const list = Array.isArray(messages) && messages.length > 0
+      ? messages
+      : [{ type: 'error', text: fallback || 'Something went wrong.' }];
+    list.forEach(message => {
+      const article = document.createElement('article');
+      article.className = 'message message--' + (message.type || 'error');
+      article.textContent = message.text || fallback || 'Something went wrong.';
+      container.appendChild(article);
+    });
+  }
+
   const saveForms = document.querySelectorAll('form[action*="action_save_"]');
   saveForms.forEach(form => {
     form.addEventListener('submit', async (e) => {
@@ -26,6 +41,9 @@ document.addEventListener('DOMContentLoaded', () => {
           const result = await response.json();
           if (result.success) {
             location.reload();
+          } else {
+            showAdminMessages(result.messages, result.message);
+            if (e.submitter) e.submitter.disabled = false;
           }
         }
       } catch (error) {

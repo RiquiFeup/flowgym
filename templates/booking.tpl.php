@@ -54,11 +54,13 @@ function drawSelectedClassSummary(ClassSession $s): void
     </div>
 <?php }
 
-function drawSelectedClassMeta(ClassSession $s, int $spotsLeft, ?int $monthlyLimit, int $monthlyUsed, bool $atClassLimit, bool $isLoggedIn, ?string $enrollmentStatus, bool $canBook, string $csrf, string $weekStart): void
+function drawSelectedClassMeta(ClassSession $s, int $spotsLeft, ?int $monthlyLimit, int $monthlyUsed, bool $atClassLimit, bool $isLoggedIn, ?string $enrollmentStatus, bool $canBook, string $csrf, string $weekStart, ?array $activePlan, string $role): void
 {
     $startDt  = new DateTime($s->start_time);
     $dayLabel = array('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday')[(int)$startDt->format('N') - 1];
-    $canBook = $canBook && $s->status === 'scheduled' && strtotime($s->start_time) > time();
+    $isMember = $isLoggedIn && $role === 'member';
+    $hasActivePlan = $activePlan !== null;
+    $canBook = $canBook && $hasActivePlan && $s->status === 'scheduled' && strtotime($s->start_time) > time() && !$atClassLimit;
 ?>
     <div class="selection-strip__meta">
         <dl class="stat-box stat-box--inline">
@@ -81,17 +83,26 @@ function drawSelectedClassMeta(ClassSession $s, int $spotsLeft, ?int $monthlyLim
             <dd><strong id="spots-count"><?= $spotsLeft > 0 ? e($spotsLeft) . ' spot' . ($spotsLeft !== 1 ? 's' : '') : 'Full' ?></strong></dd>
         </dl>
 
-        <?php if ($monthlyLimit !== null): ?>
+        <?php if ($isMember): ?>
             <div class="class-limit-bar" id="limit-bar">
                 <span class="class-limit-bar__label">
-                    Classes this month: <strong><span id="monthly-used"><?= e($monthlyUsed) ?></span> / <?= e($monthlyLimit) ?></strong>
+                    <?php if ($activePlan === null): ?>
+                        No active membership plan.
+                    <?php else: ?>
+                        Classes this month:
+                        <strong>
+                            <span id="monthly-used"><?= e($monthlyUsed) ?></span> /
+                            <?= $monthlyLimit !== null ? e($monthlyLimit) : 'Unlimited' ?>
+                        </strong>
+                    <?php endif; ?>
                 </span>
-                <meter class="class-limit-bar__track"
-                       id="limit-fill"
-                       min="0"
-                       max="<?= e($monthlyLimit) ?>"
-                       value="<?= e($monthlyUsed) ?>"
-                       <?= $atClassLimit ? 'class="class-limit-bar__fill--full"' : '' ?>></meter>
+                <?php if ($monthlyLimit !== null): ?>
+                    <meter class="class-limit-bar__track<?= $atClassLimit ? ' class-limit-bar__fill--full' : '' ?>"
+                           id="limit-fill"
+                           min="0"
+                           max="<?= e($monthlyLimit) ?>"
+                           value="<?= e($monthlyUsed) ?>"></meter>
+                <?php endif; ?>
             </div>
         <?php endif; ?>
 
@@ -100,10 +111,11 @@ function drawSelectedClassMeta(ClassSession $s, int $spotsLeft, ?int $monthlyLim
              data-session-id="<?= e($s->id) ?>"
              data-spots-left="<?= e($spotsLeft) ?>"
              data-at-limit="<?= $atClassLimit ? '1' : '0' ?>"
-             data-monthly-limit="<?= e($monthlyLimit ?? '') ?>"
-             data-monthly-used="<?= e($monthlyUsed) ?>"
-             data-csrf="<?= e($csrf) ?>"
-             data-week="<?= e($weekStart) ?>">
+            data-monthly-limit="<?= e($monthlyLimit ?? '') ?>"
+            data-monthly-used="<?= e($monthlyUsed) ?>"
+             data-has-active-plan="<?= $hasActivePlan ? '1' : '0' ?>"
+            data-csrf="<?= e($csrf) ?>"
+            data-week="<?= e($weekStart) ?>">
             <?php if (!$isLoggedIn): ?>
                 <a href="../pages/login.php" class="btn outline">Sign in to book</a>
 
@@ -125,7 +137,11 @@ function drawSelectedClassMeta(ClassSession $s, int $spotsLeft, ?int $monthlyLim
                     <button type="submit" class="btn outline">Leave waitlist</button>
                 </form>
 
-            <?php elseif ($canBook && $atClassLimit): ?>
+            <?php elseif ($isMember && !$hasActivePlan): ?>
+                <p class="enrollment-badge enrollment-badge--limit">Active plan required.</p>
+                <a href="../pages/plans.php" class="btn outline">Choose a plan</a>
+
+            <?php elseif ($isMember && $atClassLimit): ?>
                 <p class="enrollment-badge enrollment-badge--limit">Monthly limit reached.</p>
                 <a href="../pages/plans.php" class="btn outline">Upgrade to Premium</a>
 
@@ -271,7 +287,8 @@ function drawBookingSchedule(
     ?array $existingReview = null,
     ?int $monthlyLimit = null,
     int $monthlyUsed = 0,
-    array $classReviews = array()
+    array $classReviews = array(),
+    ?array $activePlan = null
 ): void {
     $canBook       = $isLoggedIn && $role === 'member';
     $atClassLimit  = $monthlyLimit !== null && $monthlyUsed >= $monthlyLimit;
@@ -425,7 +442,7 @@ function drawBookingSchedule(
             ?>
                 <section class="selection-strip card card--bare">
                     <?php drawSelectedClassSummary($s); ?>
-                    <?php drawSelectedClassMeta($s, $spotsLeft, $monthlyLimit, $monthlyUsed, $atClassLimit, $isLoggedIn, $enrollmentStatus, $canBook, $csrf, $weekStart); ?>
+                    <?php drawSelectedClassMeta($s, $spotsLeft, $monthlyLimit, $monthlyUsed, $atClassLimit, $isLoggedIn, $enrollmentStatus, $canBook, $csrf, $weekStart, $activePlan, $role); ?>
                     <?php drawSelectedClassCoach($s); ?>
                     <?php drawSelectedClassReviews($classReviews); ?>
                     <?php if ($canBook && $enrollmentStatus === 'enrolled' && $isPast):
