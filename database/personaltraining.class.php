@@ -227,6 +227,7 @@ class PersonalTraining
             SELECT id, start_time, end_time, status, notes
             FROM personal_training_bookings
             WHERE member_id = ? AND trainer_id = ?
+              AND status != \'cancelled\'
             ORDER BY start_time DESC
         ');
         $stmt->execute(array($memberId, $trainerId));
@@ -267,12 +268,31 @@ class PersonalTraining
     public static function cancelMemberBooking(PDO $db, int $memberId, int $bookingId): bool
     {
         $stmt = $db->prepare('
+            SELECT availability_slot_id
+            FROM personal_training_bookings
+            WHERE id = ? AND member_id = ? AND status IN (\'pending\', \'confirmed\')
+              AND end_time > CURRENT_TIMESTAMP
+        ');
+        $stmt->execute(array($bookingId, $memberId));
+        $booking = $stmt->fetch();
+        if (!$booking) {
+            return false;
+        }
+
+        $stmt = $db->prepare('
             UPDATE personal_training_bookings
             SET status = \'cancelled\'
             WHERE id = ? AND member_id = ? AND status IN (\'pending\', \'confirmed\')
               AND end_time > CURRENT_TIMESTAMP
         ');
         $stmt->execute(array($bookingId, $memberId));
-        return $stmt->rowCount() === 1;
+        $cancelled = $stmt->rowCount() === 1;
+
+        if ($cancelled && $booking['availability_slot_id'] !== null) {
+            $stmt = $db->prepare('UPDATE trainer_availability_slots SET is_active = 1 WHERE id = ?');
+            $stmt->execute(array((int)$booking['availability_slot_id']));
+        }
+
+        return $cancelled;
     }
 }

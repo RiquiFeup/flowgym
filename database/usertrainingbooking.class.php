@@ -40,6 +40,7 @@ class UserTrainingBooking
             FROM personal_training_bookings ptb
             JOIN users trainer ON trainer.id = ptb.trainer_id
             WHERE ptb.member_id = ?
+              AND ptb.status != \'cancelled\'
             ORDER BY ptb.start_time DESC
             LIMIT 3
         ');
