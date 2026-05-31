@@ -141,7 +141,7 @@
 }
 
 .avatar-editor__img {
-  width: var(--width-full);
+  width: var(--size-full);
   height: var(--size-full);
   object-fit: cover;
   transition: opacity var(--transition-base);
@@ -182,7 +182,7 @@
   }
 
   .profile-stats {
-    width: var(--width-full);
+    width: var(--size-full);
   }
 
   .profile-sidebar {

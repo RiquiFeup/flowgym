@@ -124,7 +124,7 @@ main {
 }
 
 .hero-athlete img {
-  width: var(--width-full);
+  width: var(--size-full);
   height: var(--size-full);
   object-fit: cover;
   object-position: var(--home-hero-athlete-position-x) center;
@@ -215,7 +215,7 @@ main {
 }
 
 .plan-img {
-  width: var(--width-full);
+  width: var(--size-full);
   height: var(--size-full);
   align-self: stretch;
   object-fit: cover;
@@ -301,7 +301,7 @@ main {
   .hero-visuals::before { inset: var(--space-0); }
 
   .hero-athlete {
-    width: var(--width-full);
+    width: var(--size-full);
     height: var(--home-hero-athlete-mobile-height);
     padding: var(--home-hero-athlete-mobile-padding);
   }

@@ -133,7 +133,7 @@
 
 .btn.full,
 .btn.btn--full {
-  width: var(--width-full);
+  width: var(--size-full);
 }
 
 .btn.btn--icon {
